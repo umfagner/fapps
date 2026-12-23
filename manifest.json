@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-23T18:00:00Z",
+  "updatedAt": "2026-12-23T23:10:00Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -30,19 +30,19 @@
         {
           "version": "1.1.0",
           "versionCode": 110,
-          "releaseDate": "2026-12-20",
+          "releaseDate": "2026-12-23",
           "channel": "stable",
           "changelog": [
-            "Novo motor de validação SHA-256 em streaming para pacotes acima de 1 GB.",
-            "Indicador de foco D-Pad refinado com alto contraste para Android TV.",
-            "Reaproveitamento automático de pacotes já verificados durante downgrade.",
-            "Melhorias de desempenho na sincronização do manifesto remoto."
+            "Catálogo real conectado automaticamente ao repositório umfagner/fapps.",
+            "Adicionados FanuerFlix (Mobile e TV com histórico v1.4.0 e v1.0.0), Mordida de Leão (Fiinances) e Freino.",
+            "Suporte a pacotes Android distintos para celular e Android TV (androidTvPackage).",
+            "Visão resumida no Windows PC exibindo os aplicativos publicados para Android e Android TV."
           ],
           "artifacts": {
             "windows": {
-              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.1.0/fapps-hub-1.1.0-windows-setup.exe",
-              "sha256": "a3f8c2d9e4b170659c2d8e4f1a0b3c5d7e9f1a2b3c4d5e6f7a8b9c0d1e2f3a4b",
-              "sizeBytes": 42856448,
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Windows-Setup.exe",
+              "sha256": "",
+              "sizeBytes": 0,
               "installerType": "exe",
               "silentArgs": [
                 "/VERYSILENT",
@@ -51,15 +51,15 @@
               ]
             },
             "android": {
-              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.1.0/fapps-hub-1.1.0-universal.apk",
-              "sha256": "b7c4d1e8f2a903647b5c8d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a",
-              "sizeBytes": 28642304,
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
+              "sha256": "",
+              "sizeBytes": 0,
               "installerType": "apk"
             },
             "android_tv": {
-              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.1.0/fapps-hub-1.1.0-universal.apk",
-              "sha256": "b7c4d1e8f2a903647b5c8d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a",
-              "sizeBytes": 28642304,
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
+              "sha256": "",
+              "sizeBytes": 0,
               "installerType": "apk"
             }
           }
@@ -67,34 +67,35 @@
         {
           "version": "1.0.0",
           "versionCode": 100,
-          "releaseDate": "2026-11-15",
+          "releaseDate": "2026-12-23",
           "channel": "stable",
           "changelog": [
-            "Lançamento inicial da Central FAPPS com suporte a Windows, Android Mobile, Tablet e Android TV.",
-            "Leitura de manifesto remoto com cache offline e verificação de integridade SHA-256.",
-            "Histórico completo de versões com suporte a rollback/downgrade."
+            "Lançamento inicial da Central FAPPS para Windows, Android Mobile, Tablet e Android TV.",
+            "Suporte a manifesto remoto com cache offline e validação SHA-256.",
+            "Histórico de versões com suporte a rollback/downgrade e navegação D-Pad."
           ],
           "artifacts": {
             "windows": {
-              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.0.0/fapps-hub-1.0.0-windows-setup.exe",
-              "sha256": "c1d2e3f4a5b60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e",
-              "sizeBytes": 41205760,
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Windows-Setup.exe",
+              "sha256": "ef1393d24c7b76a373795e56339e3a4396c67a91ce4e8e5d78be2dfedaf12d6e",
+              "sizeBytes": 11643037,
               "installerType": "exe",
               "silentArgs": [
                 "/VERYSILENT",
-                "/NORESTART"
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
               ]
             },
             "android": {
-              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.0.0/fapps-hub-1.0.0-universal.apk",
-              "sha256": "d2e3f4a5b6c71829304a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e",
-              "sizeBytes": 27103232,
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Android-e-TV.apk",
+              "sha256": "46b39cb058b2202dbc576374e21db946e21a85a85b00f70d678a7635a85ead83",
+              "sizeBytes": 53419861,
               "installerType": "apk"
             },
             "android_tv": {
-              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.0.0/fapps-hub-1.0.0-universal.apk",
-              "sha256": "d2e3f4a5b6c71829304a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e",
-              "sizeBytes": 27103232,
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Android-e-TV.apk",
+              "sha256": "46b39cb058b2202dbc576374e21db946e21a85a85b00f70d678a7635a85ead83",
+              "sizeBytes": 53419861,
               "installerType": "apk"
             }
           }
@@ -102,128 +103,61 @@
       ]
     },
     {
-      "id": "cinestream-pro",
-      "name": "CineStream Pro",
-      "tagline": "Player 4K HDR com biblioteca sincronizada",
-      "description": "Reprodutor multimídia pessoal com aceleração por hardware, legendas inteligentes, perfil infantil e navegação otimizada tanto para mouse/toque quanto para controle remoto de Android TV.",
+      "id": "fanuerflix",
+      "name": "FanuerFlix",
+      "tagline": "Streaming e IPTV para celular, tablet e Android TV",
+      "description": "Aplicativo oficial FanuerFlix com versões dedicadas para celular/tablet (com.streamflix.iptv) e Android TV (com.streamflix.iptv.tv), incluindo histórico anterior para rollback.",
       "category": "Entretenimento",
-      "developer": "FAPPS Studio",
+      "developer": "Fagner Pinheiro",
       "isSelf": false,
       "accentColor": "#E50914",
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png",
       "platforms": [
-        "windows",
         "android",
         "android_tv"
       ],
       "identifiers": {
-        "androidPackage": "com.fapps.cinestream",
-        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\cinestream-pro",
-        "windowsDisplayName": "CineStream Pro",
-        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\CineStreamPro",
-        "windowsExecutable": "CineStreamPro.exe",
-        "windowsVersionFile": "version.json"
+        "androidPackage": "com.streamflix.iptv",
+        "androidTvPackage": "com.streamflix.iptv.tv"
       },
       "versions": [
         {
-          "version": "3.2.0",
-          "versionCode": 320,
-          "releaseDate": "2026-12-18",
+          "version": "1.4.0",
+          "versionCode": 5,
+          "releaseDate": "2026-12-23",
           "channel": "stable",
           "changelog": [
-            "Decodificação AV1 por hardware no Windows 11 e em TV Boxes compatíveis.",
-            "Sincronização instantânea do ponto de reprodução entre PC, celular e TV.",
-            "Novo modo cinema com contraste aprimorado e controles simplificados no D-Pad.",
-            "Correção de travamento ao alternar faixas de áudio TrueHD."
+            "Compilação mais recente publicada na pasta Apk do Google Drive.",
+            "Pacote separado otimizado para celular/tablet e versão dedicada FanuerFlix TV."
           ],
           "artifacts": {
-            "windows": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.2.0/CineStreamPro-3.2.0-setup.exe",
-              "sha256": "11a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80",
-              "sizeBytes": 118489088,
-              "installerType": "exe",
-              "silentArgs": [
-                "/S"
-              ]
-            },
             "android": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.2.0/CineStreamPro-3.2.0-mobile.apk",
-              "sha256": "22b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
-              "sizeBytes": 64225280,
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.0-mobile.apk",
+              "sha256": "c7060a92bcc438947b588b354a2cc46c2c947a2ee2713cf3a565d71539504f20",
+              "sizeBytes": 102355208,
               "installerType": "apk"
             },
             "android_tv": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.2.0/CineStreamPro-3.2.0-tv.apk",
-              "sha256": "33c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2",
-              "sizeBytes": 67895296,
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.0-tv.apk",
+              "sha256": "d5d25a7e6fbe821a389badd2dcc4c3fca7f76d81aa1706c66e7e3cc6a49c3d59",
+              "sizeBytes": 102256880,
               "installerType": "apk"
             }
           }
         },
         {
-          "version": "3.1.4",
-          "versionCode": 314,
-          "releaseDate": "2026-10-29",
-          "channel": "stable",
-          "changelog": [
-            "Suporte a legendas ASS/SSA com fontes embutidas.",
-            "Ajuste fino no buffer adaptativo para conexões Wi-Fi instáveis.",
-            "Correção de escala DPI em monitores ultrawide no Windows."
-          ],
-          "artifacts": {
-            "windows": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.1.4/CineStreamPro-3.1.4-setup.msi",
-              "sha256": "44d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3",
-              "sizeBytes": 112197632,
-              "installerType": "msi",
-              "silentArgs": [
-                "/qn",
-                "/norestart"
-              ]
-            },
-            "android": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.1.4/CineStreamPro-3.1.4-mobile.apk",
-              "sha256": "55e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4",
-              "sizeBytes": 61997056,
-              "installerType": "apk"
-            },
-            "android_tv": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.1.4/CineStreamPro-3.1.4-tv.apk",
-              "sha256": "66f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5",
-              "sizeBytes": 64749568,
-              "installerType": "apk"
-            }
-          }
-        },
-        {
-          "version": "3.0.0",
-          "versionCode": 300,
-          "releaseDate": "2026-08-04",
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-13",
           "channel": "legacy",
           "changelog": [
-            "Redesign completo da interface com navegação por controle remoto.",
-            "Catálogo local de pastas SMB e servidores DLNA.",
-            "Estreia da fila de reprodução contínua (mantida para compatibilidade com Android 7)."
+            "Versão inicial do FanuerFlix mantida no catálogo para rollback/downgrade."
           ],
           "artifacts": {
-            "windows": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.0.0/CineStreamPro-3.0.0-setup.exe",
-              "sha256": "7708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
-              "sizeBytes": 105906176,
-              "installerType": "exe",
-              "silentArgs": [
-                "/S"
-              ]
-            },
             "android": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.0.0/CineStreamPro-3.0.0-mobile.apk",
-              "sha256": "88192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7",
-              "sizeBytes": 58720256,
-              "installerType": "apk"
-            },
-            "android_tv": {
-              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.0.0/CineStreamPro-3.0.0-tv.apk",
-              "sha256": "992a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708",
-              "sizeBytes": 60817408,
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.0.0-mobile.apk",
+              "sha256": "b70116f3fbee157d4c1738af8e60537c4c0e27cff4f92a8f46874002089f70c6",
+              "sizeBytes": 101207287,
               "installerType": "apk"
             }
           }
@@ -231,101 +165,69 @@
       ]
     },
     {
-      "id": "syncvault",
-      "name": "SyncVault",
-      "tagline": "Cofre criptografado e backup automático",
-      "description": "Ferramenta de sincronização ponto-a-ponto e backup local criptografado AES-256 para documentos, fotos e chaves. Disponível exclusivamente para Windows, celulares e tablets Android.",
-      "category": "Produtividade",
-      "developer": "FAPPS Studio",
+      "id": "fiinances",
+      "name": "Mordida de Leão",
+      "tagline": "Controle financeiro pessoal (Fiinances)",
+      "description": "Aplicativo pessoal de finanças importado do arquivo Fiinances.apk no Google Drive (pacote com.pierrefinance.app).",
+      "category": "Finanças",
+      "developer": "Fagner Pinheiro",
       "isSelf": false,
-      "accentColor": "#D4D4D8",
+      "accentColor": "#22C55E",
       "platforms": [
-        "windows",
         "android"
       ],
       "identifiers": {
-        "androidPackage": "com.fapps.syncvault",
-        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\syncvault",
-        "windowsDisplayName": "SyncVault",
-        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\SyncVault",
-        "windowsExecutable": "SyncVault.exe",
-        "windowsVersionFile": "version.json"
+        "androidPackage": "com.pierrefinance.app"
       },
       "versions": [
         {
-          "version": "2.4.1",
-          "versionCode": 241,
-          "releaseDate": "2026-12-12",
+          "version": "1.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-20",
           "channel": "stable",
           "changelog": [
-            "Correção de conflito de nomes ao sincronizar arquivos acentuados no Windows.",
-            "Nova verificação de integridade delta reduzindo uso de banda em até 60%.",
-            "Backup incremental de câmera otimizado em segundo plano no Android."
+            "Primeira versão adicionada ao FAPPS Hub diretamente do Google Drive."
           ],
           "artifacts": {
-            "windows": {
-              "url": "https://releases.exemplo.fapps.dev/syncvault/2.4.1/SyncVault-2.4.1-windows.msi",
-              "sha256": "aa3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70819",
-              "sizeBytes": 54525952,
-              "installerType": "msi",
-              "silentArgs": [
-                "/qn",
-                "/norestart"
-              ]
-            },
             "android": {
-              "url": "https://releases.exemplo.fapps.dev/syncvault/2.4.1/SyncVault-2.4.1-android.apk",
-              "sha256": "bb4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a",
-              "sizeBytes": 31457280,
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fiinances-1.0.apk",
+              "sha256": "9d984942b76c55fa2c067b275e96636dedafcf688a9ad7f502a87e0337645221",
+              "sizeBytes": 3800326,
               "installerType": "apk"
             }
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "freino",
+      "name": "Freino",
+      "tagline": "Treinos, séries e evolução física",
+      "description": "Aplicativo Freino adicionado ao FAPPS Hub diretamente do arquivo Freino.apk no Google Drive (pacote com.freino.app).",
+      "category": "Saúde e Fitness",
+      "developer": "Fagner Pinheiro",
+      "isSelf": false,
+      "accentColor": "#E50914",
+      "platforms": [
+        "android"
+      ],
+      "identifiers": {
+        "androidPackage": "com.freino.app"
+      },
+      "versions": [
         {
-          "version": "2.3.0",
-          "versionCode": 230,
-          "releaseDate": "2026-09-22",
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-23",
           "channel": "stable",
           "changelog": [
-            "Versão portátil em pacote .zip para Windows sem necessidade de privilégios de administrador.",
-            "Novo seletor de cofres múltiplos com bloqueio biométrico.",
-            "Histórico de snapshots locais por 30 dias."
+            "Primeira versão adicionada ao FAPPS Hub diretamente do Google Drive."
           ],
           "artifacts": {
-            "windows": {
-              "url": "https://releases.exemplo.fapps.dev/syncvault/2.3.0/SyncVault-2.3.0-portable.zip",
-              "sha256": "cc5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b",
-              "sizeBytes": 49283072,
-              "installerType": "zip"
-            },
             "android": {
-              "url": "https://releases.exemplo.fapps.dev/syncvault/2.3.0/SyncVault-2.3.0-android.apk",
-              "sha256": "dd6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c",
-              "sizeBytes": 29884416,
-              "installerType": "apk"
-            }
-          }
-        },
-        {
-          "version": "2.1.5",
-          "versionCode": 215,
-          "releaseDate": "2026-06-11",
-          "channel": "legacy",
-          "changelog": [
-            "Correção de consumo de bateria em redes móveis.",
-            "Suporte a importação de chaves GPG antigas."
-          ],
-          "artifacts": {
-            "windows": {
-              "url": "https://releases.exemplo.fapps.dev/syncvault/2.1.5/SyncVault-2.1.5-portable.zip",
-              "sha256": "ee7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d",
-              "sizeBytes": 46137344,
-              "installerType": "zip"
-            },
-            "android": {
-              "url": "https://releases.exemplo.fapps.dev/syncvault/2.1.5/SyncVault-2.1.5-android.apk",
-              "sha256": "ff8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e",
-              "sizeBytes": 28311552,
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Freino-1.0.0.apk",
+              "sha256": "89be52d7e7df2ebed73b7ce1d94382c05d20480f29e28a329306c876e883b2e2",
+              "sizeBytes": 26708587,
               "installerType": "apk"
             }
           }

@@ -11,12 +11,14 @@ class AndroidPlatformBridge implements PlatformBridge {
       : _channel = channel ?? const MethodChannel(AppConstants.platformChannel);
 
   final MethodChannel _channel;
+  DevicePlatform _detectedPlatform = DevicePlatform.androidMobile;
 
   @override
   Future<DeviceDiagnostics> detectDevice() async {
     try {
       final raw = await _channel.invokeMapMethod<String, dynamic>('getDeviceInfo');
       if (raw == null) {
+        _detectedPlatform = DevicePlatform.androidMobile;
         return const DeviceDiagnostics(
           platform: DevicePlatform.androidMobile,
           osVersion: 'Android',
@@ -29,6 +31,7 @@ class AndroidPlatformBridge implements PlatformBridge {
       final platform = isTv
           ? DevicePlatform.androidTv
           : (isTablet ? DevicePlatform.androidTablet : DevicePlatform.androidMobile);
+      _detectedPlatform = platform;
 
       final manufacturer = (raw['manufacturer'] as String?) ?? '';
       final model = (raw['model'] as String?) ?? 'Android';
@@ -44,6 +47,7 @@ class AndroidPlatformBridge implements PlatformBridge {
         hasTouchscreen: hasTouch,
       );
     } on PlatformException {
+      _detectedPlatform = DevicePlatform.androidMobile;
       return const DeviceDiagnostics(
         platform: DevicePlatform.androidMobile,
         osVersion: 'Android',
@@ -54,7 +58,7 @@ class AndroidPlatformBridge implements PlatformBridge {
 
   @override
   Future<InstalledAppInfo> getInstalledApp(ManagedApp app) async {
-    final packageName = app.identifiers.androidPackage;
+    final packageName = app.identifiers.androidPackageFor(_detectedPlatform);
     if (packageName == null || packageName.isEmpty) {
       return InstalledAppInfo.notInstalled;
     }
@@ -122,7 +126,7 @@ class AndroidPlatformBridge implements PlatformBridge {
 
   @override
   Future<bool> launchApp(ManagedApp app) async {
-    final packageName = app.identifiers.androidPackage;
+    final packageName = app.identifiers.androidPackageFor(_detectedPlatform);
     if (packageName == null || packageName.isEmpty) return false;
     try {
       return await _channel.invokeMethod<bool>(
@@ -137,7 +141,7 @@ class AndroidPlatformBridge implements PlatformBridge {
 
   @override
   Future<bool> uninstallApp(ManagedApp app) async {
-    final packageName = app.identifiers.androidPackage;
+    final packageName = app.identifiers.androidPackageFor(_detectedPlatform);
     if (packageName == null || packageName.isEmpty) return false;
     try {
       return await _channel.invokeMethod<bool>(

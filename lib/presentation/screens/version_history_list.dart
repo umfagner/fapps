@@ -357,11 +357,14 @@ class _MetaChip extends StatelessWidget {
       children: [
         Icon(icon, size: 13, color: FappsColors.textMuted),
         const SizedBox(width: 5),
-        Text(
-          label,
-          style: mono
-              ? FappsTypography.mono(size: 11, color: FappsColors.textMuted)
-              : Theme.of(context).textTheme.bodySmall,
+        Flexible(
+          child: Text(
+            label,
+            overflow: TextOverflow.ellipsis,
+            style: mono
+                ? FappsTypography.mono(size: 11, color: FappsColors.textMuted)
+                : Theme.of(context).textTheme.bodySmall,
+          ),
         ),
       ],
     );

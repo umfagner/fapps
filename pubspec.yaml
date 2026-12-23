@@ -2,7 +2,7 @@ name: fapps
 description: "FAPPS — Central de Atualização de Aplicativos (Windows, Android, Tablet e Android TV)"
 publish_to: 'none'
 
-version: 1.0.0+100
+version: 1.1.0+110
 
 environment:
   sdk: ^3.14.0
@@ -33,6 +33,7 @@ flutter:
   assets:
     - assets/demo/manifest.json
     - assets/brand/
+    - assets/catalog_icons/
 
   fonts:
     - family: BarlowCondensed

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/fapps_tokens.dart';
 import '../../core/theme/fapps_typography.dart';
 import '../../core/utils/formatters.dart';
+import '../../domain/models/device_platform.dart';
 import '../../domain/models/installed_app_info.dart';
 import '../../domain/models/manifest_models.dart';
 import '../state/hub_controller.dart';
@@ -182,8 +183,9 @@ class _AppDetailPanelState extends State<AppDetailPanel> {
               borderRadius: FappsRadii.brMd,
               border: Border.all(color: FappsColors.borderSubtle),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
               children: [
                 _SegmentTab(
                   label: 'Visão Geral & Novidades',
@@ -192,7 +194,6 @@ class _AppDetailPanelState extends State<AppDetailPanel> {
                   isTv: widget.isTv,
                   onTap: () => setState(() => _selectedTab = 0),
                 ),
-                const SizedBox(width: 6),
                 _SegmentTab(
                   label: 'Versões (${app.versionsForPlatform(platform).length})',
                   icon: Icons.history_rounded,
@@ -207,6 +208,7 @@ class _AppDetailPanelState extends State<AppDetailPanel> {
           if (_selectedTab == 0)
             _OverviewTab(
               app: app,
+              platform: platform,
               latest: latest,
               latestArtifact: latestArtifact,
               installed: installed,
@@ -351,12 +353,14 @@ class _SegmentTab extends StatelessWidget {
 class _OverviewTab extends StatelessWidget {
   const _OverviewTab({
     required this.app,
+    required this.platform,
     required this.latest,
     required this.latestArtifact,
     required this.installed,
   });
 
   final ManagedApp app;
+  final DevicePlatform platform;
   final AppVersion? latest;
   final PlatformArtifact? latestArtifact;
   final InstalledAppInfo installed;
@@ -431,10 +435,12 @@ class _OverviewTab extends StatelessWidget {
                 value: app.platforms.map((p) => p.toUpperCase()).join(' • '),
                 mono: true,
               ),
-              if (app.identifiers.androidPackage != null)
+              if (app.identifiers.androidPackageFor(platform) != null)
                 _InfoRow(
-                  label: 'Pacote Android',
-                  value: app.identifiers.androidPackage!,
+                  label: platform == DevicePlatform.androidTv
+                      ? 'Pacote Android TV'
+                      : 'Pacote Android',
+                  value: app.identifiers.androidPackageFor(platform)!,
                   mono: true,
                 ),
               if (latestArtifact != null && latestArtifact!.sha256.isNotEmpty)

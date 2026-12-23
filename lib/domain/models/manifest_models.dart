@@ -191,6 +191,7 @@ class ManagedApp {
 class AppIdentifiers {
   const AppIdentifiers({
     this.androidPackage,
+    this.androidTvPackage,
     this.windowsRegistryKey,
     this.windowsDisplayName,
     this.windowsInstallDir,
@@ -199,15 +200,27 @@ class AppIdentifiers {
   });
 
   final String? androidPackage;
+  final String? androidTvPackage;
   final String? windowsRegistryKey;
   final String? windowsDisplayName;
   final String? windowsInstallDir;
   final String? windowsExecutable;
   final String? windowsVersionFile;
 
+  /// Retorna o `packageName` correto para a plataforma Android atual (TV pode ter pacote separado).
+  String? androidPackageFor(DevicePlatform platform) {
+    if (platform == DevicePlatform.androidTv &&
+        androidTvPackage != null &&
+        androidTvPackage!.isNotEmpty) {
+      return androidTvPackage;
+    }
+    return androidPackage;
+  }
+
   factory AppIdentifiers.fromJson(Map<String, dynamic> json) {
     return AppIdentifiers(
       androidPackage: (json['androidPackage'] as String?)?.trim(),
+      androidTvPackage: (json['androidTvPackage'] as String?)?.trim(),
       windowsRegistryKey: (json['windowsRegistryKey'] as String?)?.trim(),
       windowsDisplayName: (json['windowsDisplayName'] as String?)?.trim(),
       windowsInstallDir: (json['windowsInstallDir'] as String?)?.trim(),

@@ -30,7 +30,7 @@ class SettingsRepository {
   Future<SettingsSnapshot> load() async {
     final prefs = await _instance();
     final url = prefs.getString(AppConstants.prefManifestUrl) ?? AppConstants.defaultManifestUrl;
-    final useDemo = prefs.getBool(AppConstants.prefUseDemoManifest) ?? true;
+    final useDemo = prefs.getBool(AppConstants.prefUseDemoManifest) ?? false;
     final silentWin = prefs.getBool(AppConstants.prefSilentInstallWindows) ?? true;
     final lastSyncRaw = prefs.getString(AppConstants.prefLastSyncIso);
     final cachedJson = prefs.getString(AppConstants.prefCachedManifestJson);

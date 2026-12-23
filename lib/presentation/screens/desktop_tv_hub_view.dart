@@ -448,17 +448,11 @@ class _HomeDashboardPane extends StatelessWidget {
                   ),
                   const SizedBox(height: FappsSpacing.sm),
                   if (apps.isEmpty)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(FappsSpacing.xl),
-                      decoration: BoxDecoration(
-                        color: FappsColors.darkCharcoal,
-                        borderRadius: FappsRadii.brMd,
-                        border: Border.all(color: FappsColors.borderSubtle),
-                      ),
-                      child: const Text(
-                        'Nenhum aplicativo listado no manifesto suporta esta plataforma.',
-                      ),
+                    _EmptyPlatformCatalogCard(
+                      platformLabel: c.platform.displayLabel,
+                      otherApps: (c.manifest?.apps ?? const <ManagedApp>[])
+                          .where((a) => !a.isSelf && a.id != c.manifest?.selfAppId)
+                          .toList(growable: false),
                     )
                   else
                     GridView.builder(
@@ -838,6 +832,102 @@ class _UpdatesOverviewPane extends StatelessWidget {
                 ),
               ),
             ],
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyPlatformCatalogCard extends StatelessWidget {
+  const _EmptyPlatformCatalogCard({
+    required this.platformLabel,
+    required this.otherApps,
+  });
+
+  final String platformLabel;
+  final List<ManagedApp> otherApps;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(FappsSpacing.lg),
+      decoration: BoxDecoration(
+        color: FappsColors.darkCharcoal,
+        borderRadius: FappsRadii.brMd,
+        border: Border.all(color: FappsColors.borderSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.info_outline_rounded, color: FappsColors.sophisticatedRed, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Nenhum instalador para $platformLabel publicado ainda',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: FappsColors.pureWhite,
+                      ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            otherApps.isEmpty
+                ? 'Adicione pacotes compatíveis com $platformLabel no manifesto para instalá-los por aqui.'
+                : 'Os aplicativos abaixo estão disponíveis no seu catálogo para Android / Android TV. Quando você publicar versões Windows (.exe/.msi/.zip), elas aparecerão automaticamente aqui.',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          if (otherApps.isNotEmpty) ...[
+            const SizedBox(height: FappsSpacing.md),
+            const Divider(),
+            const SizedBox(height: FappsSpacing.sm),
+            for (final app in otherApps)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: [
+                    AppArtworkIcon(app: app, size: 40),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            app.name,
+                            style: const TextStyle(
+                              fontFamily: FappsTypography.uiFamily,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: FappsColors.pureWhite,
+                            ),
+                          ),
+                          Text(
+                            app.tagline,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Wrap(
+                      spacing: 6,
+                      children: [
+                        for (final plat in app.platforms)
+                          StatusBadge.platform(
+                            plat == 'android_tv' ? 'TV' : plat.toUpperCase(),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ],
       ),
     );

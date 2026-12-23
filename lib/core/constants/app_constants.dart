@@ -14,7 +14,7 @@ abstract final class AppConstants {
   static const String brandTvBannerAsset = 'assets/brand/fapps_tv_banner.png';
 
   static const String defaultManifestUrl =
-      'https://raw.githubusercontent.com/seu-usuario/fapps-manifest/main/manifest.json';
+      'https://raw.githubusercontent.com/umfagner/fapps/main/manifest.json';
 
   static const String prefManifestUrl = 'fapps.manifest_url';
   static const String prefUseDemoManifest = 'fapps.use_demo_manifest';

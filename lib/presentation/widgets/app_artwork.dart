@@ -16,8 +16,14 @@ Color parseAppAccent(String hex) {
 
 IconData _iconForApp(ManagedApp app) {
   final id = app.id.toLowerCase();
-  if (id.contains('cine') || id.contains('stream') || id.contains('media')) {
+  if (id.contains('fanuer') || id.contains('cine') || id.contains('stream') || id.contains('media')) {
     return Icons.play_circle_filled_rounded;
+  }
+  if (id.contains('fiinance') || id.contains('mordida') || id.contains('finance')) {
+    return Icons.account_balance_wallet_rounded;
+  }
+  if (id.contains('freino') || id.contains('treino') || id.contains('fit')) {
+    return Icons.fitness_center_rounded;
   }
   if (id.contains('vault') || id.contains('sync') || id.contains('backup')) {
     return Icons.shield_rounded;
@@ -25,6 +31,10 @@ IconData _iconForApp(ManagedApp app) {
   switch (app.category.toLowerCase()) {
     case 'entretenimento':
       return Icons.movie_creation_rounded;
+    case 'finanças':
+      return Icons.account_balance_wallet_rounded;
+    case 'saúde e fitness':
+      return Icons.fitness_center_rounded;
     case 'produtividade':
       return Icons.work_rounded;
     case 'sistema':
@@ -34,7 +44,7 @@ IconData _iconForApp(ManagedApp app) {
   }
 }
 
-/// Ícone estilizado do aplicativo (usa `iconUrl` quando existir, ou monograma da marca FAPPS).
+/// Ícone estilizado do aplicativo (usa `iconUrl` quando existir, com fallback embutido ou monograma FAPPS).
 class AppArtworkIcon extends StatelessWidget {
   const AppArtworkIcon({
     super.key,
@@ -53,12 +63,33 @@ class AppArtworkIcon extends StatelessWidget {
 
     final accent = parseAppAccent(app.accentColorHex);
     final radius = BorderRadius.circular(size * 0.24);
+    final localAsset = app.id == 'fanuerflix' ? 'assets/catalog_icons/fanuerflix.png' : null;
 
     if (app.iconUrl != null && app.iconUrl!.isNotEmpty) {
       return ClipRRect(
         borderRadius: radius,
         child: Image.network(
           app.iconUrl!,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => localAsset != null
+              ? Image.asset(
+                  localAsset,
+                  width: size,
+                  height: size,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => _fallback(accent, radius),
+                )
+              : _fallback(accent, radius),
+        ),
+      );
+    }
+    if (localAsset != null) {
+      return ClipRRect(
+        borderRadius: radius,
+        child: Image.asset(
+          localAsset,
           width: size,
           height: size,
           fit: BoxFit.cover,

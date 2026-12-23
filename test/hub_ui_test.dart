@@ -95,7 +95,9 @@ HubController _createController({
   String selfVersion = '1.0.0',
   int selfVersionCode = 100,
 }) {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({
+    'fapps.use_demo_manifest': true,
+  });
   final settingsRepo = SettingsRepository();
   final manifestRepo = ManifestRepository(
     settingsRepository: settingsRepo,
@@ -126,7 +128,7 @@ void main() {
     expect(theme.colorScheme.onPrimary, FappsColors.pureWhite);
   });
 
-  testWidgets('Desktop Windows view renders sidebar, self-update banner, and version rollback tab',
+  testWidgets('Desktop Windows view renders self-update banner and Android/TV catalog summary',
       (tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -135,20 +137,8 @@ void main() {
 
     final controller = _createController(
       platform: DevicePlatform.windows,
-      installedMap: const {
-        'cinestream-pro': InstalledAppInfo(
-          isInstalled: true,
-          versionName: '3.1.4',
-          versionCode: 314,
-          detectionSource: 'Registro do Windows',
-        ),
-        'syncvault': InstalledAppInfo(
-          isInstalled: true,
-          versionName: '2.4.1',
-          versionCode: 241,
-          detectionSource: 'Registro do Windows',
-        ),
-      },
+      selfVersion: '1.0.0',
+      selfVersionCode: 100,
     );
 
     await tester.pumpWidget(FappsApp(controller: controller, skipSplashDelay: true));
@@ -159,30 +149,14 @@ void main() {
     expect(find.text('Nova versão da Central FAPPS disponível'), findsOneWidget);
     expect(find.text('Atualizar Tudo'), findsOneWidget);
 
-    // Ambos apps aparecem no Windows
-    expect(find.text('CineStream Pro'), findsWidgets);
-    expect(find.text('SyncVault'), findsWidgets);
-
-    // Seleciona CineStream Pro e abre aba Versões
-    final cineItem = find.text('CineStream Pro').first;
-    await tester.ensureVisible(cineItem);
-    await tester.tap(cineItem);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Atualizar'), findsOneWidget);
-    final versionsTab = find.text('Versões (3)');
-    await tester.ensureVisible(versionsTab);
-    await tester.tap(versionsTab);
-    await tester.pumpAndSettle();
-
-    expect(find.text('v3.2.0'), findsWidgets);
-    expect(find.text('v3.1.4'), findsWidgets);
-    expect(find.text('v3.0.0'), findsOneWidget);
-    expect(find.text('Versão Atual'), findsOneWidget);
-    expect(find.text('Fazer Downgrade'), findsOneWidget);
+    // Como os 3 apps são Android/TV, o Windows exibe o resumo do catálogo publicado
+    expect(find.text('Nenhum instalador para Windows PC publicado ainda'), findsOneWidget);
+    expect(find.text('FanuerFlix'), findsOneWidget);
+    expect(find.text('Mordida de Leão'), findsOneWidget);
+    expect(find.text('Freino'), findsOneWidget);
   });
 
-  testWidgets('Android TV filters out SyncVault, supports D-Pad focus, and warns on downgrade',
+  testWidgets('Android TV filters to FanuerFlix TV package and supports D-Pad focus',
       (tester) async {
     tester.view.physicalSize = const Size(1280, 720);
     tester.view.devicePixelRatio = 1.0;
@@ -191,11 +165,13 @@ void main() {
 
     final controller = _createController(
       platform: DevicePlatform.androidTv,
+      selfVersion: '1.1.0',
+      selfVersionCode: 110,
       installedMap: const {
-        'cinestream-pro': InstalledAppInfo(
+        'fanuerflix': InstalledAppInfo(
           isInstalled: true,
-          versionName: '3.2.0',
-          versionCode: 320,
+          versionName: '1.4.0',
+          versionCode: 5,
           detectionSource: 'PackageManager',
         ),
       },
@@ -205,24 +181,60 @@ void main() {
     await tester.pump();
     await tester.pumpAndSettle();
 
-    // Filtro de plataforma Android TV exclui SyncVault
+    // Filtro Android TV exibe apenas FanuerFlix
     expect(find.text('ANDROID TV'), findsOneWidget);
-    expect(find.text('CineStream Pro'), findsWidgets);
-    expect(find.text('SyncVault'), findsNothing);
+    expect(find.text('FanuerFlix'), findsWidgets);
+    expect(find.text('Mordida de Leão'), findsNothing);
+    expect(find.text('Freino'), findsNothing);
 
     // Simula navegação D-Pad seta para baixo
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pumpAndSettle();
 
-    // Seleciona CineStream Pro e checa botão Abrir (já atualizado)
-    final cineItem = find.text('CineStream Pro').first;
-    await tester.ensureVisible(cineItem);
-    await tester.tap(cineItem);
+    // Abre detalhes e verifica botão Abrir + pacote Android TV
+    final fanuerItem = find.text('FanuerFlix').first;
+    await tester.ensureVisible(fanuerItem);
+    await tester.tap(fanuerItem);
     await tester.pumpAndSettle();
     expect(find.text('Abrir'), findsOneWidget);
+    expect(find.text('com.streamflix.iptv.tv'), findsOneWidget);
+  });
 
-    // Abre aba Versões e aciona Downgrade
-    final versionsTab = find.text('Versões (3)');
+  testWidgets('Mobile view lists all 3 Drive apps, supports rollback dialog, and opens Settings',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final controller = _createController(
+      platform: DevicePlatform.androidMobile,
+      selfVersion: '1.1.0',
+      selfVersionCode: 110,
+      installedMap: const {
+        'fanuerflix': InstalledAppInfo(
+          isInstalled: true,
+          versionName: '1.4.0',
+          versionCode: 5,
+          detectionSource: 'PackageManager',
+        ),
+      },
+    );
+    await tester.pumpWidget(FappsApp(controller: controller, skipSplashDelay: true));
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
+    expect(find.text('FanuerFlix'), findsOneWidget);
+    expect(find.text('Mordida de Leão'), findsOneWidget);
+    expect(find.text('Freino'), findsOneWidget);
+
+    // Abre FanuerFlix -> Versões (2) -> Fazer Downgrade para v1.0.0
+    await tester.tap(find.text('FanuerFlix'));
+    await tester.pumpAndSettle();
+    expect(find.text('com.streamflix.iptv'), findsOneWidget);
+
+    final versionsTab = find.text('Versões (2)');
     await tester.ensureVisible(versionsTab);
     await tester.tap(versionsTab);
     await tester.pumpAndSettle();
@@ -231,32 +243,16 @@ void main() {
     await tester.ensureVisible(downgradeBtn);
     await tester.tap(downgradeBtn);
     await tester.pumpAndSettle();
-
-    // Exibe aviso de desinstalação no Android
     expect(find.text('Downgrade no Android'), findsOneWidget);
-    expect(find.text('Desinstalar Primeiro'), findsOneWidget);
-  });
 
-  testWidgets('Mobile view shows Brand Kit hero card and Settings manifest URL input',
-      (tester) async {
-    tester.view.physicalSize = const Size(412, 915);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    final controller = _createController(platform: DevicePlatform.androidMobile);
-    await tester.pumpWidget(FappsApp(controller: controller, skipSplashDelay: true));
-    await tester.pump();
+    // Fecha diálogo, volta e navega até Ajustes
+    await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
-
-    expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
-    expect(find.text('Atualizar Tudo'), findsOneWidget);
-    expect(find.text('CineStream Pro'), findsOneWidget);
-
-    // Navega até Ajustes
-    final settingsNav = find.text('Ajustes');
-    await tester.ensureVisible(settingsNav);
-    await tester.tap(settingsNav);
+    final backBtn = find.text('Voltar');
+    await tester.ensureVisible(backBtn);
+    await tester.tap(backBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
 
     expect(find.text('Manifesto Remoto (manifest.json)'), findsOneWidget);
