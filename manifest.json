@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "hubName": "FAPPS",
+  "updatedAt": "2026-12-23T18:00:00Z",
+  "selfAppId": "fapps-hub",
+  "apps": [
+    {
+      "id": "fapps-hub",
+      "name": "FAPPS Hub",
+      "tagline": "Central de Atualização de Aplicativos",
+      "description": "A própria Central FAPPS listada no manifesto para detectar novas compilações, baixar com validação SHA-256 e executar a auto-atualização em Windows, Android e Android TV.",
+      "category": "Sistema",
+      "developer": "FAPPS Studio",
+      "isSelf": true,
+      "accentColor": "#E50914",
+      "platforms": [
+        "windows",
+        "android",
+        "android_tv"
+      ],
+      "identifiers": {
+        "androidPackage": "com.fapps.hub",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fapps-hub",
+        "windowsDisplayName": "FAPPS Hub",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\FAPPS",
+        "windowsExecutable": "fapps.exe",
+        "windowsVersionFile": "version.json"
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "versionCode": 110,
+          "releaseDate": "2026-12-20",
+          "channel": "stable",
+          "changelog": [
+            "Novo motor de validação SHA-256 em streaming para pacotes acima de 1 GB.",
+            "Indicador de foco D-Pad refinado com alto contraste para Android TV.",
+            "Reaproveitamento automático de pacotes já verificados durante downgrade.",
+            "Melhorias de desempenho na sincronização do manifesto remoto."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.1.0/fapps-hub-1.1.0-windows-setup.exe",
+              "sha256": "a3f8c2d9e4b170659c2d8e4f1a0b3c5d7e9f1a2b3c4d5e6f7a8b9c0d1e2f3a4b",
+              "sizeBytes": 42856448,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
+              ]
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.1.0/fapps-hub-1.1.0-universal.apk",
+              "sha256": "b7c4d1e8f2a903647b5c8d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a",
+              "sizeBytes": 28642304,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.1.0/fapps-hub-1.1.0-universal.apk",
+              "sha256": "b7c4d1e8f2a903647b5c8d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a",
+              "sizeBytes": 28642304,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "versionCode": 100,
+          "releaseDate": "2026-11-15",
+          "channel": "stable",
+          "changelog": [
+            "Lançamento inicial da Central FAPPS com suporte a Windows, Android Mobile, Tablet e Android TV.",
+            "Leitura de manifesto remoto com cache offline e verificação de integridade SHA-256.",
+            "Histórico completo de versões com suporte a rollback/downgrade."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.0.0/fapps-hub-1.0.0-windows-setup.exe",
+              "sha256": "c1d2e3f4a5b60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e",
+              "sizeBytes": 41205760,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART"
+              ]
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.0.0/fapps-hub-1.0.0-universal.apk",
+              "sha256": "d2e3f4a5b6c71829304a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e",
+              "sizeBytes": 27103232,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://releases.exemplo.fapps.dev/fapps-hub/1.0.0/fapps-hub-1.0.0-universal.apk",
+              "sha256": "d2e3f4a5b6c71829304a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e",
+              "sizeBytes": 27103232,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cinestream-pro",
+      "name": "CineStream Pro",
+      "tagline": "Player 4K HDR com biblioteca sincronizada",
+      "description": "Reprodutor multimídia pessoal com aceleração por hardware, legendas inteligentes, perfil infantil e navegação otimizada tanto para mouse/toque quanto para controle remoto de Android TV.",
+      "category": "Entretenimento",
+      "developer": "FAPPS Studio",
+      "isSelf": false,
+      "accentColor": "#E50914",
+      "platforms": [
+        "windows",
+        "android",
+        "android_tv"
+      ],
+      "identifiers": {
+        "androidPackage": "com.fapps.cinestream",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\cinestream-pro",
+        "windowsDisplayName": "CineStream Pro",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\CineStreamPro",
+        "windowsExecutable": "CineStreamPro.exe",
+        "windowsVersionFile": "version.json"
+      },
+      "versions": [
+        {
+          "version": "3.2.0",
+          "versionCode": 320,
+          "releaseDate": "2026-12-18",
+          "channel": "stable",
+          "changelog": [
+            "Decodificação AV1 por hardware no Windows 11 e em TV Boxes compatíveis.",
+            "Sincronização instantânea do ponto de reprodução entre PC, celular e TV.",
+            "Novo modo cinema com contraste aprimorado e controles simplificados no D-Pad.",
+            "Correção de travamento ao alternar faixas de áudio TrueHD."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.2.0/CineStreamPro-3.2.0-setup.exe",
+              "sha256": "11a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80",
+              "sizeBytes": 118489088,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.2.0/CineStreamPro-3.2.0-mobile.apk",
+              "sha256": "22b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
+              "sizeBytes": 64225280,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.2.0/CineStreamPro-3.2.0-tv.apk",
+              "sha256": "33c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2",
+              "sizeBytes": 67895296,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "3.1.4",
+          "versionCode": 314,
+          "releaseDate": "2026-10-29",
+          "channel": "stable",
+          "changelog": [
+            "Suporte a legendas ASS/SSA com fontes embutidas.",
+            "Ajuste fino no buffer adaptativo para conexões Wi-Fi instáveis.",
+            "Correção de escala DPI em monitores ultrawide no Windows."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.1.4/CineStreamPro-3.1.4-setup.msi",
+              "sha256": "44d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3",
+              "sizeBytes": 112197632,
+              "installerType": "msi",
+              "silentArgs": [
+                "/qn",
+                "/norestart"
+              ]
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.1.4/CineStreamPro-3.1.4-mobile.apk",
+              "sha256": "55e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4",
+              "sizeBytes": 61997056,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.1.4/CineStreamPro-3.1.4-tv.apk",
+              "sha256": "66f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5",
+              "sizeBytes": 64749568,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "3.0.0",
+          "versionCode": 300,
+          "releaseDate": "2026-08-04",
+          "channel": "legacy",
+          "changelog": [
+            "Redesign completo da interface com navegação por controle remoto.",
+            "Catálogo local de pastas SMB e servidores DLNA.",
+            "Estreia da fila de reprodução contínua (mantida para compatibilidade com Android 7)."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.0.0/CineStreamPro-3.0.0-setup.exe",
+              "sha256": "7708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
+              "sizeBytes": 105906176,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.0.0/CineStreamPro-3.0.0-mobile.apk",
+              "sha256": "88192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7",
+              "sizeBytes": 58720256,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://releases.exemplo.fapps.dev/cinestream-pro/3.0.0/CineStreamPro-3.0.0-tv.apk",
+              "sha256": "992a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708",
+              "sizeBytes": 60817408,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "syncvault",
+      "name": "SyncVault",
+      "tagline": "Cofre criptografado e backup automático",
+      "description": "Ferramenta de sincronização ponto-a-ponto e backup local criptografado AES-256 para documentos, fotos e chaves. Disponível exclusivamente para Windows, celulares e tablets Android.",
+      "category": "Produtividade",
+      "developer": "FAPPS Studio",
+      "isSelf": false,
+      "accentColor": "#D4D4D8",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "identifiers": {
+        "androidPackage": "com.fapps.syncvault",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\syncvault",
+        "windowsDisplayName": "SyncVault",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\SyncVault",
+        "windowsExecutable": "SyncVault.exe",
+        "windowsVersionFile": "version.json"
+      },
+      "versions": [
+        {
+          "version": "2.4.1",
+          "versionCode": 241,
+          "releaseDate": "2026-12-12",
+          "channel": "stable",
+          "changelog": [
+            "Correção de conflito de nomes ao sincronizar arquivos acentuados no Windows.",
+            "Nova verificação de integridade delta reduzindo uso de banda em até 60%.",
+            "Backup incremental de câmera otimizado em segundo plano no Android."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/syncvault/2.4.1/SyncVault-2.4.1-windows.msi",
+              "sha256": "aa3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70819",
+              "sizeBytes": 54525952,
+              "installerType": "msi",
+              "silentArgs": [
+                "/qn",
+                "/norestart"
+              ]
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/syncvault/2.4.1/SyncVault-2.4.1-android.apk",
+              "sha256": "bb4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a",
+              "sizeBytes": 31457280,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "2.3.0",
+          "versionCode": 230,
+          "releaseDate": "2026-09-22",
+          "channel": "stable",
+          "changelog": [
+            "Versão portátil em pacote .zip para Windows sem necessidade de privilégios de administrador.",
+            "Novo seletor de cofres múltiplos com bloqueio biométrico.",
+            "Histórico de snapshots locais por 30 dias."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/syncvault/2.3.0/SyncVault-2.3.0-portable.zip",
+              "sha256": "cc5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b",
+              "sizeBytes": 49283072,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/syncvault/2.3.0/SyncVault-2.3.0-android.apk",
+              "sha256": "dd6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c",
+              "sizeBytes": 29884416,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "2.1.5",
+          "versionCode": 215,
+          "releaseDate": "2026-06-11",
+          "channel": "legacy",
+          "changelog": [
+            "Correção de consumo de bateria em redes móveis.",
+            "Suporte a importação de chaves GPG antigas."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://releases.exemplo.fapps.dev/syncvault/2.1.5/SyncVault-2.1.5-portable.zip",
+              "sha256": "ee7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d",
+              "sizeBytes": 46137344,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://releases.exemplo.fapps.dev/syncvault/2.1.5/SyncVault-2.1.5-android.apk",
+              "sha256": "ff8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e",
+              "sizeBytes": 28311552,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

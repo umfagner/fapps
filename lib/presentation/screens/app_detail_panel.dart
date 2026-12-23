@@ -1,0 +1,542 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/fapps_tokens.dart';
+import '../../core/theme/fapps_typography.dart';
+import '../../core/utils/formatters.dart';
+import '../../domain/models/installed_app_info.dart';
+import '../../domain/models/manifest_models.dart';
+import '../state/hub_controller.dart';
+import '../widgets/app_action_button.dart';
+import '../widgets/app_artwork.dart';
+import '../widgets/fapps_focusable.dart';
+import '../widgets/status_badge.dart';
+import 'version_history_list.dart';
+
+class AppDetailPanel extends StatefulWidget {
+  const AppDetailPanel({
+    super.key,
+    required this.controller,
+    required this.app,
+    required this.onInstallVersion,
+    this.onBack,
+    this.isTv = false,
+  });
+
+  final HubController controller;
+  final ManagedApp app;
+  final Future<void> Function(ManagedApp app, AppVersion version) onInstallVersion;
+  final VoidCallback? onBack;
+  final bool isTv;
+
+  @override
+  State<AppDetailPanel> createState() => _AppDetailPanelState();
+}
+
+class _AppDetailPanelState extends State<AppDetailPanel> {
+  int _selectedTab = 0; // 0 = Visão Geral, 1 = Versões
+
+  @override
+  void didUpdateWidget(covariant AppDetailPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.app.id != widget.app.id) {
+      _selectedTab = 0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    final app = widget.app;
+    final platform = c.platform;
+    final installed = c.installedInfoFor(app);
+    final status = c.statusFor(app);
+    final latest = app.latestVersionForPlatform(platform);
+    final latestArtifact = latest?.artifactForPlatform(platform);
+    final download = c.downloadFor(app.id);
+
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(widget.isTv ? FappsSpacing.xl : FappsSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.onBack != null) ...[
+            FappsFocusable(
+              isTv: widget.isTv,
+              onPressed: widget.onBack,
+              borderRadius: FappsRadii.brSm,
+              backgroundColor: FappsColors.darkCharcoal,
+              borderColor: FappsColors.borderSubtle,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              semanticLabel: 'Voltar',
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.arrow_back_rounded, size: 18, color: FappsColors.pureWhite),
+                  SizedBox(width: 6),
+                  Text(
+                    'Voltar',
+                    style: TextStyle(
+                      fontFamily: FappsTypography.uiFamily,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: FappsColors.pureWhite,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: FappsSpacing.md),
+          ],
+          AppHeroBanner(
+            app: app,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 18,
+                  runSpacing: 16,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    AppArtworkIcon(app: app, size: widget.isTv ? 84 : 74),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 220, maxWidth: 580),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              StatusBadge.forInstallStatus(status),
+                              StatusBadge.platform(platform.shortLabel),
+                              StatusBadge(
+                                label: app.category.toUpperCase(),
+                                foreground: FappsColors.textSecondary,
+                                background: FappsColors.surfaceSubtle,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            app.name,
+                            style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  color: FappsColors.pureWhite,
+                                ),
+                          ),
+                          if (app.tagline.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              app.tagline,
+                              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: FappsColors.textSecondary,
+                                  ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: FappsSpacing.lg),
+                Wrap(
+                  spacing: 14,
+                  runSpacing: 12,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (latest != null)
+                      AppActionButton(
+                        status: status,
+                        downloadState: download,
+                        isTv: widget.isTv,
+                        onInstall: () => widget.onInstallVersion(app, latest),
+                        onUpdate: () => widget.onInstallVersion(app, latest),
+                        onOpen: () => c.launchApp(app),
+                        onCancel: () => c.cancelDownload(app.id),
+                      ),
+                    _VersionStatusChip(
+                      label: 'INSTALADA',
+                      value: installed.displayVersion,
+                      subValue: installed.isInstalled ? installed.detectionSource : null,
+                    ),
+                    if (latest != null)
+                      _VersionStatusChip(
+                        label: 'DISPONÍVEL',
+                        value: 'v${latest.version}',
+                        highlight: status == AppInstallStatus.updateAvailable,
+                        subValue: latestArtifact != null
+                            ? '${latestArtifact.installerType.badgeLabel} • ${formatBytes(latestArtifact.sizeBytes)}'
+                            : null,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: FappsSpacing.lg),
+          // Seletor de Abas estilizado FAPPS (totalmente focável via D-Pad)
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: FappsColors.surfaceSidebar,
+              borderRadius: FappsRadii.brMd,
+              border: Border.all(color: FappsColors.borderSubtle),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _SegmentTab(
+                  label: 'Visão Geral & Novidades',
+                  icon: Icons.article_outlined,
+                  selected: _selectedTab == 0,
+                  isTv: widget.isTv,
+                  onTap: () => setState(() => _selectedTab = 0),
+                ),
+                const SizedBox(width: 6),
+                _SegmentTab(
+                  label: 'Versões (${app.versionsForPlatform(platform).length})',
+                  icon: Icons.history_rounded,
+                  selected: _selectedTab == 1,
+                  isTv: widget.isTv,
+                  onTap: () => setState(() => _selectedTab = 1),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: FappsSpacing.lg),
+          if (_selectedTab == 0)
+            _OverviewTab(
+              app: app,
+              latest: latest,
+              latestArtifact: latestArtifact,
+              installed: installed,
+            )
+          else
+            VersionHistoryList(
+              app: app,
+              platform: platform,
+              installedInfo: installed,
+              downloadState: download,
+              isTv: widget.isTv,
+              onSelectVersion: (version) => widget.onInstallVersion(app, version),
+            ),
+          const SizedBox(height: FappsSpacing.xxl),
+        ],
+      ),
+    );
+  }
+}
+
+class _VersionStatusChip extends StatelessWidget {
+  const _VersionStatusChip({
+    required this.label,
+    required this.value,
+    this.subValue,
+    this.highlight = false,
+  });
+
+  final String label;
+  final String value;
+  final String? subValue;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      decoration: BoxDecoration(
+        color: highlight
+            ? FappsColors.sophisticatedRed.withValues(alpha: 0.14)
+            : FappsColors.deepBlack.withValues(alpha: 0.55),
+        borderRadius: FappsRadii.brSm,
+        border: Border.all(
+          color: highlight
+              ? FappsColors.sophisticatedRed.withValues(alpha: 0.65)
+              : FappsColors.borderStrong,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: FappsTypography.mono(
+              size: 9.5,
+              weight: FontWeight.w600,
+              color: highlight ? FappsColors.sophisticatedRedHover : FappsColors.textMuted,
+              letterSpacing: 1.0,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: FappsTypography.mono(
+              size: 14,
+              weight: FontWeight.w600,
+              color: FappsColors.pureWhite,
+            ),
+          ),
+          if (subValue != null && subValue!.isNotEmpty) ...[
+            const SizedBox(height: 1),
+            Text(
+              subValue!,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 10.5),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SegmentTab extends StatelessWidget {
+  const _SegmentTab({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.isTv,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final bool isTv;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return FappsFocusable(
+      isTv: isTv,
+      selected: selected,
+      onPressed: onTap,
+      borderRadius: FappsRadii.brSm,
+      backgroundColor: selected ? FappsColors.sophisticatedRed : Colors.transparent,
+      selectedBackgroundColor: FappsColors.sophisticatedRed,
+      focusedBackgroundColor: selected
+          ? FappsColors.sophisticatedRedHover
+          : FappsColors.surfaceElevated,
+      borderColor: Colors.transparent,
+      padding: EdgeInsets.symmetric(
+        horizontal: isTv ? 18 : 14,
+        vertical: isTv ? 11 : 9,
+      ),
+      scaleOnFocus: false,
+      semanticLabel: label,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 16,
+            color: selected ? FappsColors.pureWhite : FappsColors.textSecondary,
+          ),
+          const SizedBox(width: 7),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: FappsTypography.uiFamily,
+              fontSize: isTv ? 14 : 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? FappsColors.pureWhite : FappsColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OverviewTab extends StatelessWidget {
+  const _OverviewTab({
+    required this.app,
+    required this.latest,
+    required this.latestArtifact,
+    required this.installed,
+  });
+
+  final ManagedApp app;
+  final AppVersion? latest;
+  final PlatformArtifact? latestArtifact;
+  final InstalledAppInfo installed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionCard(
+          title: 'Sobre o aplicativo',
+          child: Text(
+            app.description,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        ),
+        const SizedBox(height: FappsSpacing.md),
+        if (latest != null && latest!.changelog.isNotEmpty) ...[
+          _SectionCard(
+            title: 'Novidades da versão v${latest!.version}',
+            trailing: Text(
+              formatDatePtBr(latest!.releaseDate),
+              style: FappsTypography.mono(size: 11.5, color: FappsColors.textMuted),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final item in latest!.changelog)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 7),
+                          child: SizedBox(
+                            width: 6,
+                            height: 6,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: FappsColors.sophisticatedRed,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            item,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  color: FappsColors.pureWhite.withValues(alpha: 0.9),
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: FappsSpacing.md),
+        ],
+        _SectionCard(
+          title: 'Ficha técnica',
+          child: Column(
+            children: [
+              _InfoRow(label: 'Desenvolvedor', value: app.developer),
+              _InfoRow(label: 'Categoria', value: app.category),
+              _InfoRow(
+                label: 'Plataformas suportadas',
+                value: app.platforms.map((p) => p.toUpperCase()).join(' • '),
+                mono: true,
+              ),
+              if (app.identifiers.androidPackage != null)
+                _InfoRow(
+                  label: 'Pacote Android',
+                  value: app.identifiers.androidPackage!,
+                  mono: true,
+                ),
+              if (latestArtifact != null && latestArtifact!.sha256.isNotEmpty)
+                _InfoRow(
+                  label: 'SHA-256 (Mais recente)',
+                  value: shortSha256(latestArtifact!.sha256),
+                  mono: true,
+                ),
+              _InfoRow(
+                label: 'Origem da detecção',
+                value: installed.isInstalled ? installed.detectionSource : 'Não instalado',
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.title,
+    required this.child,
+    this.trailing,
+  });
+
+  final String title;
+  final Widget child;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(FappsSpacing.lg),
+      decoration: BoxDecoration(
+        color: FappsColors.darkCharcoal,
+        borderRadius: FappsRadii.brMd,
+        border: Border.all(color: FappsColors.borderSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: FappsColors.pureWhite,
+                      ),
+                ),
+              ),
+              ?trailing,
+            ],
+          ),
+          const SizedBox(height: 12),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
+    required this.label,
+    required this.value,
+    this.mono = false,
+  });
+
+  final String label;
+  final String value;
+  final bool mono;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 170,
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: mono
+                  ? FappsTypography.mono(size: 12, color: FappsColors.textPrimary)
+                  : Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: FappsColors.textPrimary,
+                      ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
