@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-23T23:10:00Z",
+  "updatedAt": "2026-12-23T23:20:00Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -41,8 +41,8 @@
           "artifacts": {
             "windows": {
               "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Windows-Setup.exe",
-              "sha256": "",
-              "sizeBytes": 0,
+              "sha256": "56e66e2edd2b6913dc4350d37f2eabc9321001cc8738503b9321d8a6410ccb37",
+              "sizeBytes": 11658305,
               "installerType": "exe",
               "silentArgs": [
                 "/VERYSILENT",
@@ -52,14 +52,14 @@
             },
             "android": {
               "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
-              "sha256": "",
-              "sizeBytes": 0,
+              "sha256": "9c368783d264ec2be4cc23a668b8b39c7d77804315cd6e382d318e3e09b470f8",
+              "sizeBytes": 53449008,
               "installerType": "apk"
             },
             "android_tv": {
               "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
-              "sha256": "",
-              "sizeBytes": 0,
+              "sha256": "9c368783d264ec2be4cc23a668b8b39c7d77804315cd6e382d318e3e09b470f8",
+              "sizeBytes": 53449008,
               "installerType": "apk"
             }
           }
