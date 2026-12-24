@@ -20,13 +20,13 @@ void main() {
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.windows)?.version, '1.1.0');
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.androidTv)?.version, '1.1.0');
 
-    // Windows ainda não tem apps além da própria central
+    // Windows lista FontasPro (excluindo a própria central)
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
-    expect(windowsApps, isEmpty);
+    expect(windowsApps.map((a) => a.id).toList(), ['fontaspro']);
 
-    // Android Mobile lista os 3 apps reais do Drive
+    // Android Mobile lista os 4 apps reais do Drive
     final mobileApps = manifest.appsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fiinances', 'freino']);
+    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fiinances', 'freino']);
 
     // Android TV lista apenas o FanuerFlix e resolve o pacote dedicado de TV
     final tvApps = manifest.appsForPlatform(DevicePlatform.androidTv);

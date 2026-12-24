@@ -128,7 +128,7 @@ void main() {
     expect(theme.colorScheme.onPrimary, FappsColors.pureWhite);
   });
 
-  testWidgets('Desktop Windows view renders self-update banner and Android/TV catalog summary',
+  testWidgets('Desktop Windows view renders self-update banner and FontasPro installer',
       (tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -149,11 +149,11 @@ void main() {
     expect(find.text('Nova versão da Central FAPPS disponível'), findsOneWidget);
     expect(find.text('Atualizar Tudo'), findsOneWidget);
 
-    // Como os 3 apps são Android/TV, o Windows exibe o resumo do catálogo publicado
-    expect(find.text('Nenhum instalador para Windows PC publicado ainda'), findsOneWidget);
-    expect(find.text('FanuerFlix'), findsOneWidget);
-    expect(find.text('Mordida de Leão'), findsOneWidget);
-    expect(find.text('Freino'), findsOneWidget);
+    // FontasPro aparece no Windows e abre detalhes com botão Instalar
+    expect(find.text('FontasPro'), findsWidgets);
+    await tester.tap(find.text('FontasPro').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Instalar'), findsOneWidget);
   });
 
   testWidgets('Android TV filters to FanuerFlix TV package and supports D-Pad focus',
@@ -226,6 +226,7 @@ void main() {
 
     expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsOneWidget);
+    expect(find.text('FIFRAS'), findsOneWidget);
     expect(find.text('Mordida de Leão'), findsOneWidget);
     expect(find.text('Freino'), findsOneWidget);
 

@@ -22,6 +22,9 @@ IconData _iconForApp(ManagedApp app) {
   if (id.contains('fiinance') || id.contains('mordida') || id.contains('finance')) {
     return Icons.account_balance_wallet_rounded;
   }
+  if (id.contains('fifra') || id.contains('cifra') || id.contains('music')) {
+    return Icons.music_note_rounded;
+  }
   if (id.contains('freino') || id.contains('treino') || id.contains('fit')) {
     return Icons.fitness_center_rounded;
   }
@@ -31,6 +34,8 @@ IconData _iconForApp(ManagedApp app) {
   switch (app.category.toLowerCase()) {
     case 'entretenimento':
       return Icons.movie_creation_rounded;
+    case 'música':
+      return Icons.music_note_rounded;
     case 'finanças':
       return Icons.account_balance_wallet_rounded;
     case 'saúde e fitness':
@@ -63,7 +68,11 @@ class AppArtworkIcon extends StatelessWidget {
 
     final accent = parseAppAccent(app.accentColorHex);
     final radius = BorderRadius.circular(size * 0.24);
-    final localAsset = app.id == 'fanuerflix' ? 'assets/catalog_icons/fanuerflix.png' : null;
+    final localAsset = switch (app.id) {
+      'fanuerflix' => 'assets/catalog_icons/fanuerflix.png',
+      'fifras' => 'assets/catalog_icons/fifras.png',
+      _ => null,
+    };
 
     if (app.iconUrl != null && app.iconUrl!.isNotEmpty) {
       return ClipRRect(
