@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-24T23:02:47Z",
+  "updatedAt": "2026-12-24T23:39:39Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -255,6 +255,32 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "versionCode": 3,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Extração e destaque de acordes clicáveis corrigidos para o Cifra Club (tags <b> e extensões brasileiras como C7M(9), F#m7(5-) e D4/9).",
+            "Opção \"Só Acordes / Ocultar Tabs\" no leitor (atalho T) e nas configurações, ocultando blocos de tablatura ASCII e .tablatura.",
+            "Rolagem inteligente em 4 modos: Clássica, Voz (Letra), Notas (Acordes) e Ritmo (BPM com estilo rítmico e compasso).",
+            "Banner de auto-reparo para cifras antigas em cache sem acordes identificados."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.2.0-windows.zip",
+              "sha256": "44a0845baa5c5716a82a71808616dd59e167f1bb2288b64f3702195492c93007",
+              "sizeBytes": 16602123,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.2.0-android.apk",
+              "sha256": "482d6afe3fb5b3ff070691c01bc4f658c98ff1f820c20f252524fccace5ebdb5",
+              "sizeBytes": 67597699,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "versionCode": 2,
