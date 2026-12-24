@@ -128,7 +128,7 @@ void main() {
     expect(theme.colorScheme.onPrimary, FappsColors.pureWhite);
   });
 
-  testWidgets('Desktop Windows view renders self-update banner and FontasPro installer',
+  testWidgets('Desktop Windows view renders self-update banner, FanuerFlix, and FontasPro',
       (tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -149,7 +149,8 @@ void main() {
     expect(find.text('Nova versão da Central FAPPS disponível'), findsOneWidget);
     expect(find.text('Atualizar Tudo'), findsOneWidget);
 
-    // FontasPro aparece no Windows e abre detalhes com botão Instalar
+    // FanuerFlix e FontasPro aparecem no Windows e abrem detalhes com botão Instalar
+    expect(find.text('FanuerFlix'), findsWidgets);
     expect(find.text('FontasPro'), findsWidgets);
     await tester.tap(find.text('FontasPro').first);
     await tester.pumpAndSettle();
@@ -170,8 +171,8 @@ void main() {
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
-          versionName: '1.4.0',
-          versionCode: 5,
+          versionName: '1.4.1',
+          versionCode: 6,
           detectionSource: 'PackageManager',
         ),
       },
@@ -184,6 +185,7 @@ void main() {
     // Filtro Android TV exibe apenas FanuerFlix
     expect(find.text('ANDROID TV'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsWidgets);
+    expect(find.text('FontasPro'), findsNothing);
     expect(find.text('Mordida de Leão'), findsNothing);
     expect(find.text('Freino'), findsNothing);
 
@@ -191,16 +193,17 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pumpAndSettle();
 
-    // Abre detalhes e verifica botão Abrir + pacote Android TV
+    // Abre detalhes e verifica botão Abrir + pacote Android TV + 2 versões
     final fanuerItem = find.text('FanuerFlix').first;
     await tester.ensureVisible(fanuerItem);
     await tester.tap(fanuerItem);
     await tester.pumpAndSettle();
     expect(find.text('Abrir'), findsOneWidget);
     expect(find.text('com.streamflix.iptv.tv'), findsOneWidget);
+    expect(find.text('Versões (2)'), findsOneWidget);
   });
 
-  testWidgets('Mobile view lists all 3 Drive apps, supports rollback dialog, and opens Settings',
+  testWidgets('Mobile view lists all 4 Drive apps, supports rollback dialog, and opens Settings',
       (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1.0;
@@ -214,8 +217,8 @@ void main() {
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
-          versionName: '1.4.0',
-          versionCode: 5,
+          versionName: '1.4.1',
+          versionCode: 6,
           detectionSource: 'PackageManager',
         ),
       },
@@ -230,12 +233,12 @@ void main() {
     expect(find.text('Mordida de Leão'), findsOneWidget);
     expect(find.text('Freino'), findsOneWidget);
 
-    // Abre FanuerFlix -> Versões (2) -> Fazer Downgrade para v1.0.0
+    // Abre FanuerFlix -> Versões (3) -> Fazer Downgrade para versão anterior
     await tester.tap(find.text('FanuerFlix'));
     await tester.pumpAndSettle();
     expect(find.text('com.streamflix.iptv'), findsOneWidget);
 
-    final versionsTab = find.text('Versões (2)');
+    final versionsTab = find.text('Versões (3)');
     await tester.ensureVisible(versionsTab);
     await tester.tap(versionsTab);
     await tester.pumpAndSettle();

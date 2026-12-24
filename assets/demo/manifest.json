@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-24T17:40:00Z",
+  "updatedAt": "2026-12-24T18:45:00Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -105,22 +105,59 @@
     {
       "id": "fanuerflix",
       "name": "FanuerFlix",
-      "tagline": "Streaming e IPTV para celular, tablet e Android TV",
-      "description": "Aplicativo oficial FanuerFlix com versões dedicadas para celular/tablet (com.streamflix.iptv) e Android TV (com.streamflix.iptv.tv), incluindo histórico anterior para rollback.",
+      "tagline": "Streaming e IPTV para Windows, celular, tablet e Android TV",
+      "description": "Aplicativo oficial FanuerFlix com pacotes dedicados para Windows PC (portátil .zip), celular/tablet (com.streamflix.iptv) e Android TV (com.streamflix.iptv.tv), com histórico de versões para rollback.",
       "category": "Entretenimento",
       "developer": "Fagner Pinheiro",
       "isSelf": false,
       "accentColor": "#E50914",
       "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png",
       "platforms": [
+        "windows",
         "android",
         "android_tv"
       ],
       "identifiers": {
         "androidPackage": "com.streamflix.iptv",
-        "androidTvPackage": "com.streamflix.iptv.tv"
+        "androidTvPackage": "com.streamflix.iptv.tv",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fanuerflix",
+        "windowsDisplayName": "FanuerFlix",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\FanuerFlix",
+        "windowsExecutable": "FanuerFlix.exe",
+        "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.4.1",
+          "versionCode": 6,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Nova versão 1.4.1 (build 6) publicada no Google Drive para Android Mobile e Android TV.",
+            "Estreia da versão Windows PC em pacote portátil completo (.zip com DLLs e recursos).",
+            "Versões anteriores 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-windows.zip",
+              "sha256": "eb5e8f699bb5edc3f2f94784a344e9d9e83f8a56bcc26546a0d0e81915fbf345",
+              "sizeBytes": 34148828,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-mobile.apk",
+              "sha256": "0d39f534ef4838ca8f13df9f21cbcc2fbcfc723f82fcfa5807383c6f6b7650a1",
+              "sizeBytes": 102916544,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-tv.apk",
+              "sha256": "d456ea6a82e2229b7acc1dbbe3464aa638a60b6a37241c40dd0c1378352d052e",
+              "sizeBytes": 102801832,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.4.0",
           "versionCode": 5,
@@ -187,13 +224,14 @@
           "releaseDate": "2026-12-24",
           "channel": "stable",
           "changelog": [
-            "Lançamento inicial do FIFRAS adicionado ao FAPPS Hub diretamente do Google Drive."
+            "Compilação revisada do FIFRAS (24/12/2026) enviada no Google Drive.",
+            "Mantida a numeração interna 1.0.0 (build 1) do APK original."
           ],
           "artifacts": {
             "android": {
-              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.0.0.apk",
-              "sha256": "01d86e40fc3d6f0b4740981635306d6fda413febd7306da097fdf2ac68bcfa64",
-              "sizeBytes": 65513922,
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.0.0-r2.apk",
+              "sha256": "b6d03f1559f6e4d84376ed8d73d2713006ceb89aa6ff722df0cd23a9daf8e4d0",
+              "sizeBytes": 67154251,
               "installerType": "apk"
             }
           }
