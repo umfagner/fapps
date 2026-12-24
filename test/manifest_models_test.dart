@@ -36,13 +36,13 @@ void main() {
     expect(fanuerFlix.identifiers.androidPackageFor(DevicePlatform.androidMobile), 'com.streamflix.iptv');
     expect(fanuerFlix.identifiers.androidPackageFor(DevicePlatform.androidTv), 'com.streamflix.iptv.tv');
 
-    // Histórico: Mobile (1.4.1, 1.4.0, 1.0.0), TV (1.4.1, 1.4.0), Windows (1.4.1)
+    // Histórico: Mobile (1.4.2, 1.4.1, 1.4.0, 1.0.0), TV (1.4.2, 1.4.1, 1.4.0), Windows (1.4.2, 1.4.1)
     final mobileVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileVersions.map((v) => v.version).toList(), ['1.4.1', '1.4.0', '1.0.0']);
+    expect(mobileVersions.map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0', '1.0.0']);
     final tvVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidTv);
-    expect(tvVersions.map((v) => v.version).toList(), ['1.4.1', '1.4.0']);
+    expect(tvVersions.map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0']);
     final winVersions = fanuerFlix.versionsForPlatform(DevicePlatform.windows);
-    expect(winVersions.map((v) => v.version).toList(), ['1.4.1']);
+    expect(winVersions.map((v) => v.version).toList(), ['1.4.2', '1.4.1']);
   });
 
   test('rejects unsupported schemaVersion', () {

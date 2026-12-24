@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-24T18:45:00Z",
+  "updatedAt": "2026-12-24T20:30:00Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -111,7 +111,7 @@
       "developer": "Fagner Pinheiro",
       "isSelf": false,
       "accentColor": "#E50914",
-      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png",
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png?v=1.4.2",
       "platforms": [
         "windows",
         "android",
@@ -127,6 +127,37 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.4.2",
+          "versionCode": 7,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Aplicação do novo ícone oficial com borda vermelha em todas as plataformas (Android TV, Mobile e Windows).",
+            "Canais na Android TV agora usam o mesmo motor estável do Mobile (buffer 32MB, hwdec auto-safe, cache 10s, AFR apenas em VOD) e layout limpo de lista para evitar travamentos e demora no carregamento.",
+            "Versões anteriores 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-windows.zip",
+              "sha256": "c0b83bc60282eeec8924695fa230fc088eda2f878cc6c7f42319c00b2ee5a7c6",
+              "sizeBytes": 34112109,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-mobile.apk",
+              "sha256": "c63cef04e2700572cb09ea81bb6480bb319fc71ff49509cf9f0e2322066c2bbd",
+              "sizeBytes": 102676172,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-tv.apk",
+              "sha256": "e5156678d4a621c5c47ab044f24b56cbb1f1b54af9b3dac849e5ded9810b40c3",
+              "sizeBytes": 102479544,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.4.1",
           "versionCode": 6,
