@@ -186,7 +186,7 @@ void main() {
     expect(find.text('ANDROID TV'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsWidgets);
     expect(find.text('FontasPro'), findsNothing);
-    expect(find.text('Mordida de Leão'), findsNothing);
+    expect(find.text('Fontas'), findsNothing);
     expect(find.text('Freino'), findsNothing);
 
     // Simula navegação D-Pad seta para baixo
@@ -230,7 +230,7 @@ void main() {
     expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsOneWidget);
     expect(find.text('FIFRAS'), findsOneWidget);
-    expect(find.text('Mordida de Leão'), findsOneWidget);
+    expect(find.text('Fontas'), findsOneWidget);
     expect(find.text('Freino'), findsOneWidget);
 
     // Abre FanuerFlix -> Versões (4) -> Fazer Downgrade para versão anterior
