@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-25T01:01:04Z",
+  "updatedAt": "2026-12-25T01:10:11Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -366,7 +366,7 @@
       "id": "fiinances",
       "name": "Fontas",
       "tagline": "Finanças pessoais e Open Finance (Pluggy)",
-      "description": "Aplicativo pessoal de finanças Fontas com visual Dark Charcoal & Cyan, atualização automática configurável da Pluggy e controle completo de contas, cartões, faturas, parcelas e investimentos (pacote com.pierrefinance.app).",
+      "description": "Aplicativo pessoal de finanças Fontas com visual Dark Charcoal & Cyan, guia integrado para criar conta no Meu Pluggy, atualização automática configurável e controle completo de contas, cartões, faturas, parcelas e investimentos (pacote com.pierrefinance.app).",
       "category": "Finanças",
       "developer": "Fagner Pinheiro",
       "isSelf": false,
@@ -378,6 +378,26 @@
         "androidPackage": "com.pierrefinance.app"
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "versionCode": 3,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Guia completo na tela inicial ensinando como criar conta no Meu Pluggy / Pluggy Dashboard, conectar bancos via Open Finance, copiar Client ID, Client Secret e Item IDs e configurar no Fontas.",
+            "O guia é exibido apenas quando ainda não há credenciais configuradas ou quando ocorre erro de conexão (desaparece automaticamente quando os dados estão conectados).",
+            "Atalhos diretos para abrir dashboard.pluggy.ai e meu.pluggy.ai no navegador do celular.",
+            "Build pública segura sem credenciais embutidas. Versões 1.1.0 e 1.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.2.0-android.apk",
+              "sha256": "3e1a8cae557ea2ddb67c4de4cfef0a461c5c77eca60bd81c58982a3a3373c4f1",
+              "sizeBytes": 4489220,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "versionCode": 2,
@@ -416,7 +436,7 @@
           }
         }
       ],
-      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.1.0"
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.2.0"
     },
     {
       "id": "fontaspro",
