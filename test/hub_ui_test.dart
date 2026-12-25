@@ -166,8 +166,8 @@ void main() {
 
     final controller = _createController(
       platform: DevicePlatform.androidTv,
-      selfVersion: '1.1.0',
-      selfVersionCode: 110,
+      selfVersion: '1.2.0',
+      selfVersionCode: 120,
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
@@ -212,8 +212,8 @@ void main() {
 
     final controller = _createController(
       platform: DevicePlatform.androidMobile,
-      selfVersion: '1.1.0',
-      selfVersionCode: 110,
+      selfVersion: '1.2.0',
+      selfVersionCode: 120,
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,

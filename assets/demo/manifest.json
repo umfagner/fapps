@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-25T00:02:30Z",
+  "updatedAt": "2026-12-25T00:54:24Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -27,6 +27,41 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "versionCode": 120,
+          "releaseDate": "2026-12-25",
+          "channel": "stable",
+          "changelog": [
+            "Novo ícone oficial FAPPS aplicado em Windows (.exe/.zip), Android Mobile/Tablet e Android TV.",
+            "Adicionado ícone adaptativo nativo para Android 8+ e banner de Android TV atualizado."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Windows-Setup.exe",
+              "sha256": "77514d8a6bb1515c0cf65c22dd0bea03781e7ea39cb7902078562fbd4f5f71ba",
+              "sizeBytes": 13000837,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Android-e-TV.apk",
+              "sha256": "c8cadcf134745299454530eebb92d3da9e38ff8b28dba87efa24972ad043a17b",
+              "sizeBytes": 54767982,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Android-e-TV.apk",
+              "sha256": "c8cadcf134745299454530eebb92d3da9e38ff8b28dba87efa24972ad043a17b",
+              "sizeBytes": 54767982,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "versionCode": 110,

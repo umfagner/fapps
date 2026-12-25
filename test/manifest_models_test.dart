@@ -17,8 +17,8 @@ void main() {
     expect(manifest.hubName, 'FAPPS');
     expect(manifest.selfApp, isNotNull);
     expect(manifest.selfApp!.id, 'fapps-hub');
-    expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.windows)?.version, '1.1.0');
-    expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.androidTv)?.version, '1.1.0');
+    expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.windows)?.version, '1.2.0');
+    expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.androidTv)?.version, '1.2.0');
 
     // Windows lista FanuerFlix (.zip portátil), FIFRAS (.zip portátil) e FontasPro (.exe NSIS)
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
