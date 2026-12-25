@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-24T23:39:39Z",
+  "updatedAt": "2026-12-25T00:02:30Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -329,13 +329,13 @@
     },
     {
       "id": "fiinances",
-      "name": "Mordida de Leão",
-      "tagline": "Controle financeiro pessoal (Fiinances)",
-      "description": "Aplicativo pessoal de finanças importado do arquivo Fiinances.apk no Google Drive (pacote com.pierrefinance.app).",
+      "name": "Fontas",
+      "tagline": "Finanças pessoais e Open Finance (Pluggy)",
+      "description": "Aplicativo pessoal de finanças Fontas com visual Dark Charcoal & Cyan, atualização automática configurável da Pluggy e controle completo de contas, cartões, faturas, parcelas e investimentos (pacote com.pierrefinance.app).",
       "category": "Finanças",
       "developer": "Fagner Pinheiro",
       "isSelf": false,
-      "accentColor": "#22C55E",
+      "accentColor": "#00E5FF",
       "platforms": [
         "android"
       ],
@@ -343,6 +343,26 @@
         "androidPackage": "com.pierrefinance.app"
       },
       "versions": [
+        {
+          "version": "1.1.0",
+          "versionCode": 2,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Novo nome, ícone oficial Fontas e paleta Dark Charcoal (#141414), Deep Black (#0A0A0A), Pure White (#FFFFFF) e Cyan (#00E5FF).",
+            "Frequência de atualização automática da Pluggy configurável no app (1x ao dia por padrão, além de 12h, 6h, 1h ou manual) com disparo automático ao abrir/retomar o aplicativo.",
+            "Correção da autenticação Pluggy (HTTP 401), sanitização de credenciais e suporte nativo a PATCH na ponte Android.",
+            "Build pública segura sem credenciais embutidas (informe suas chaves Pluggy uma vez em Config). Versão 1.0 mantida para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.1.0-android.apk",
+              "sha256": "27997c6598983af1e045c16584896df751cd09c1e9b5ca0424cea939d499024c",
+              "sizeBytes": 4502792,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.0",
           "versionCode": 1,
@@ -360,7 +380,8 @@
             }
           }
         }
-      ]
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.1.0"
     },
     {
       "id": "fontaspro",
