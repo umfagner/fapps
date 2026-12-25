@@ -20,13 +20,13 @@ void main() {
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.windows)?.version, '1.2.0');
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.androidTv)?.version, '1.2.0');
 
-    // Windows lista FanuerFlix (.zip portátil), FIFRAS (.zip portátil) e FontasPro (.exe NSIS)
+    // Windows lista FanuerFlix (.zip portátil), Fifras (.zip portátil), FontasPJ (.exe NSIS) e FontasPro (.exe NSIS)
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
-    expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fontaspro']);
+    expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fontaspj', 'fontaspro']);
 
-    // Android Mobile lista os 4 apps reais do Drive
+    // Android Mobile lista os 5 apps reais publicados no catálogo
     final mobileApps = manifest.appsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fiinances', 'freino']);
+    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fiinances', 'fontaspj', 'freino']);
 
     // Android TV lista apenas o FanuerFlix e resolve o pacote dedicado de TV
     final tvApps = manifest.appsForPlatform(DevicePlatform.androidTv);
@@ -36,13 +36,13 @@ void main() {
     expect(fanuerFlix.identifiers.androidPackageFor(DevicePlatform.androidMobile), 'com.streamflix.iptv');
     expect(fanuerFlix.identifiers.androidPackageFor(DevicePlatform.androidTv), 'com.streamflix.iptv.tv');
 
-    // Histórico: Mobile (1.4.2, 1.4.1, 1.4.0, 1.0.0), TV (1.4.2, 1.4.1, 1.4.0), Windows (1.4.2, 1.4.1)
+    // Histórico: Mobile (1.4.3..1.0.0), TV (1.4.3..1.4.0), Windows (1.4.3..1.4.1)
     final mobileVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileVersions.map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0', '1.0.0']);
+    expect(mobileVersions.map((v) => v.version).toList(), ['1.4.3', '1.4.2', '1.4.1', '1.4.0', '1.0.0']);
     final tvVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidTv);
-    expect(tvVersions.map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0']);
+    expect(tvVersions.map((v) => v.version).toList(), ['1.4.3', '1.4.2', '1.4.1', '1.4.0']);
     final winVersions = fanuerFlix.versionsForPlatform(DevicePlatform.windows);
-    expect(winVersions.map((v) => v.version).toList(), ['1.4.2', '1.4.1']);
+    expect(winVersions.map((v) => v.version).toList(), ['1.4.3', '1.4.2', '1.4.1']);
   });
 
   test('rejects unsupported schemaVersion', () {
