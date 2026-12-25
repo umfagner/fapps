@@ -149,8 +149,9 @@ void main() {
     expect(find.text('Nova versão da Central FAPPS disponível'), findsOneWidget);
     expect(find.text('Atualizar Tudo'), findsOneWidget);
 
-    // FanuerFlix, FontasPJ e FontasPro aparecem no Windows e abrem detalhes com botão Instalar
+    // FanuerFlix, Fexto, FontasPJ e FontasPro aparecem no Windows e abrem detalhes com botão Instalar
     expect(find.text('FanuerFlix'), findsWidgets);
+    expect(find.text('Fexto'), findsWidgets);
     expect(find.text('FontasPJ'), findsWidgets);
     expect(find.text('FontasPro'), findsWidgets);
     await tester.tap(find.text('FontasPro').first);
@@ -186,6 +187,7 @@ void main() {
     // Filtro Android TV exibe apenas FanuerFlix
     expect(find.text('ANDROID TV'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsWidgets);
+    expect(find.text('Fexto'), findsNothing);
     expect(find.text('FontasPJ'), findsNothing);
     expect(find.text('FontasPro'), findsNothing);
     expect(find.text('Fontas'), findsNothing);
@@ -205,7 +207,7 @@ void main() {
     expect(find.text('Versões (4)'), findsOneWidget);
   });
 
-  testWidgets('Mobile view lists all 5 catalog apps, supports rollback dialog, and opens Settings',
+  testWidgets('Mobile view lists all 6 catalog apps, supports rollback dialog, and opens Settings',
       (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1.0;
@@ -231,7 +233,9 @@ void main() {
 
     expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsOneWidget);
+    expect(find.text('Fexto'), findsOneWidget);
     expect(find.text('Fifras'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Fontas'), 200);
     expect(find.text('Fontas'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('FontasPJ'), 200);
     expect(find.text('FontasPJ'), findsOneWidget);

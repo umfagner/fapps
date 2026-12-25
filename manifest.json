@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-25T19:03:26Z",
+  "updatedAt": "2026-12-25T22:30:12Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -292,6 +292,58 @@
               "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.0.0-mobile.apk",
               "sha256": "b70116f3fbee157d4c1738af8e60537c4c0e27cff4f92a8f46874002089f70c6",
               "sizeBytes": 101207287,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fexto",
+      "name": "Fexto",
+      "tagline": "Editor de documentos estilo Word com paginação real, KaTeX e IA",
+      "description": "Editor completo Fexto para Windows x64 e Android com 11 guias estilo Word, paginação real, equações KaTeX, desenho digital, Controlar Alterações (Track Changes), Mala Direta, 5 temas com controle independente da folha, nuvem multi-provedor offline-first e painel de IA Web integrado sem chaves de API (pacote com.fexto.app).",
+      "category": "Produtividade",
+      "developer": "Fagner Pinheiro",
+      "isSelf": false,
+      "accentColor": "#1A6BFF",
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fexto.png?v=1.0.0",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "identifiers": {
+        "androidPackage": "com.fexto.app",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fexto",
+        "windowsDisplayName": "Fexto",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\Fexto",
+        "windowsExecutable": "Fexto.exe"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-25",
+          "channel": "stable",
+          "changelog": [
+            "Lançamento inicial do Fexto para Windows (x64 NSIS) e Android (APK assinado).",
+            "Editor completo com 11 guias estilo Word, paginação real, equações KaTeX, desenho digital, Controlar Alterações (Track Changes) e Mala Direta.",
+            "5 temas pré-definidos com controle independente da folha, nuvem multi-provedor offline-first e painel de IA Web integrado sem chaves de API."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fexto-1.0.0-win-x64-setup.exe",
+              "sha256": "e04e3bdaa286aae82da86b52e97e93e80e5e7bc274f79fa78f6990674ab4a606",
+              "sizeBytes": 107793268,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fexto-1.0.0-android.apk",
+              "sha256": "d942b11d69684af7288519409e6c09de22fc8df7190057358b37aa12195c0fec",
+              "sizeBytes": 8900014,
               "installerType": "apk"
             }
           }

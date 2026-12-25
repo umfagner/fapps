@@ -20,13 +20,13 @@ void main() {
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.windows)?.version, '1.2.0');
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.androidTv)?.version, '1.2.0');
 
-    // Windows lista FanuerFlix (.zip portátil), Fifras (.zip portátil), FontasPJ (.exe NSIS) e FontasPro (.exe NSIS)
+    // Windows lista FanuerFlix (.zip portátil), Fexto (.exe NSIS), Fifras (.zip portátil), FontasPJ (.exe NSIS) e FontasPro (.exe NSIS)
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
-    expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fontaspj', 'fontaspro']);
+    expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fifras', 'fontaspj', 'fontaspro']);
 
-    // Android Mobile lista os 5 apps reais publicados no catálogo
+    // Android Mobile lista os 6 apps reais publicados no catálogo
     final mobileApps = manifest.appsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fifras', 'fiinances', 'fontaspj', 'freino']);
+    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fifras', 'fiinances', 'fontaspj', 'freino']);
 
     // Android TV lista apenas o FanuerFlix e resolve o pacote dedicado de TV
     final tvApps = manifest.appsForPlatform(DevicePlatform.androidTv);
