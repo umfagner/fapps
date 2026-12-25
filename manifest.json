@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-25T00:54:24Z",
+  "updatedAt": "2026-12-25T01:01:04Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -463,11 +463,11 @@
       "id": "freino",
       "name": "Freino",
       "tagline": "Treinos, séries e evolução física",
-      "description": "Aplicativo Freino adicionado ao FAPPS Hub diretamente do arquivo Freino.apk no Google Drive (pacote com.freino.app).",
+      "description": "Aplicativo oficial Freino 100% offline de treinos de academia com visual Deep Black & Sophisticated Blue, biblioteca de 64 exercícios em PT-BR, mapa muscular anatômico, timer inteligente e importador CSV/JSON (pacote com.freino.app).",
       "category": "Saúde e Fitness",
       "developer": "Fagner Pinheiro",
       "isSelf": false,
-      "accentColor": "#E50914",
+      "accentColor": "#0066FF",
       "platforms": [
         "android"
       ],
@@ -475,6 +475,26 @@
         "androidPackage": "com.freino.app"
       },
       "versions": [
+        {
+          "version": "1.1.0",
+          "versionCode": 2,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Novo ícone oficial exato do Freino (launcher, ícone adaptativo, splash screen, emblema interno e catálogo FAPPS).",
+            "Nova identidade visual completa em Pure White (#FFFFFF), Deep Black (#0A0A0A), Dark Charcoal (#141414) e Sophisticated Blue (#0066FF).",
+            "Novo ícone monocromático dedicado para notificações do timer de descanso.",
+            "Versão 1.0.0 mantida no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Freino-1.1.0-android.apk",
+              "sha256": "b9f7ffd9fe2a871e4a2b8e70f759e1e97e541b214ecfe63280faa3974544bac2",
+              "sizeBytes": 26461695,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.0.0",
           "versionCode": 1,
@@ -492,7 +512,8 @@
             }
           }
         }
-      ]
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/freino.png?v=1.1.0"
     }
   ]
 }
