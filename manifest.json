@@ -1,570 +1,590 @@
 {
-    "schemaVersion":  1,
-    "hubName":  "FAPPS",
-    "updatedAt":  "2026-12-25T01:29:49Z",
-    "selfAppId":  "fapps-hub",
-    "apps":  [
-                 {
-                     "id":  "fapps-hub",
-                     "name":  "FAPPS Hub",
-                     "tagline":  "Central de Atualização de Aplicativos",
-                     "description":  "A própria Central FAPPS listada no manifesto para detectar novas compilações, baixar com validação SHA-256 e executar a auto-atualização em Windows, Android e Android TV.",
-                     "category":  "Sistema",
-                     "developer":  "FAPPS Studio",
-                     "isSelf":  true,
-                     "accentColor":  "#E50914",
-                     "platforms":  [
-                                       "windows",
-                                       "android",
-                                       "android_tv"
-                                   ],
-                     "identifiers":  {
-                                         "androidPackage":  "com.fapps.hub",
-                                         "windowsRegistryKey":  "SOFTWARE\\FAPPS\\Apps\\fapps-hub",
-                                         "windowsDisplayName":  "FAPPS Hub",
-                                         "windowsInstallDir":  "%LOCALAPPDATA%\\Programs\\FAPPS",
-                                         "windowsExecutable":  "fapps.exe",
-                                         "windowsVersionFile":  "version.json"
-                                     },
-                     "versions":  [
-                                      {
-                                          "version":  "1.2.0",
-                                          "versionCode":  120,
-                                          "releaseDate":  "2026-12-25",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Novo ícone oficial FAPPS aplicado em Windows (.exe/.zip), Android Mobile/Tablet e Android TV.",
-                                                            "Adicionado ícone adaptativo nativo para Android 8+ e banner de Android TV atualizado."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Windows-Setup.exe",
-                                                                            "sha256":  "77514d8a6bb1515c0cf65c22dd0bea03781e7ea39cb7902078562fbd4f5f71ba",
-                                                                            "sizeBytes":  13000837,
-                                                                            "installerType":  "exe",
-                                                                            "silentArgs":  [
-                                                                                               "/VERYSILENT",
-                                                                                               "/NORESTART",
-                                                                                               "/CLOSEAPPLICATIONS"
-                                                                                           ]
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Android-e-TV.apk",
-                                                                            "sha256":  "c8cadcf134745299454530eebb92d3da9e38ff8b28dba87efa24972ad043a17b",
-                                                                            "sizeBytes":  54767982,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Android-e-TV.apk",
-                                                                               "sha256":  "c8cadcf134745299454530eebb92d3da9e38ff8b28dba87efa24972ad043a17b",
-                                                                               "sizeBytes":  54767982,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.1.0",
-                                          "versionCode":  110,
-                                          "releaseDate":  "2026-12-23",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Catálogo real conectado automaticamente ao repositório umfagner/fapps.",
-                                                            "Adicionados FanuerFlix (Mobile e TV com histórico v1.4.0 e v1.0.0), Mordida de Leão (Fiinances) e Freino.",
-                                                            "Suporte a pacotes Android distintos para celular e Android TV (androidTvPackage).",
-                                                            "Visão resumida no Windows PC exibindo os aplicativos publicados para Android e Android TV."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Windows-Setup.exe",
-                                                                            "sha256":  "56e66e2edd2b6913dc4350d37f2eabc9321001cc8738503b9321d8a6410ccb37",
-                                                                            "sizeBytes":  11658305,
-                                                                            "installerType":  "exe",
-                                                                            "silentArgs":  [
-                                                                                               "/VERYSILENT",
-                                                                                               "/NORESTART",
-                                                                                               "/CLOSEAPPLICATIONS"
-                                                                                           ]
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
-                                                                            "sha256":  "9c368783d264ec2be4cc23a668b8b39c7d77804315cd6e382d318e3e09b470f8",
-                                                                            "sizeBytes":  53449008,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
-                                                                               "sha256":  "9c368783d264ec2be4cc23a668b8b39c7d77804315cd6e382d318e3e09b470f8",
-                                                                               "sizeBytes":  53449008,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.0.0",
-                                          "versionCode":  100,
-                                          "releaseDate":  "2026-12-23",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Lançamento inicial da Central FAPPS para Windows, Android Mobile, Tablet e Android TV.",
-                                                            "Suporte a manifesto remoto com cache offline e validação SHA-256.",
-                                                            "Histórico de versões com suporte a rollback/downgrade e navegação D-Pad."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Windows-Setup.exe",
-                                                                            "sha256":  "ef1393d24c7b76a373795e56339e3a4396c67a91ce4e8e5d78be2dfedaf12d6e",
-                                                                            "sizeBytes":  11643037,
-                                                                            "installerType":  "exe",
-                                                                            "silentArgs":  [
-                                                                                               "/VERYSILENT",
-                                                                                               "/NORESTART",
-                                                                                               "/CLOSEAPPLICATIONS"
-                                                                                           ]
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Android-e-TV.apk",
-                                                                            "sha256":  "46b39cb058b2202dbc576374e21db946e21a85a85b00f70d678a7635a85ead83",
-                                                                            "sizeBytes":  53419861,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Android-e-TV.apk",
-                                                                               "sha256":  "46b39cb058b2202dbc576374e21db946e21a85a85b00f70d678a7635a85ead83",
-                                                                               "sizeBytes":  53419861,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      }
-                                  ]
-                 },
-                 {
-                     "id":  "fanuerflix",
-                     "name":  "FanuerFlix",
-                     "tagline":  "Streaming e IPTV para Windows, celular, tablet e Android TV",
-                     "description":  "Aplicativo oficial FanuerFlix com pacotes dedicados para Windows PC (portátil .zip), celular/tablet (com.streamflix.iptv) e Android TV (com.streamflix.iptv.tv), com histórico de versões para rollback.",
-                     "category":  "Entretenimento",
-                     "developer":  "Fagner Pinheiro",
-                     "isSelf":  false,
-                     "accentColor":  "#E50914",
-                     "iconUrl":  "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png?v=1.4.3",
-                     "platforms":  [
-                                       "windows",
-                                       "android",
-                                       "android_tv"
-                                   ],
-                     "identifiers":  {
-                                         "androidPackage":  "com.streamflix.iptv",
-                                         "androidTvPackage":  "com.streamflix.iptv.tv",
-                                         "windowsRegistryKey":  "SOFTWARE\\FAPPS\\Apps\\fanuerflix",
-                                         "windowsDisplayName":  "FanuerFlix",
-                                         "windowsInstallDir":  "%LOCALAPPDATA%\\Programs\\FanuerFlix",
-                                         "windowsExecutable":  "FanuerFlix.exe",
-                                         "windowsVersionFile":  "version.json"
-                                     },
-                     "versions":  [
-                                      {
-                                          "version":  "1.4.3",
-                                          "versionCode":  8,
-                                          "releaseDate":  "2026-12-25",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Ajuste fino no enquadramento e tamanho do ícone oficial FanuerFlix (F vermelho em destaque sobre gradiente escuro full-bleed, sem borda dupla), alinhado visualmente com Fontas, Freino e FIFRAS.",
-                                                            "Ícone atualizado em todas as plataformas: Android Mobile, Android TV (Adaptive Icon + Banner), Windows PC e catálogo FAPPS.",
-                                                            "Versões anteriores 1.4.2, 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.3-windows.zip",
-                                                                            "sha256":  "a7c0e99ca5ba9191d1e8671144cdbdd767d1333a0232cceae555dfa83028f6c4",
-                                                                            "sizeBytes":  34075797,
-                                                                            "installerType":  "zip"
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.3-mobile.apk",
-                                                                            "sha256":  "db4e8cd40eb1a6a4e7ace9af0960bf89c5aa854c8db68814c9ae4bf4997bbca7",
-                                                                            "sizeBytes":  102606944,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.3-tv.apk",
-                                                                               "sha256":  "447f6b16b3136f16311f2c008a3db930a726f35672aeea883201c5afb9bb932d",
-                                                                               "sizeBytes":  102410316,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.4.2",
-                                          "versionCode":  7,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Aplicação do novo ícone oficial com borda vermelha em todas as plataformas (Android TV, Mobile e Windows).",
-                                                            "Canais na Android TV agora usam o mesmo motor estável do Mobile (buffer 32MB, hwdec auto-safe, cache 10s, AFR apenas em VOD) e layout limpo de lista para evitar travamentos e demora no carregamento.",
-                                                            "Versões anteriores 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-windows.zip",
-                                                                            "sha256":  "c0b83bc60282eeec8924695fa230fc088eda2f878cc6c7f42319c00b2ee5a7c6",
-                                                                            "sizeBytes":  34112109,
-                                                                            "installerType":  "zip"
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-mobile.apk",
-                                                                            "sha256":  "c63cef04e2700572cb09ea81bb6480bb319fc71ff49509cf9f0e2322066c2bbd",
-                                                                            "sizeBytes":  102676172,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-tv.apk",
-                                                                               "sha256":  "e5156678d4a621c5c47ab044f24b56cbb1f1b54af9b3dac849e5ded9810b40c3",
-                                                                               "sizeBytes":  102479544,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.4.1",
-                                          "versionCode":  6,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Nova versão 1.4.1 (build 6) publicada no Google Drive para Android Mobile e Android TV.",
-                                                            "Estreia da versão Windows PC em pacote portátil completo (.zip com DLLs e recursos).",
-                                                            "Versões anteriores 1.4.0 e 1.0.0 mantidas no histórico para rollback."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-windows.zip",
-                                                                            "sha256":  "eb5e8f699bb5edc3f2f94784a344e9d9e83f8a56bcc26546a0d0e81915fbf345",
-                                                                            "sizeBytes":  34148828,
-                                                                            "installerType":  "zip"
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-mobile.apk",
-                                                                            "sha256":  "0d39f534ef4838ca8f13df9f21cbcc2fbcfc723f82fcfa5807383c6f6b7650a1",
-                                                                            "sizeBytes":  102916544,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-tv.apk",
-                                                                               "sha256":  "d456ea6a82e2229b7acc1dbbe3464aa638a60b6a37241c40dd0c1378352d052e",
-                                                                               "sizeBytes":  102801832,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.4.0",
-                                          "versionCode":  5,
-                                          "releaseDate":  "2026-12-23",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Compilação mais recente publicada na pasta Apk do Google Drive.",
-                                                            "Pacote separado otimizado para celular/tablet e versão dedicada FanuerFlix TV."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.0-mobile.apk",
-                                                                            "sha256":  "c7060a92bcc438947b588b354a2cc46c2c947a2ee2713cf3a565d71539504f20",
-                                                                            "sizeBytes":  102355208,
-                                                                            "installerType":  "apk"
-                                                                        },
-                                                            "android_tv":  {
-                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.0-tv.apk",
-                                                                               "sha256":  "d5d25a7e6fbe821a389badd2dcc4c3fca7f76d81aa1706c66e7e3cc6a49c3d59",
-                                                                               "sizeBytes":  102256880,
-                                                                               "installerType":  "apk"
-                                                                           }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.0.0",
-                                          "versionCode":  1,
-                                          "releaseDate":  "2026-12-13",
-                                          "channel":  "legacy",
-                                          "changelog":  [
-                                                            "Versão inicial do FanuerFlix mantida no catálogo para rollback/downgrade."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.0.0-mobile.apk",
-                                                                            "sha256":  "b70116f3fbee157d4c1738af8e60537c4c0e27cff4f92a8f46874002089f70c6",
-                                                                            "sizeBytes":  101207287,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      }
-                                  ]
-                 },
-                 {
-                     "id":  "fifras",
-                     "name":  "FIFRAS",
-                     "tagline":  "Cifras, repertório offline, catálogo online e afinador de violão",
-                     "description":  "Suas cifras sempre com você — biblioteca ChordPro 100% offline, busca integrada no Cifra Club com cache automático (Top 100 e recentes), rolagem inteligente por áudio, metrônomo e afinador de violão (Windows e Android).",
-                     "category":  "Música",
-                     "developer":  "Fagner Pinheiro",
-                     "isSelf":  false,
-                     "accentColor":  "#FF6600",
-                     "iconUrl":  "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fifras.png",
-                     "platforms":  [
-                                       "windows",
-                                       "android"
-                                   ],
-                     "identifiers":  {
-                                         "androidPackage":  "com.fifras.fifras",
-                                         "windowsRegistryKey":  "SOFTWARE\\FAPPS\\Apps\\fifras",
-                                         "windowsDisplayName":  "FIFRAS",
-                                         "windowsInstallDir":  "%LOCALAPPDATA%\\Programs\\FIFRAS",
-                                         "windowsExecutable":  "fifras.exe",
-                                         "windowsVersionFile":  "version.json"
-                                     },
-                     "versions":  [
-                                      {
-                                          "version":  "1.2.0",
-                                          "versionCode":  3,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Extração e destaque de acordes clicáveis corrigidos para o Cifra Club (tags \u003cb\u003e e extensões brasileiras como C7M(9), F#m7(5-) e D4/9).",
-                                                            "Opção \"Só Acordes / Ocultar Tabs\" no leitor (atalho T) e nas configurações, ocultando blocos de tablatura ASCII e .tablatura.",
-                                                            "Rolagem inteligente em 4 modos: Clássica, Voz (Letra), Notas (Acordes) e Ritmo (BPM com estilo rítmico e compasso).",
-                                                            "Banner de auto-reparo para cifras antigas em cache sem acordes identificados."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.2.0-windows.zip",
-                                                                            "sha256":  "44a0845baa5c5716a82a71808616dd59e167f1bb2288b64f3702195492c93007",
-                                                                            "sizeBytes":  16602123,
-                                                                            "installerType":  "zip"
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.2.0-android.apk",
-                                                                            "sha256":  "482d6afe3fb5b3ff070691c01bc4f658c98ff1f820c20f252524fccace5ebdb5",
-                                                                            "sizeBytes":  67597699,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.1.0",
-                                          "versionCode":  2,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Busca integrada no catálogo do Cifra Club dentro do próprio app com captura automática para o Leitor FIFRAS.",
-                                                            "Cache offline automático (LRU) para músicas acessadas recentemente e ranking Top 100 protegido.",
-                                                            "Nova aba de Afinador de Violão (detector YIN de precisão, 6 afinações, calibração A4 e tom de referência offline).",
-                                                            "Estreia da versão Windows PC portátil (.zip) ao lado do APK Android."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.1.0-windows.zip",
-                                                                            "sha256":  "5d9827f9d5d8d88c9cf67dcc6f769deee9108f59bd7b5c670b1c1d250a0c859e",
-                                                                            "sizeBytes":  16520122,
-                                                                            "installerType":  "zip"
-                                                                        },
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.1.0-android.apk",
-                                                                            "sha256":  "49912b40305bf1afc257d33a8e0750a8991f41f3aa7167861cf4b160e96014fe",
-                                                                            "sizeBytes":  67285795,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.0.0",
-                                          "versionCode":  1,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Compilação revisada do FIFRAS (24/12/2026) enviada no Google Drive.",
-                                                            "Mantida a numeração interna 1.0.0 (build 1) do APK original."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.0.0-r2.apk",
-                                                                            "sha256":  "b6d03f1559f6e4d84376ed8d73d2713006ceb89aa6ff722df0cd23a9daf8e4d0",
-                                                                            "sizeBytes":  67154251,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      }
-                                  ]
-                 },
-                 {
-                     "id":  "fiinances",
-                     "name":  "Fontas",
-                     "tagline":  "Finanças pessoais e Open Finance (Pluggy)",
-                     "description":  "Aplicativo pessoal de finanças Fontas com visual Dark Charcoal \u0026 Cyan, guia integrado para criar conta no Meu Pluggy, atualização automática configurável e controle completo de contas, cartões, faturas, parcelas e investimentos (pacote com.pierrefinance.app).",
-                     "category":  "Finanças",
-                     "developer":  "Fagner Pinheiro",
-                     "isSelf":  false,
-                     "accentColor":  "#00E5FF",
-                     "platforms":  [
-                                       "android"
-                                   ],
-                     "identifiers":  {
-                                         "androidPackage":  "com.pierrefinance.app"
-                                     },
-                     "versions":  [
-                                      {
-                                          "version":  "1.2.0",
-                                          "versionCode":  3,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Guia completo na tela inicial ensinando como criar conta no Meu Pluggy / Pluggy Dashboard, conectar bancos via Open Finance, copiar Client ID, Client Secret e Item IDs e configurar no Fontas.",
-                                                            "O guia é exibido apenas quando ainda não há credenciais configuradas ou quando ocorre erro de conexão (desaparece automaticamente quando os dados estão conectados).",
-                                                            "Atalhos diretos para abrir dashboard.pluggy.ai e meu.pluggy.ai no navegador do celular.",
-                                                            "Build pública segura sem credenciais embutidas. Versões 1.1.0 e 1.0 mantidas no histórico para rollback."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.2.0-android.apk",
-                                                                            "sha256":  "3e1a8cae557ea2ddb67c4de4cfef0a461c5c77eca60bd81c58982a3a3373c4f1",
-                                                                            "sizeBytes":  4489220,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.1.0",
-                                          "versionCode":  2,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Novo nome, ícone oficial Fontas e paleta Dark Charcoal (#141414), Deep Black (#0A0A0A), Pure White (#FFFFFF) e Cyan (#00E5FF).",
-                                                            "Frequência de atualização automática da Pluggy configurável no app (1x ao dia por padrão, além de 12h, 6h, 1h ou manual) com disparo automático ao abrir/retomar o aplicativo.",
-                                                            "Correção da autenticação Pluggy (HTTP 401), sanitização de credenciais e suporte nativo a PATCH na ponte Android.",
-                                                            "Build pública segura sem credenciais embutidas (informe suas chaves Pluggy uma vez em Config). Versão 1.0 mantida para rollback."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.1.0-android.apk",
-                                                                            "sha256":  "27997c6598983af1e045c16584896df751cd09c1e9b5ca0424cea939d499024c",
-                                                                            "sizeBytes":  4502792,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.0",
-                                          "versionCode":  1,
-                                          "releaseDate":  "2026-12-20",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Primeira versão adicionada ao FAPPS Hub diretamente do Google Drive."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Fiinances-1.0.apk",
-                                                                            "sha256":  "9d984942b76c55fa2c067b275e96636dedafcf688a9ad7f502a87e0337645221",
-                                                                            "sizeBytes":  3800326,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      }
-                                  ],
-                     "iconUrl":  "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.2.0"
-                 },
-                 {
-                     "id":  "fontaspro",
-                     "name":  "FontasPro",
-                     "tagline":  "Aplicativo desktop Windows (FontasPro Engineering)",
-                     "description":  "Instalador oficial FontasPro para Windows 64-bit adicionado ao FAPPS Hub diretamente do Google Drive.",
-                     "category":  "Produtividade",
-                     "developer":  "FontasPro Engineering",
-                     "isSelf":  false,
-                     "accentColor":  "#E50914",
-                     "platforms":  [
-                                       "windows"
-                                   ],
-                     "identifiers":  {
-                                         "windowsRegistryKey":  "SOFTWARE\\FAPPS\\Apps\\fontaspro",
-                                         "windowsDisplayName":  "FontasPro",
-                                         "windowsInstallDir":  "%LOCALAPPDATA%\\Programs\\FontasPro",
-                                         "windowsExecutable":  "FontasPro.exe"
-                                     },
-                     "versions":  [
-                                      {
-                                          "version":  "1.0.0",
-                                          "versionCode":  1,
-                                          "releaseDate":  "2026-12-23",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Lançamento inicial do FontasPro para Windows x64 adicionado ao FAPPS Hub."
-                                                        ],
-                                          "artifacts":  {
-                                                            "windows":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPro-1.0.0-win-x64-setup.exe",
-                                                                            "sha256":  "8555703d9e335cfa0af206aeeb0fbd6e7e9cac006e1b72d944f669149333d40a",
-                                                                            "sizeBytes":  85248887,
-                                                                            "installerType":  "exe",
-                                                                            "silentArgs":  [
-                                                                                               "/S"
-                                                                                           ]
-                                                                        }
-                                                        }
-                                      }
-                                  ]
-                 },
-                 {
-                     "id":  "freino",
-                     "name":  "Freino",
-                     "tagline":  "Treinos, séries e evolução física",
-                     "description":  "Aplicativo oficial Freino 100% offline de treinos de academia com visual Deep Black \u0026 Sophisticated Blue, biblioteca de 64 exercícios em PT-BR, mapa muscular anatômico, timer inteligente e importador CSV/JSON (pacote com.freino.app).",
-                     "category":  "Saúde e Fitness",
-                     "developer":  "Fagner Pinheiro",
-                     "isSelf":  false,
-                     "accentColor":  "#0066FF",
-                     "platforms":  [
-                                       "android"
-                                   ],
-                     "identifiers":  {
-                                         "androidPackage":  "com.freino.app"
-                                     },
-                     "versions":  [
-                                      {
-                                          "version":  "1.1.0",
-                                          "versionCode":  2,
-                                          "releaseDate":  "2026-12-24",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Novo ícone oficial exato do Freino (launcher, ícone adaptativo, splash screen, emblema interno e catálogo FAPPS).",
-                                                            "Nova identidade visual completa em Pure White (#FFFFFF), Deep Black (#0A0A0A), Dark Charcoal (#141414) e Sophisticated Blue (#0066FF).",
-                                                            "Novo ícone monocromático dedicado para notificações do timer de descanso.",
-                                                            "Versão 1.0.0 mantida no histórico para rollback."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Freino-1.1.0-android.apk",
-                                                                            "sha256":  "b9f7ffd9fe2a871e4a2b8e70f759e1e97e541b214ecfe63280faa3974544bac2",
-                                                                            "sizeBytes":  26461695,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      },
-                                      {
-                                          "version":  "1.0.0",
-                                          "versionCode":  1,
-                                          "releaseDate":  "2026-12-23",
-                                          "channel":  "stable",
-                                          "changelog":  [
-                                                            "Primeira versão adicionada ao FAPPS Hub diretamente do Google Drive."
-                                                        ],
-                                          "artifacts":  {
-                                                            "android":  {
-                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/Freino-1.0.0.apk",
-                                                                            "sha256":  "89be52d7e7df2ebed73b7ce1d94382c05d20480f29e28a329306c876e883b2e2",
-                                                                            "sizeBytes":  26708587,
-                                                                            "installerType":  "apk"
-                                                                        }
-                                                        }
-                                      }
-                                  ],
-                     "iconUrl":  "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/freino.png?v=1.1.0"
-                 }
-             ]
+  "schemaVersion": 1,
+  "hubName": "FAPPS",
+  "updatedAt": "2026-12-25T15:15:35Z",
+  "selfAppId": "fapps-hub",
+  "apps": [
+    {
+      "id": "fapps-hub",
+      "name": "FAPPS Hub",
+      "tagline": "Central de Atualização de Aplicativos",
+      "description": "A própria Central FAPPS listada no manifesto para detectar novas compilações, baixar com validação SHA-256 e executar a auto-atualização em Windows, Android e Android TV.",
+      "category": "Sistema",
+      "developer": "FAPPS Studio",
+      "isSelf": true,
+      "accentColor": "#E50914",
+      "platforms": [
+        "windows",
+        "android",
+        "android_tv"
+      ],
+      "identifiers": {
+        "androidPackage": "com.fapps.hub",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fapps-hub",
+        "windowsDisplayName": "FAPPS Hub",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\FAPPS",
+        "windowsExecutable": "fapps.exe",
+        "windowsVersionFile": "version.json"
+      },
+      "versions": [
+        {
+          "version": "1.2.0",
+          "versionCode": 120,
+          "releaseDate": "2026-12-25",
+          "channel": "stable",
+          "changelog": [
+            "Novo ícone oficial FAPPS aplicado em Windows (.exe/.zip), Android Mobile/Tablet e Android TV.",
+            "Adicionado ícone adaptativo nativo para Android 8+ e banner de Android TV atualizado."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Windows-Setup.exe",
+              "sha256": "77514d8a6bb1515c0cf65c22dd0bea03781e7ea39cb7902078562fbd4f5f71ba",
+              "sizeBytes": 13000837,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Android-e-TV.apk",
+              "sha256": "c8cadcf134745299454530eebb92d3da9e38ff8b28dba87efa24972ad043a17b",
+              "sizeBytes": 54767982,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.2.0/FAPPS-v1.2.0-Android-e-TV.apk",
+              "sha256": "c8cadcf134745299454530eebb92d3da9e38ff8b28dba87efa24972ad043a17b",
+              "sizeBytes": 54767982,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "versionCode": 110,
+          "releaseDate": "2026-12-23",
+          "channel": "stable",
+          "changelog": [
+            "Catálogo real conectado automaticamente ao repositório umfagner/fapps.",
+            "Adicionados FanuerFlix (Mobile e TV com histórico v1.4.0 e v1.0.0), Mordida de Leão (Fiinances) e Freino.",
+            "Suporte a pacotes Android distintos para celular e Android TV (androidTvPackage).",
+            "Visão resumida no Windows PC exibindo os aplicativos publicados para Android e Android TV."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Windows-Setup.exe",
+              "sha256": "56e66e2edd2b6913dc4350d37f2eabc9321001cc8738503b9321d8a6410ccb37",
+              "sizeBytes": 11658305,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
+              "sha256": "9c368783d264ec2be4cc23a668b8b39c7d77804315cd6e382d318e3e09b470f8",
+              "sizeBytes": 53449008,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.1.0/FAPPS-v1.1.0-Android-e-TV.apk",
+              "sha256": "9c368783d264ec2be4cc23a668b8b39c7d77804315cd6e382d318e3e09b470f8",
+              "sizeBytes": 53449008,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "versionCode": 100,
+          "releaseDate": "2026-12-23",
+          "channel": "stable",
+          "changelog": [
+            "Lançamento inicial da Central FAPPS para Windows, Android Mobile, Tablet e Android TV.",
+            "Suporte a manifesto remoto com cache offline e validação SHA-256.",
+            "Histórico de versões com suporte a rollback/downgrade e navegação D-Pad."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Windows-Setup.exe",
+              "sha256": "ef1393d24c7b76a373795e56339e3a4396c67a91ce4e8e5d78be2dfedaf12d6e",
+              "sizeBytes": 11643037,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Android-e-TV.apk",
+              "sha256": "46b39cb058b2202dbc576374e21db946e21a85a85b00f70d678a7635a85ead83",
+              "sizeBytes": 53419861,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.0.0/FAPPS-v1.0.0-Android-e-TV.apk",
+              "sha256": "46b39cb058b2202dbc576374e21db946e21a85a85b00f70d678a7635a85ead83",
+              "sizeBytes": 53419861,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fanuerflix",
+      "name": "FanuerFlix",
+      "tagline": "Streaming e IPTV para Windows, celular, tablet e Android TV",
+      "description": "Aplicativo oficial FanuerFlix com pacotes dedicados para Windows PC (portátil .zip), celular/tablet (com.streamflix.iptv) e Android TV (com.streamflix.iptv.tv), com histórico de versões para rollback.",
+      "category": "Entretenimento",
+      "developer": "Fagner Pinheiro",
+      "isSelf": false,
+      "accentColor": "#E50914",
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png?v=1.4.3",
+      "platforms": [
+        "windows",
+        "android",
+        "android_tv"
+      ],
+      "identifiers": {
+        "androidPackage": "com.streamflix.iptv",
+        "androidTvPackage": "com.streamflix.iptv.tv",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fanuerflix",
+        "windowsDisplayName": "FanuerFlix",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\FanuerFlix",
+        "windowsExecutable": "FanuerFlix.exe",
+        "windowsVersionFile": "version.json"
+      },
+      "versions": [
+        {
+          "version": "1.4.3",
+          "versionCode": 8,
+          "releaseDate": "2026-12-25",
+          "channel": "stable",
+          "changelog": [
+            "Ajuste fino no enquadramento e tamanho do ícone oficial FanuerFlix (F vermelho em destaque sobre gradiente escuro full-bleed, sem borda dupla), alinhado visualmente com Fontas, Freino e FIFRAS.",
+            "Ícone atualizado em todas as plataformas: Android Mobile, Android TV (Adaptive Icon + Banner), Windows PC e catálogo FAPPS.",
+            "Versões anteriores 1.4.2, 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.3-windows.zip",
+              "sha256": "a7c0e99ca5ba9191d1e8671144cdbdd767d1333a0232cceae555dfa83028f6c4",
+              "sizeBytes": 34075797,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.3-mobile.apk",
+              "sha256": "db4e8cd40eb1a6a4e7ace9af0960bf89c5aa854c8db68814c9ae4bf4997bbca7",
+              "sizeBytes": 102606944,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.3-tv.apk",
+              "sha256": "447f6b16b3136f16311f2c008a3db930a726f35672aeea883201c5afb9bb932d",
+              "sizeBytes": 102410316,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.4.2",
+          "versionCode": 7,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Aplicação do novo ícone oficial com borda vermelha em todas as plataformas (Android TV, Mobile e Windows).",
+            "Canais na Android TV agora usam o mesmo motor estável do Mobile (buffer 32MB, hwdec auto-safe, cache 10s, AFR apenas em VOD) e layout limpo de lista para evitar travamentos e demora no carregamento.",
+            "Versões anteriores 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-windows.zip",
+              "sha256": "c0b83bc60282eeec8924695fa230fc088eda2f878cc6c7f42319c00b2ee5a7c6",
+              "sizeBytes": 34112109,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-mobile.apk",
+              "sha256": "c63cef04e2700572cb09ea81bb6480bb319fc71ff49509cf9f0e2322066c2bbd",
+              "sizeBytes": 102676172,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.2-tv.apk",
+              "sha256": "e5156678d4a621c5c47ab044f24b56cbb1f1b54af9b3dac849e5ded9810b40c3",
+              "sizeBytes": 102479544,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.4.1",
+          "versionCode": 6,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Nova versão 1.4.1 (build 6) publicada no Google Drive para Android Mobile e Android TV.",
+            "Estreia da versão Windows PC em pacote portátil completo (.zip com DLLs e recursos).",
+            "Versões anteriores 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-windows.zip",
+              "sha256": "eb5e8f699bb5edc3f2f94784a344e9d9e83f8a56bcc26546a0d0e81915fbf345",
+              "sizeBytes": 34148828,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-mobile.apk",
+              "sha256": "0d39f534ef4838ca8f13df9f21cbcc2fbcfc723f82fcfa5807383c6f6b7650a1",
+              "sizeBytes": 102916544,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.1-tv.apk",
+              "sha256": "d456ea6a82e2229b7acc1dbbe3464aa638a60b6a37241c40dd0c1378352d052e",
+              "sizeBytes": 102801832,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.4.0",
+          "versionCode": 5,
+          "releaseDate": "2026-12-23",
+          "channel": "stable",
+          "changelog": [
+            "Compilação mais recente publicada na pasta Apk do Google Drive.",
+            "Pacote separado otimizado para celular/tablet e versão dedicada FanuerFlix TV."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.0-mobile.apk",
+              "sha256": "c7060a92bcc438947b588b354a2cc46c2c947a2ee2713cf3a565d71539504f20",
+              "sizeBytes": 102355208,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.4.0-tv.apk",
+              "sha256": "d5d25a7e6fbe821a389badd2dcc4c3fca7f76d81aa1706c66e7e3cc6a49c3d59",
+              "sizeBytes": 102256880,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-13",
+          "channel": "legacy",
+          "changelog": [
+            "Versão inicial do FanuerFlix mantida no catálogo para rollback/downgrade."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.0.0-mobile.apk",
+              "sha256": "b70116f3fbee157d4c1738af8e60537c4c0e27cff4f92a8f46874002089f70c6",
+              "sizeBytes": 101207287,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fifras",
+      "name": "FIFRAS",
+      "tagline": "Cifras, repertório offline, catálogo online e afinador de violão",
+      "description": "Suas cifras sempre com você — biblioteca ChordPro 100% offline, busca integrada no Cifra Club com cache automático (Top 100 e recentes), rolagem inteligente por áudio, metrônomo e afinador de violão (Windows e Android).",
+      "category": "Música",
+      "developer": "Fagner Pinheiro",
+      "isSelf": false,
+      "accentColor": "#FF6600",
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fifras.png",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "identifiers": {
+        "androidPackage": "com.fifras.fifras",
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fifras",
+        "windowsDisplayName": "FIFRAS",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\FIFRAS",
+        "windowsExecutable": "fifras.exe",
+        "windowsVersionFile": "version.json"
+      },
+      "versions": [
+        {
+          "version": "1.2.0",
+          "versionCode": 3,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Extração e destaque de acordes clicáveis corrigidos para o Cifra Club (tags <b> e extensões brasileiras como C7M(9), F#m7(5-) e D4/9).",
+            "Opção \"Só Acordes / Ocultar Tabs\" no leitor (atalho T) e nas configurações, ocultando blocos de tablatura ASCII e .tablatura.",
+            "Rolagem inteligente em 4 modos: Clássica, Voz (Letra), Notas (Acordes) e Ritmo (BPM com estilo rítmico e compasso).",
+            "Banner de auto-reparo para cifras antigas em cache sem acordes identificados."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.2.0-windows.zip",
+              "sha256": "44a0845baa5c5716a82a71808616dd59e167f1bb2288b64f3702195492c93007",
+              "sizeBytes": 16602123,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.2.0-android.apk",
+              "sha256": "482d6afe3fb5b3ff070691c01bc4f658c98ff1f820c20f252524fccace5ebdb5",
+              "sizeBytes": 67597699,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "versionCode": 2,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Busca integrada no catálogo do Cifra Club dentro do próprio app com captura automática para o Leitor FIFRAS.",
+            "Cache offline automático (LRU) para músicas acessadas recentemente e ranking Top 100 protegido.",
+            "Nova aba de Afinador de Violão (detector YIN de precisão, 6 afinações, calibração A4 e tom de referência offline).",
+            "Estreia da versão Windows PC portátil (.zip) ao lado do APK Android."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.1.0-windows.zip",
+              "sha256": "5d9827f9d5d8d88c9cf67dcc6f769deee9108f59bd7b5c670b1c1d250a0c859e",
+              "sizeBytes": 16520122,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.1.0-android.apk",
+              "sha256": "49912b40305bf1afc257d33a8e0750a8991f41f3aa7167861cf4b160e96014fe",
+              "sizeBytes": 67285795,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Compilação revisada do FIFRAS (24/12/2026) enviada no Google Drive.",
+            "Mantida a numeração interna 1.0.0 (build 1) do APK original."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fifras-1.0.0-r2.apk",
+              "sha256": "b6d03f1559f6e4d84376ed8d73d2713006ceb89aa6ff722df0cd23a9daf8e4d0",
+              "sizeBytes": 67154251,
+              "installerType": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fiinances",
+      "name": "Fontas",
+      "tagline": "Finanças pessoais, Open Finance (Pluggy) e categorização inteligente",
+      "description": "Aplicativo pessoal de finanças Fontas com visual Dark Charcoal & Cyan, gestão completa de categorias personalizadas, aprendizado automático de regras por estabelecimento, guia do Meu Pluggy e atualização automática configurável (pacote com.pierrefinance.app).",
+      "category": "Finanças",
+      "developer": "Fagner Pinheiro",
+      "isSelf": false,
+      "accentColor": "#00E5FF",
+      "platforms": [
+        "android"
+      ],
+      "identifiers": {
+        "androidPackage": "com.pierrefinance.app"
+      },
+      "versions": [
+        {
+          "version": "1.3.0",
+          "versionCode": 4,
+          "releaseDate": "2026-12-25",
+          "channel": "stable",
+          "changelog": [
+            "Gestão completa de Categorias (CRUD): categorias padrão iniciais (Mercado, Assinatura, Aluguel, Alimentação, Transporte, Saúde, Lazer, Transferências, Outros e Não categorizado) com criação, edição e exclusão definindo nome, cor e ícone.",
+            "Alteração manual rápida em qualquer transação (Início, Extrato e Detalhe de Fatura) tocando na categoria atual, com opção de criar nova categoria na hora.",
+            "Aprendizado automático (categorization_rules): extração inteligente do identificador principal do estabelecimento (ignorando datas, códigos e parcelas), aplicação retroativa opcional às transações anteriores e tela dedicada para gerenciar regras aprendidas.",
+            "Filtro por categoria no Extrato e recálculo instantâneo de totais e faturas. Versões anteriores mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.3.0-android.apk",
+              "sha256": "75b7730a4db2a8bd05c98fe64817df45b887248dd6b615eb74c6d99325505f01",
+              "sizeBytes": 4502836,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.2.0",
+          "versionCode": 3,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Guia completo na tela inicial ensinando como criar conta no Meu Pluggy / Pluggy Dashboard, conectar bancos via Open Finance, copiar Client ID, Client Secret e Item IDs e configurar no Fontas.",
+            "O guia é exibido apenas quando ainda não há credenciais configuradas ou quando ocorre erro de conexão (desaparece automaticamente quando os dados estão conectados).",
+            "Atalhos diretos para abrir dashboard.pluggy.ai e meu.pluggy.ai no navegador do celular.",
+            "Build pública segura sem credenciais embutidas. Versões 1.1.0 e 1.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.2.0-android.apk",
+              "sha256": "3e1a8cae557ea2ddb67c4de4cfef0a461c5c77eca60bd81c58982a3a3373c4f1",
+              "sizeBytes": 4489220,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "versionCode": 2,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Novo nome, ícone oficial Fontas e paleta Dark Charcoal (#141414), Deep Black (#0A0A0A), Pure White (#FFFFFF) e Cyan (#00E5FF).",
+            "Frequência de atualização automática da Pluggy configurável no app (1x ao dia por padrão, além de 12h, 6h, 1h ou manual) com disparo automático ao abrir/retomar o aplicativo.",
+            "Correção da autenticação Pluggy (HTTP 401), sanitização de credenciais e suporte nativo a PATCH na ponte Android.",
+            "Build pública segura sem credenciais embutidas (informe suas chaves Pluggy uma vez em Config). Versão 1.0 mantida para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fontas-1.1.0-android.apk",
+              "sha256": "27997c6598983af1e045c16584896df751cd09c1e9b5ca0424cea939d499024c",
+              "sizeBytes": 4502792,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-20",
+          "channel": "stable",
+          "changelog": [
+            "Primeira versão adicionada ao FAPPS Hub diretamente do Google Drive."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fiinances-1.0.apk",
+              "sha256": "9d984942b76c55fa2c067b275e96636dedafcf688a9ad7f502a87e0337645221",
+              "sizeBytes": 3800326,
+              "installerType": "apk"
+            }
+          }
+        }
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.3.0"
+    },
+    {
+      "id": "fontaspro",
+      "name": "FontasPro",
+      "tagline": "Aplicativo desktop Windows (FontasPro Engineering)",
+      "description": "Instalador oficial FontasPro para Windows 64-bit adicionado ao FAPPS Hub diretamente do Google Drive.",
+      "category": "Produtividade",
+      "developer": "FontasPro Engineering",
+      "isSelf": false,
+      "accentColor": "#E50914",
+      "platforms": [
+        "windows"
+      ],
+      "identifiers": {
+        "windowsRegistryKey": "SOFTWARE\\FAPPS\\Apps\\fontaspro",
+        "windowsDisplayName": "FontasPro",
+        "windowsInstallDir": "%LOCALAPPDATA%\\Programs\\FontasPro",
+        "windowsExecutable": "FontasPro.exe"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-23",
+          "channel": "stable",
+          "changelog": [
+            "Lançamento inicial do FontasPro para Windows x64 adicionado ao FAPPS Hub."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPro-1.0.0-win-x64-setup.exe",
+              "sha256": "8555703d9e335cfa0af206aeeb0fbd6e7e9cac006e1b72d944f669149333d40a",
+              "sizeBytes": 85248887,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "freino",
+      "name": "Freino",
+      "tagline": "Treinos, séries e evolução física",
+      "description": "Aplicativo oficial Freino 100% offline de treinos de academia com visual Deep Black & Sophisticated Blue, biblioteca de 64 exercícios em PT-BR, mapa muscular anatômico, timer inteligente e importador CSV/JSON (pacote com.freino.app).",
+      "category": "Saúde e Fitness",
+      "developer": "Fagner Pinheiro",
+      "isSelf": false,
+      "accentColor": "#0066FF",
+      "platforms": [
+        "android"
+      ],
+      "identifiers": {
+        "androidPackage": "com.freino.app"
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "versionCode": 2,
+          "releaseDate": "2026-12-24",
+          "channel": "stable",
+          "changelog": [
+            "Novo ícone oficial exato do Freino (launcher, ícone adaptativo, splash screen, emblema interno e catálogo FAPPS).",
+            "Nova identidade visual completa em Pure White (#FFFFFF), Deep Black (#0A0A0A), Dark Charcoal (#141414) e Sophisticated Blue (#0066FF).",
+            "Novo ícone monocromático dedicado para notificações do timer de descanso.",
+            "Versão 1.0.0 mantida no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Freino-1.1.0-android.apk",
+              "sha256": "b9f7ffd9fe2a871e4a2b8e70f759e1e97e541b214ecfe63280faa3974544bac2",
+              "sizeBytes": 26461695,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "versionCode": 1,
+          "releaseDate": "2026-12-23",
+          "channel": "stable",
+          "changelog": [
+            "Primeira versão adicionada ao FAPPS Hub diretamente do Google Drive."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Freino-1.0.0.apk",
+              "sha256": "89be52d7e7df2ebed73b7ce1d94382c05d20480f29e28a329306c876e883b2e2",
+              "sizeBytes": 26708587,
+              "installerType": "apk"
+            }
+          }
+        }
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/freino.png?v=1.1.0"
+    }
+  ]
 }
