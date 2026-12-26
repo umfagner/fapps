@@ -3,8 +3,8 @@
 
 #define MyAppName "FAPPS"
 #define MyAppFullName "FAPPS — Central de Atualização de Aplicativos"
-#define MyAppVersion "1.2.0"
-#define MyAppVersionCode "120"
+#define MyAppVersion "1.3.0"
+#define MyAppVersionCode "130"
 #define MyAppPublisher "FAPPS Studio"
 #define MyAppExeName "fapps.exe"
 

@@ -19,6 +19,15 @@ IconData _iconForApp(ManagedApp app) {
   if (id.contains('fanuer') || id.contains('cine') || id.contains('stream') || id.contains('media')) {
     return Icons.play_circle_filled_rounded;
   }
+  if (id.contains('fexto') || id.contains('doc') || id.contains('text')) {
+    return Icons.description_rounded;
+  }
+  if (id.contains('fideo') || id.contains('video') || id.contains('gallery')) {
+    return Icons.video_library_rounded;
+  }
+  if (id.contains('fontaspj') || id.contains('fontaspro')) {
+    return Icons.business_center_rounded;
+  }
   if (id.contains('fiinance') || id.contains('mordida') || id.contains('finance')) {
     return Icons.account_balance_wallet_rounded;
   }
@@ -34,6 +43,8 @@ IconData _iconForApp(ManagedApp app) {
   switch (app.category.toLowerCase()) {
     case 'entretenimento':
       return Icons.movie_creation_rounded;
+    case 'multimídia':
+      return Icons.video_library_rounded;
     case 'música':
       return Icons.music_note_rounded;
     case 'finanças':
@@ -70,7 +81,12 @@ class AppArtworkIcon extends StatelessWidget {
     final radius = BorderRadius.circular(size * 0.24);
     final localAsset = switch (app.id) {
       'fanuerflix' => 'assets/catalog_icons/fanuerflix.png',
+      'fexto' => 'assets/catalog_icons/fexto.png',
+      'fideo' => 'assets/catalog_icons/fideo.png',
       'fifras' => 'assets/catalog_icons/fifras.png',
+      'fiinances' => 'assets/catalog_icons/fontas.png',
+      'fontaspj' => 'assets/catalog_icons/fontaspj.png',
+      'freino' => 'assets/catalog_icons/freino.png',
       _ => null,
     };
 
@@ -139,6 +155,116 @@ class AppArtworkIcon extends StatelessWidget {
   }
 }
 
+/// Capa visual 16:9 do aplicativo para cards na Home, com scrim escuro e fallback offline seguro.
+class AppPreviewCover extends StatelessWidget {
+  const AppPreviewCover({
+    super.key,
+    required this.app,
+    this.height = 108,
+    this.borderRadius,
+    this.topRight,
+    this.bottomLeft,
+    this.isTv = false,
+  });
+
+  final ManagedApp app;
+  final double height;
+  final BorderRadius? borderRadius;
+  final Widget? topRight;
+  final Widget? bottomLeft;
+  final bool isTv;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = parseAppAccent(app.accentColorHex);
+    final previewUrl = app.primaryPreviewUrl;
+    final radius = borderRadius ?? BorderRadius.zero;
+
+    return ClipRRect(
+      borderRadius: radius,
+      child: SizedBox(
+        width: double.infinity,
+        height: height,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _gradientFallback(accent),
+            if (previewUrl != null)
+              Image.network(
+                previewUrl,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+                cacheWidth: isTv ? 540 : 640,
+                frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                  if (wasSynchronouslyLoaded || frame != null) {
+                    return child;
+                  }
+                  return _gradientFallback(accent);
+                },
+                errorBuilder: (_, _, _) => _gradientFallback(accent),
+              ),
+            // Scrim escuro garantindo contraste de badges e transição limpa para o corpo do card
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x400A0A0A),
+                    Colors.transparent,
+                    Color(0xE6141414),
+                  ],
+                  stops: [0.0, 0.42, 1.0],
+                ),
+              ),
+            ),
+            if (topRight != null)
+              Positioned(
+                top: 10,
+                right: 10,
+                child: topRight!,
+              ),
+            if (bottomLeft != null)
+              Positioned(
+                left: 10,
+                bottom: 8,
+                child: bottomLeft!,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _gradientFallback(Color accent) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            accent.withValues(alpha: 0.28),
+            FappsColors.darkCharcoal,
+            FappsColors.deepBlack,
+          ],
+          stops: const [0.0, 0.55, 1.0],
+        ),
+      ),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: const EdgeInsets.only(right: 18),
+          child: Icon(
+            _iconForApp(app),
+            size: height * 0.72,
+            color: FappsColors.pureWhite.withValues(alpha: 0.1),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Banner/capa hero para a página do aplicativo na área principal.
 class AppHeroBanner extends StatelessWidget {
   const AppHeroBanner({
@@ -153,6 +279,7 @@ class AppHeroBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = parseAppAccent(app.accentColorHex);
+    final previewUrl = app.primaryPreviewUrl;
 
     return ClipRRect(
       borderRadius: FappsRadii.brLg,
@@ -174,6 +301,55 @@ class AppHeroBanner extends StatelessWidget {
         ),
         child: Stack(
           children: [
+            if (previewUrl != null)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: Image.network(
+                    previewUrl,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    cacheWidth: 960,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            if (previewUrl != null)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          FappsColors.deepBlack.withValues(alpha: 0.94),
+                          FappsColors.darkCharcoal.withValues(alpha: 0.80),
+                          accent.withValues(alpha: 0.18),
+                        ],
+                        stops: const [0.0, 0.58, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            if (previewUrl != null)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        colors: [
+                          FappsColors.deepBlack.withValues(alpha: 0.86),
+                          Colors.transparent,
+                        ],
+                        stops: const [0.0, 0.6],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             // Grafismo sutil de marca d'água no canto direito
             Positioned(
               right: -24,
@@ -182,7 +358,7 @@ class AppHeroBanner extends StatelessWidget {
                 child: Icon(
                   _iconForApp(app),
                   size: 190,
-                  color: FappsColors.pureWhite.withValues(alpha: 0.04),
+                  color: FappsColors.pureWhite.withValues(alpha: 0.045),
                 ),
               ),
             ),
@@ -197,7 +373,7 @@ class AppHeroBanner extends StatelessWidget {
                   gradient: LinearGradient(
                     colors: [
                       FappsColors.sophisticatedRed,
-                      accent.withValues(alpha: 0.2),
+                      accent.withValues(alpha: 0.35),
                       Colors.transparent,
                     ],
                   ),

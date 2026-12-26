@@ -229,7 +229,7 @@ class _MobileAppsListTab extends StatelessWidget {
                     crossAxisCount: 2,
                     crossAxisSpacing: FappsSpacing.sm,
                     mainAxisSpacing: FappsSpacing.sm,
-                    mainAxisExtent: 108,
+                    mainAxisExtent: 256,
                   ),
                   itemCount: apps.length,
                   itemBuilder: (context, index) => _MobileAppRow(
@@ -273,15 +273,16 @@ class _MobileAppRow extends StatelessWidget {
     final latest = app.latestVersionForPlatform(controller.platform);
     final artifact = latest?.artifactForPlatform(controller.platform);
     final download = controller.downloadFor(app.id);
+    final screenCount = app.screenshots.length;
 
     return Material(
       color: FappsColors.darkCharcoal,
       borderRadius: FappsRadii.brMd,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         borderRadius: FappsRadii.brMd,
         child: Container(
-          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: FappsRadii.brMd,
             border: Border.all(
@@ -290,37 +291,109 @@ class _MobileAppRow extends StatelessWidget {
                   : FappsColors.borderSubtle,
             ),
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppArtworkIcon(app: app, size: 48),
-              const SizedBox(width: 12),
-              Expanded(
+              AppPreviewCover(
+                app: app,
+                height: 112,
+                topRight: StatusBadge.forInstallStatus(status),
+                bottomLeft: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: FappsColors.deepBlack.withValues(alpha: 0.78),
+                    borderRadius: FappsRadii.brXs,
+                    border: Border.all(
+                      color: FappsColors.pureWhite.withValues(alpha: 0.16),
+                    ),
+                  ),
+                  child: Text(
+                    screenCount > 0
+                        ? '${app.category.toUpperCase()} • $screenCount ${screenCount == 1 ? 'TELA' : 'TELAS'}'
+                        : app.category.toUpperCase(),
+                    style: FappsTypography.mono(
+                      size: 9.5,
+                      weight: FontWeight.w600,
+                      color: FappsColors.pureWhite,
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      app.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium,
+                    Row(
+                      children: [
+                        AppArtworkIcon(app: app, size: 46),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                app.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                installed.isInstalled
+                                    ? '${installed.displayVersion} • ${status.label}'
+                                    : 'v${latest?.version ?? '-'} • ${artifact != null ? formatBytes(artifact.sizeBytes) : ''}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: FappsTypography.mono(
+                                  size: 11,
+                                  color: status == AppInstallStatus.updateAvailable
+                                      ? FappsColors.sophisticatedRedHover
+                                      : FappsColors.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: status == AppInstallStatus.updateAvailable
+                                ? FappsColors.sophisticatedRed
+                                : FappsColors.surfaceElevated,
+                            border: Border.all(
+                              color: status == AppInstallStatus.updateAvailable
+                                  ? Colors.transparent
+                                  : FappsColors.borderStrong,
+                            ),
+                          ),
+                          child: Icon(
+                            status == AppInstallStatus.upToDate
+                                ? Icons.check_rounded
+                                : Icons.arrow_forward_rounded,
+                            size: 17,
+                            color: FappsColors.pureWhite,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      installed.isInstalled
-                          ? '${installed.displayVersion} • ${status.label}'
-                          : 'v${latest?.version ?? '-'} • ${artifact != null ? formatBytes(artifact.sizeBytes) : ''}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: FappsTypography.mono(
-                        size: 11,
-                        color: status == AppInstallStatus.updateAvailable
-                            ? FappsColors.sophisticatedRedHover
-                            : FappsColors.textMuted,
+                    if (app.tagline.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        app.tagline,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: FappsColors.textSecondary,
+                            ),
                       ),
-                    ),
+                    ],
                     if (download != null && download.isActive) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 8),
                       ClipRRect(
                         borderRadius: FappsRadii.brPill,
                         child: LinearProgressIndicator(
@@ -330,29 +403,6 @@ class _MobileAppRow extends StatelessWidget {
                       ),
                     ],
                   ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: status == AppInstallStatus.updateAvailable
-                      ? FappsColors.sophisticatedRed
-                      : FappsColors.surfaceElevated,
-                  border: Border.all(
-                    color: status == AppInstallStatus.updateAvailable
-                        ? Colors.transparent
-                        : FappsColors.borderStrong,
-                  ),
-                ),
-                child: Icon(
-                  status == AppInstallStatus.upToDate
-                      ? Icons.check_rounded
-                      : Icons.arrow_forward_rounded,
-                  size: 17,
-                  color: FappsColors.pureWhite,
                 ),
               ),
             ],

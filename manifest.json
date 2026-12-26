@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-26T04:23:02Z",
+  "updatedAt": "2026-12-26T05:00:11Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -135,7 +135,62 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "A Central FAPPS reúne todos os seus aplicativos próprios em um só lugar para Windows PC, Android (celular e tablet) e Android TV. Ele lê automaticamente o manifesto remoto, compara a versão instalada no aparelho com a mais recente publicada, valida cada download via SHA-256 e oferece histórico completo para atualização ou rollback/downgrade com segurança — incluindo auto-atualização da própria central.",
+      "tags": [
+        "Auto-Atualização",
+        "SHA-256",
+        "Rollback",
+        "D-Pad TV",
+        "Multiplataforma"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fapps-hub/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fapps-hub/screen_1.jpg?v=1.3.0",
+          "title": "Painel Principal da Central",
+          "caption": "Visão unificada dos seus apps com capas, versões instaladas, badges de atualização e botão Atualizar Tudo.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fapps-hub/screen_2.jpg?v=1.3.0",
+          "title": "Histórico de Versões e Rollback",
+          "caption": "Linha do tempo com notas de versão, verificação SHA-256 e foco D-Pad para instalar ou fazer downgrade.",
+          "platform": "android_tv",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Detecção Automática",
+          "description": "Consulta PackageManager no Android/TV e Registro/version.json no Windows para exibir Instalar, Atualizar ou Abrir.",
+          "icon": "sync"
+        },
+        {
+          "title": "Integridade SHA-256",
+          "description": "Todo pacote baixado tem o hash verificado localmente antes de iniciar a instalação.",
+          "icon": "shield"
+        },
+        {
+          "title": "Histórico e Rollback",
+          "description": "Acesse compilações anteriores com data e changelog e volte de versão sempre que precisar.",
+          "icon": "history"
+        },
+        {
+          "title": "Navegação por Controle Remoto",
+          "description": "Interface adaptativa com foco D-Pad de alto contraste para Android TV e toque otimizado no celular.",
+          "icon": "tv"
+        }
+      ],
+      "specs": {
+        "Fonte do catálogo": "Manifesto remoto JSON (GitHub) com cache offline",
+        "Instalação Windows": "Instalador Inno Setup (.exe) ou pacote portátil (.zip)",
+        "Instalação Android": "APK universal com suporte a Android Mobile, Tablet e TV",
+        "Auto-atualização": "Integrada ao próprio manifesto (fapps-hub)"
+      }
     },
     {
       "id": "fanuerflix",
@@ -397,7 +452,62 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "FanuerFlix é o aplicativo oficial de streaming e IPTV desenvolvido para Windows PC, celular/tablet Android e Android TV. Conta com pacotes separados e otimizados por dispositivo — incluindo motor Skia estável para TV Boxes, gerenciamento rigoroso de memória RAM, foco D-Pad com debounce e tela completa de detalhes para filmes e séries com seletor de temporadas, áudio e legendas.",
+      "tags": [
+        "Streaming & IPTV",
+        "Windows + Android + TV",
+        "D-Pad Otimizado",
+        "Anti-OOM TV",
+        "Dual-ARM"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fanuerflix/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fanuerflix/screen_1.jpg?v=1.3.0",
+          "title": "Início e Destaques",
+          "caption": "Hero banner dinâmico com recomendações, fileiras de lançamentos e continuar assistindo com foco visual.",
+          "platform": "android_tv",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fanuerflix/screen_2.jpg?v=1.3.0",
+          "title": "Detalhes de Séries e Canais ao Vivo",
+          "caption": "Seletor horizontal de temporadas, episódios, áudio/legendas PT-BR e faixa de canais IPTV ao vivo.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Estabilidade na Android TV",
+          "description": "Impeller desativado (Skia estável), cache de imagens reduzido para 40 MB e debounce no controle remoto.",
+          "icon": "tv"
+        },
+        {
+          "title": "Detalhes de Filmes e Séries",
+          "description": "Seletor de temporadas, lista preguiçosa de episódios, trailer e pré-seleção de áudio e legendas.",
+          "icon": "movie"
+        },
+        {
+          "title": "Canais ao Vivo Estáveis",
+          "description": "Buffer otimizado, fallback automático HW→SW e watchdog anti-buffering para listas IPTV.",
+          "icon": "live"
+        },
+        {
+          "title": "APKs Ultraleves Dual-ARM",
+          "description": "Pacotes dedicados para Mobile (com.streamflix.iptv) e TV (com.streamflix.iptv.tv) com 72% menos espaço.",
+          "icon": "speed"
+        }
+      ],
+      "specs": {
+        "Arquitetura Android": "Dual-ARM (arm64-v8a / armeabi-v7a) + split ABI",
+        "Cache de imagens TV": "Limitado a 40 MB (anti-OOM / Skia estável)",
+        "Formato Windows": "Pacote portátil (.zip) pronto para uso",
+        "Motor de vídeo": "libmpv / media_kit com fallback HW→SW"
+      }
     },
     {
       "id": "fexto",
@@ -449,7 +559,62 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "Fexto é um editor completo de documentos inspirado no Word, disponível para Windows x64 e Android. Oferece 11 guias organizadas em faixa de opções, paginação real, equações matemáticas com KaTeX, desenho digital livre, Controlar Alterações (Track Changes), Mala Direta, 5 temas com controle independente da folha, sincronização em nuvem multi-provedor offline-first e painel de IA Web integrado sem chaves de API.",
+      "tags": [
+        "11 Guias",
+        "Paginação Real",
+        "KaTeX",
+        "Track Changes",
+        "IA Web Integrada"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fexto/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fexto/screen_1.jpg?v=1.3.0",
+          "title": "Editor com Revisão e Mala Direta",
+          "caption": "Faixa com 11 guias estilo Word, folha paginada real e painel lateral Controlar Alterações.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fexto/screen_2.jpg?v=1.3.0",
+          "title": "Equações KaTeX, Tinta e IA Web",
+          "caption": "Renderização matemática KaTeX, anotações por desenho digital e painel de IA Web integrado sem chave de API.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "11 Guias e Paginação Real",
+          "description": "Interface familiar estilo Word com visualização fiel de páginas, cabeçalhos e Mala Direta.",
+          "icon": "doc"
+        },
+        {
+          "title": "Equações KaTeX",
+          "description": "Escreva e visualize fórmulas matemáticas, frações, integrais e somatórios diretamente no documento.",
+          "icon": "math"
+        },
+        {
+          "title": "Desenho Digital e Revisão",
+          "description": "Anotações à mão livre e Controlar Alterações (Track Changes) para revisar textos com precisão.",
+          "icon": "draw"
+        },
+        {
+          "title": "Nuvem Offline-First e IA",
+          "description": "5 temas com folha independente, suporte multi-provedor de nuvem e painel de IA Web sem exigir API Key.",
+          "icon": "ai"
+        }
+      ],
+      "specs": {
+        "Formato Windows": "Instalador NSIS x64 silencioso (/S)",
+        "Formato Android": "APK assinado (com.fexto.app)",
+        "Temas": "5 temas pré-definidos + cor independente da folha",
+        "Operação": "Offline-first com nuvem multi-provedor opcional"
+      }
     },
     {
       "id": "fideo",
@@ -488,7 +653,62 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "Fideo é uma galeria, leitor de mídia e player de vídeo 4K 100% offline para Android. Construído sobre banco local SQLite (Drift) com geração de miniaturas em Isolates para rolagem fluida, traz player acelerado por hardware (media_kit) com velocidade ajustável, avanço quadro a quadro e gestos de brilho/volume, além de visualizador e limpador lossless de metadados EXIF/GPS.",
+      "tags": [
+        "100% Offline",
+        "Player 4K",
+        "Limpeza EXIF/GPS",
+        "SQLite Drift",
+        "Privacidade"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fideo/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fideo/screen_1.jpg?v=1.3.0",
+          "title": "Galeria Offline e Pastas Autorizadas",
+          "caption": "Navegação rápida por linha do tempo, busca local e controle total de pastas autorizadas sem nuvem.",
+          "platform": "android",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fideo/screen_2.jpg?v=1.3.0",
+          "title": "Player 4K e Privacidade EXIF/GPS",
+          "caption": "Reprodução acelerada por hardware com gestos, avanço quadro a quadro e remoção lossless de metadados.",
+          "platform": "android",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Indexação Ultra-Rápida",
+          "description": "Banco local SQLite (Drift) e geração de miniaturas em Isolates em segundo plano sem travar a interface.",
+          "icon": "gallery"
+        },
+        {
+          "title": "Player 4K com Hardware",
+          "description": "Motor media_kit com controle de velocidade, modo quadro a quadro e gestos de brilho e volume.",
+          "icon": "video"
+        },
+        {
+          "title": "Limpador EXIF / GPS Lossless",
+          "description": "Visualize detalhes da câmera e localização e remova dados sensíveis sem reencodar a mídia.",
+          "icon": "privacy"
+        },
+        {
+          "title": "Linha do Tempo e IA Sob Demanda",
+          "description": "Busca local rápida por datas e catálogo opcional de modelos de IA baixados apenas quando você quiser.",
+          "icon": "offline"
+        }
+      ],
+      "specs": {
+        "Banco de dados": "SQLite local (Drift) 100% no aparelho",
+        "Reprodutor": "media_kit acelerado por hardware",
+        "Privacidade": "Acesso apenas às pastas autorizadas pelo usuário",
+        "Miniaturas": "Processamento em Isolates em segundo plano"
+      }
     },
     {
       "id": "fifras",
@@ -609,7 +829,62 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "Fifras mantém suas cifras sempre com você no Windows e no Android. Combina biblioteca ChordPro 100% offline com busca integrada no catálogo do Cifra Club (com cache automático LRU protegendo o Top 100 e músicas recentes), abas dedicadas de Bandas & Cantores (A–Z) e 14 Gêneros Musicais, modo Só Acordes/Ocultar Tabs, rolagem inteligente em 4 modos e afinador de violão YIN de precisão.",
+      "tags": [
+        "ChordPro Offline",
+        "14 Gêneros",
+        "Afinador YIN",
+        "4 Modos de Rolagem",
+        "Windows + Android"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fifras/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fifras/screen_1.jpg?v=1.3.0",
+          "title": "Leitor ChordPro com Rolagem Inteligente",
+          "caption": "Acordes brasileiros clicáveis com diagrama, opção Só Acordes e 4 modos de rolagem (Clássica, Voz, Notas e Ritmo).",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fifras/screen_2.jpg?v=1.3.0",
+          "title": "Gêneros, Bandas A–Z e Afinador",
+          "caption": "Catálogo com 14 gêneros musicais, filtro alfabético A–Z, cache Top 100 e afinador de violão YIN (6 afinações).",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Acordes Inteligentes",
+          "description": "Destaque para extensões brasileiras (C7M(9), F#m7(5-), D4/9) e atalho rápido para ocultar tablaturas.",
+          "icon": "music"
+        },
+        {
+          "title": "Catálogo + Cache Offline",
+          "description": "Busca integrada no Cifra Club, aba Bandas & Cantores A–Z e 14 gêneros com proteção LRU para o Top 100.",
+          "icon": "offline"
+        },
+        {
+          "title": "Rolagem em 4 Modos",
+          "description": "Escolha entre Clássica, Voz (Letra), Notas (Acordes) ou Ritmo (BPM com estilo e compasso).",
+          "icon": "scroll"
+        },
+        {
+          "title": "Afinador de Violão YIN",
+          "description": "Detector de precisão offline com 6 afinações, calibração A4 e tom de referência sonoro.",
+          "icon": "tune"
+        }
+      ],
+      "specs": {
+        "Formato Windows": "Pacote portátil (.zip) com version.json",
+        "Formato Android": "APK assinado (com.fifras.fifras)",
+        "Gêneros curados": "14 estilos musicais + repertório por artista",
+        "Afinador": "Algoritmo YIN offline (6 afinações, A4 calibrável)"
+      }
     },
     {
       "id": "fiinances",
@@ -705,7 +980,62 @@
           }
         }
       ],
-      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.3.0"
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fontas.png?v=1.3.0",
+      "longDescription": "Fontas é seu gerenciador pessoal de finanças para Android com visual Dark Charcoal & Cyan. Integra-se ao Open Finance através do Meu Pluggy / Pluggy Dashboard (com guia passo a passo na tela inicial e frequência de atualização configurável), oferece CRUD completo de categorias personalizadas e aprende regras automáticas por estabelecimento com recálculo instantâneo de faturas e extrato.",
+      "tags": [
+        "Open Finance Pluggy",
+        "Regras Inteligentes",
+        "Categorias CRUD",
+        "Dark & Cyan",
+        "Android"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fiinances/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fiinances/screen_1.jpg?v=1.3.0",
+          "title": "Início e Extrato Filtrável",
+          "caption": "Resumo consolidado conectado à Pluggy, evolução de gastos, fatura atual e extrato com tags coloridas.",
+          "platform": "android",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fiinances/screen_2.jpg?v=1.3.0",
+          "title": "Categorias e Regras Automáticas",
+          "caption": "Crie categorias personalizadas e deixe o app aprender regras por estabelecimento com aplicação retroativa.",
+          "platform": "android",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Open Finance (Pluggy)",
+          "description": "Guia integrado para conectar seus bancos e escolher a atualização automática (1x/dia, 12h, 6h, 1h ou manual).",
+          "icon": "bank"
+        },
+        {
+          "title": "Categorias Personalizadas",
+          "description": "Crie, edite e exclua categorias com nome, cor e ícone — ou troque direto no extrato ou fatura.",
+          "icon": "category"
+        },
+        {
+          "title": "Aprendizado Automático",
+          "description": "Extrai o nome principal do estabelecimento (ignorando datas e parcelas) com aplicação retroativa opcional.",
+          "icon": "ai"
+        },
+        {
+          "title": "Build Pública Segura",
+          "description": "Nenhuma credencial vai embutida no APK: configure suas próprias chaves Pluggy diretamente no app.",
+          "icon": "lock"
+        }
+      ],
+      "specs": {
+        "Visual": "Dark Charcoal (#141414) & Cyan (#00E5FF)",
+        "Integração bancária": "Meu Pluggy / Pluggy Dashboard (Open Finance)",
+        "Privacidade": "Sem credenciais embutidas no instalador",
+        "Tamanho leve": "APK otimizado com menos de 5 MB"
+      }
     },
     {
       "id": "fontaspj",
@@ -787,7 +1117,62 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "FontasPJ é uma solução de gestão financeira empresarial local para Windows x64 e Android, totalmente livre de nuvem. Reúne Dashboard (Caixa e Competência), Lançamentos com comprovantes, DRE Gerencial, Boletos, Folha de Funcionários e Previsões. O aplicativo Android sincroniza direto com o computador via Wi-Fi/LAN, QR Code ou Tailscale/ZeroTier e envia lançamentos com anexos para a Central de Aprovações no PC.",
+      "tags": [
+        "100% Sem Nuvem",
+        "PC ↔ Android LAN",
+        "DRE Gerencial",
+        "Central de Aprovações",
+        "QR Code"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspj/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspj/screen_1.jpg?v=1.3.0",
+          "title": "Dashboard Empresarial e DRE",
+          "caption": "Alternância entre Caixa e Competência, KPIs mensais, fluxo de caixa e DRE Gerencial em banco local.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspj/screen_2.jpg?v=1.3.0",
+          "title": "Pareamento QR e Aprovações",
+          "caption": "Sincronize o celular sem nuvem via Wi-Fi/LAN ou Tailscale e aprove lançamentos com anexos PDF/PNG.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Sincronização Sem Nuvem",
+          "description": "Pareamento direto PC ↔ Android por QR Code na rede Wi-Fi/LAN ou via Tailscale/ZeroTier.",
+          "icon": "qr"
+        },
+        {
+          "title": "Dashboard e DRE Gerencial",
+          "description": "Análise por regime de Caixa ou Competência com boletos, folha de funcionários e previsões.",
+          "icon": "chart"
+        },
+        {
+          "title": "Central de Aprovações",
+          "description": "Receba lançamentos enviados pelo celular com edição livre de campos, aprovação ou recusa com motivo.",
+          "icon": "approval"
+        },
+        {
+          "title": "Anexos e Fila Offline",
+          "description": "Envie comprovantes PNG, JPEG e PDF mesmo sem rede; a fila sincroniza assim que encontrar o PC.",
+          "icon": "offline"
+        }
+      ],
+      "specs": {
+        "Formato Windows": "Instalador NSIS x64 silencioso (/S)",
+        "Formato Android": "APK assinado (com.fontaspj.app)",
+        "Rede local": "Wi-Fi/LAN (descoberta automática), Tailscale/ZeroTier",
+        "Privacidade": "Dados armazenados apenas localmente (zero nuvem)"
+      }
     },
     {
       "id": "fontaspro",
@@ -828,7 +1213,61 @@
             }
           }
         }
-      ]
+      ],
+      "longDescription": "FontasPro é o aplicativo desktop Windows 64-bit distribuído via instalador oficial NSIS para uso operacional e controle local no computador. A integração ao FAPPS Hub permite acompanhar a versão instalada, baixar atualizações com validação SHA-256 e manter o instalador limpo sempre acessível. (Prévia visual ilustrativa até o envio de capturas reais.)",
+      "tags": [
+        "Windows x64",
+        "Instalador NSIS",
+        "Uso Desktop",
+        "Validação SHA-256"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspro/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspro/screen_1.jpg?v=1.3.0",
+          "title": "Painel Operacional Windows",
+          "caption": "Visualização ilustrativa do ambiente desktop Windows x64 com resumo operacional e tabela de registros.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspro/screen_2.jpg?v=1.3.0",
+          "title": "Relatórios e Exportação Local",
+          "caption": "Visualização ilustrativa da área de comparativos e exportação/backup local no computador.",
+          "platform": "windows",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Desktop Windows 64-bit",
+          "description": "Instalador nativo NSIS x64 com suporte a instalação silenciosa (/S) pelo FAPPS Hub.",
+          "icon": "speed"
+        },
+        {
+          "title": "Gestão pelo FAPPS Hub",
+          "description": "Detecção automática da instalação local e histórico centralizado para futuras atualizações.",
+          "icon": "sync"
+        },
+        {
+          "title": "Download Verificado",
+          "description": "Pacote público limpo entregue com conferência de integridade SHA-256.",
+          "icon": "shield"
+        },
+        {
+          "title": "Pronto para Capturas Reais",
+          "description": "As telas ilustrativas podem ser substituídas automaticamente enviando prints para Apk/FontasPro.",
+          "icon": "export"
+        }
+      ],
+      "specs": {
+        "Plataforma": "Windows 10/11 (64-bit)",
+        "Formato do instalador": "NSIS .exe com argumento silencioso /S",
+        "Desenvolvedor": "FontasPro Engineering",
+        "Observação": "Prévia visual ilustrativa (aguardando prints reais)"
+      }
     },
     {
       "id": "freino",
@@ -884,7 +1323,62 @@
           }
         }
       ],
-      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/freino.png?v=1.1.0"
+      "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/freino.png?v=1.1.0",
+      "longDescription": "Freino é seu companheiro de treinos de academia 100% offline para Android, com visual de alto contraste em Deep Black (#0A0A0A) e Sophisticated Blue (#0066FF). Conta com biblioteca de 64 exercícios em português, mapa muscular anatômico para acompanhar ativação, registro ágil de séries e cargas, timer inteligente de descanso com notificação monocromática e importador CSV/JSON.",
+      "tags": [
+        "100% Offline",
+        "64 Exercícios PT-BR",
+        "Mapa Muscular",
+        "Timer Inteligente",
+        "CSV / JSON"
+      ],
+      "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/freino/screen_1.jpg?v=1.3.0",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/freino/screen_1.jpg?v=1.3.0",
+          "title": "Registro de Treino e Timer",
+          "caption": "Controle de séries, cargas e progresso da sessão ao lado do timer inteligente de descanso.",
+          "platform": "android",
+          "orientation": "landscape",
+          "isIllustrative": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/freino/screen_2.jpg?v=1.3.0",
+          "title": "Mapa Muscular e Biblioteca",
+          "caption": "Visualização anatômica dos grupos ativados e biblioteca offline com 64 exercícios em português.",
+          "platform": "android",
+          "orientation": "landscape",
+          "isIllustrative": true
+        }
+      ],
+      "highlights": [
+        {
+          "title": "100% Offline na Academia",
+          "description": "Registre treinos, cargas e séries mesmo sem sinal de internet ou Wi-Fi.",
+          "icon": "fitness"
+        },
+        {
+          "title": "Mapa Muscular Anatômico",
+          "description": "Acompanhe visualmente quais grupos musculares foram trabalhados ao longo da semana.",
+          "icon": "body"
+        },
+        {
+          "title": "Timer Inteligente",
+          "description": "Cronômetro de descanso com atalhos rápidos e notificação monocromática dedicada.",
+          "icon": "timer"
+        },
+        {
+          "title": "Biblioteca e Importação",
+          "description": "64 exercícios em PT-BR e suporte a importação de fichas em CSV ou JSON.",
+          "icon": "export"
+        }
+      ],
+      "specs": {
+        "Visual": "Deep Black (#0A0A0A) & Blue (#0066FF)",
+        "Banco de exercícios": "64 exercícios nativos em PT-BR",
+        "Importação de dados": "CSV e JSON locais",
+        "Conectividade": "100% offline (sem conta obrigatória)"
+      }
     }
   ]
 }

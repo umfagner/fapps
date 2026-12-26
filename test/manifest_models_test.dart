@@ -45,6 +45,68 @@ void main() {
     expect(winVersions.map((v) => v.version).toList(), ['1.6.1', '1.6.0', '1.5.0', '1.4.3', '1.4.2', '1.4.1']);
   });
 
+  test('all apps in manifest.json include rich details, previews, highlights, tags, and specs', () async {
+    final file = File('manifest.json');
+    final raw = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+    final manifest = AppManifest.fromJson(raw);
+
+    expect(manifest.apps.length, 9);
+    for (final app in manifest.apps) {
+      expect(app.effectiveDescription, isNotEmpty, reason: '${app.id} description');
+      expect(app.bannerUrl, isNotNull, reason: '${app.id} bannerUrl');
+      expect(app.bannerUrl, isNotEmpty, reason: '${app.id} bannerUrl empty');
+      expect(app.screenshots.length, greaterThanOrEqualTo(2), reason: '${app.id} screenshots');
+      expect(app.highlights.length, greaterThanOrEqualTo(4), reason: '${app.id} highlights');
+      expect(app.tags, isNotEmpty, reason: '${app.id} tags');
+      expect(app.specs, isNotEmpty, reason: '${app.id} specs');
+    }
+  });
+
+  test('parses AppScreenshot/AppHighlight and prioritizes screenshots for current platform', () {
+    final app = ManagedApp.fromJson(const {
+      'id': 'sample',
+      'name': 'Sample',
+      'platforms': ['windows', 'android_tv'],
+      'screenshots': [
+        {
+          'url': 'https://example.com/win.jpg',
+          'title': 'Win',
+          'caption': 'Desktop view',
+          'platform': 'WINDOWS',
+          'orientation': 'landscape',
+          'isIllustrative': true,
+        },
+        {
+          'url': 'https://example.com/all.jpg',
+          'title': 'All',
+        },
+        {
+          'url': 'https://example.com/tv.jpg',
+          'title': 'TV',
+          'platform': 'android_tv',
+          'orientation': 'portrait',
+        },
+        {
+          'url': '   ',
+          'title': 'Ignored Empty URL',
+        },
+      ],
+      'highlights': [
+        {'title': 'Fast', 'description': 'Quick sync', 'icon': 'SPEED'},
+        {'title': '', 'description': 'Ignored empty title'},
+      ],
+    });
+
+    expect(app.screenshots.length, 3);
+    expect(app.highlights.length, 1);
+    expect(app.highlights.first.icon, 'speed');
+
+    final tvOrder = app.screenshotsForPlatform(DevicePlatform.androidTv);
+    expect(tvOrder.map((s) => s.title).toList(), ['TV', 'All', 'Win']);
+    expect(tvOrder.first.isPortrait, isTrue);
+    expect(tvOrder.last.isIllustrative, isTrue);
+  });
+
   test('rejects unsupported schemaVersion', () {
     expect(
       () => AppManifest.fromJson(const {'schemaVersion': 99, 'apps': []}),

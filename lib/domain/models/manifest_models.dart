@@ -94,6 +94,64 @@ class AppManifest {
 }
 
 @immutable
+class AppScreenshot {
+  const AppScreenshot({
+    required this.url,
+    this.title = '',
+    this.caption = '',
+    this.platform,
+    this.orientation = 'landscape',
+    this.isIllustrative = false,
+  });
+
+  final String url;
+  final String title;
+  final String caption;
+  final String? platform;
+  final String orientation;
+  final bool isIllustrative;
+
+  bool get isPortrait => orientation.toLowerCase() == 'portrait';
+
+  factory AppScreenshot.fromJson(Map<String, dynamic> json) {
+    final rawPlatform = (json['platform'] as String?)?.trim().toLowerCase();
+    final rawOrientation = (json['orientation'] as String?)?.trim().toLowerCase();
+    return AppScreenshot(
+      url: (json['url'] as String?)?.trim() ?? '',
+      title: (json['title'] as String?)?.trim() ?? '',
+      caption: (json['caption'] as String?)?.trim() ?? '',
+      platform: (rawPlatform != null && rawPlatform.isNotEmpty) ? rawPlatform : null,
+      orientation: (rawOrientation != null && rawOrientation.isNotEmpty)
+          ? rawOrientation
+          : 'landscape',
+      isIllustrative: (json['isIllustrative'] as bool?) ?? false,
+    );
+  }
+}
+
+@immutable
+class AppHighlight {
+  const AppHighlight({
+    required this.title,
+    required this.description,
+    this.icon = 'sparkles',
+  });
+
+  final String title;
+  final String description;
+  final String icon;
+
+  factory AppHighlight.fromJson(Map<String, dynamic> json) {
+    final rawIcon = (json['icon'] as String?)?.trim().toLowerCase();
+    return AppHighlight(
+      title: (json['title'] as String?)?.trim() ?? '',
+      description: (json['description'] as String?)?.trim() ?? '',
+      icon: (rawIcon != null && rawIcon.isNotEmpty) ? rawIcon : 'sparkles',
+    );
+  }
+}
+
+@immutable
 class ManagedApp {
   const ManagedApp({
     required this.id,
@@ -107,6 +165,11 @@ class ManagedApp {
     required this.platforms,
     required this.identifiers,
     required this.versions,
+    this.longDescription = '',
+    this.screenshots = const [],
+    this.highlights = const [],
+    this.tags = const [],
+    this.specs = const {},
     this.iconUrl,
     this.bannerUrl,
   });
@@ -115,6 +178,7 @@ class ManagedApp {
   final String name;
   final String tagline;
   final String description;
+  final String longDescription;
   final String category;
   final String developer;
   final bool isSelf;
@@ -122,8 +186,44 @@ class ManagedApp {
   final List<String> platforms;
   final AppIdentifiers identifiers;
   final List<AppVersion> versions;
+  final List<AppScreenshot> screenshots;
+  final List<AppHighlight> highlights;
+  final List<String> tags;
+  final Map<String, String> specs;
   final String? iconUrl;
   final String? bannerUrl;
+
+  String get effectiveDescription =>
+      longDescription.isNotEmpty ? longDescription : description;
+
+  String? get primaryPreviewUrl {
+    if (bannerUrl != null && bannerUrl!.trim().isNotEmpty) {
+      return bannerUrl!.trim();
+    }
+    if (screenshots.isNotEmpty) {
+      return screenshots.first.url;
+    }
+    return null;
+  }
+
+  /// Ordena as prévias priorizando a plataforma atual, depois neutras e demais plataformas.
+  List<AppScreenshot> screenshotsForPlatform(DevicePlatform platform) {
+    if (screenshots.isEmpty) return const [];
+    final key = platform.manifestPlatformKey;
+    final matching = <AppScreenshot>[];
+    final neutral = <AppScreenshot>[];
+    final others = <AppScreenshot>[];
+    for (final shot in screenshots) {
+      if (shot.platform == key) {
+        matching.add(shot);
+      } else if (shot.platform == null) {
+        neutral.add(shot);
+      } else {
+        others.add(shot);
+      }
+    }
+    return List.unmodifiable([...matching, ...neutral, ...others]);
+  }
 
   bool supportsPlatform(DevicePlatform platform) {
     final key = platform.manifestPlatformKey;
@@ -167,11 +267,47 @@ class ManagedApp {
             .toList(growable: false) ??
         const <AppVersion>[];
 
+    final rawScreenshots = (json['screenshots'] as List?)
+            ?.whereType<Map<String, dynamic>>()
+            .map(AppScreenshot.fromJson)
+            .where((s) => s.url.isNotEmpty)
+            .toList(growable: false) ??
+        const <AppScreenshot>[];
+
+    final rawHighlights = (json['highlights'] as List?)
+            ?.whereType<Map<String, dynamic>>()
+            .map(AppHighlight.fromJson)
+            .where((h) => h.title.isNotEmpty)
+            .toList(growable: false) ??
+        const <AppHighlight>[];
+
+    final rawTags = (json['tags'] as List?)
+            ?.whereType<String>()
+            .map((e) => e.trim())
+            .where((e) => e.isNotEmpty)
+            .toList(growable: false) ??
+        const <String>[];
+
+    final specs = <String, String>{};
+    final rawSpecs = json['specs'];
+    if (rawSpecs is Map) {
+      rawSpecs.forEach((key, value) {
+        if (key is String && value != null) {
+          final k = key.trim();
+          final v = value.toString().trim();
+          if (k.isNotEmpty && v.isNotEmpty) {
+            specs[k] = v;
+          }
+        }
+      });
+    }
+
     return ManagedApp(
       id: id,
       name: name,
       tagline: (json['tagline'] as String?)?.trim() ?? '',
       description: (json['description'] as String?)?.trim() ?? '',
+      longDescription: (json['longDescription'] as String?)?.trim() ?? '',
       category: (json['category'] as String?)?.trim() ?? 'Geral',
       developer: (json['developer'] as String?)?.trim() ?? 'FAPPS Studio',
       isSelf: (json['isSelf'] as bool?) ?? false,
@@ -181,8 +317,12 @@ class ManagedApp {
         (json['identifiers'] as Map<String, dynamic>?) ?? const {},
       ),
       versions: rawVersions,
-      iconUrl: json['iconUrl'] as String?,
-      bannerUrl: json['bannerUrl'] as String?,
+      screenshots: List.unmodifiable(rawScreenshots),
+      highlights: List.unmodifiable(rawHighlights),
+      tags: List.unmodifiable(rawTags),
+      specs: Map.unmodifiable(specs),
+      iconUrl: (json['iconUrl'] as String?)?.trim(),
+      bannerUrl: (json['bannerUrl'] as String?)?.trim(),
     );
   }
 }

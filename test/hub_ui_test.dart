@@ -234,19 +234,23 @@ void main() {
 
     expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Fexto'), 220);
     expect(find.text('Fexto'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Fideo'), 220);
     expect(find.text('Fideo'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Fifras'), 200);
+    await tester.scrollUntilVisible(find.text('Fifras'), 220);
     expect(find.text('Fifras'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Fontas'), 200);
+    await tester.scrollUntilVisible(find.text('Fontas'), 220);
     expect(find.text('Fontas'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('FontasPJ'), 200);
+    await tester.scrollUntilVisible(find.text('FontasPJ'), 220);
     expect(find.text('FontasPJ'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Freino'), 200);
+    await tester.scrollUntilVisible(find.text('Freino'), 220);
     expect(find.text('Freino'), findsOneWidget);
 
     // Abre FanuerFlix -> Versões (8) -> Fazer Downgrade para versão anterior
-    await tester.scrollUntilVisible(find.text('FanuerFlix'), -200);
+    await tester.scrollUntilVisible(find.text('FanuerFlix'), -260);
+    await tester.ensureVisible(find.text('FanuerFlix'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('FanuerFlix'));
     await tester.pumpAndSettle();
     expect(find.text('com.streamflix.iptv'), findsOneWidget);
@@ -274,5 +278,52 @@ void main() {
 
     expect(find.text('Manifesto Remoto (manifest.json)'), findsOneWidget);
     expect(find.text('Salvar e Sincronizar'), findsOneWidget);
+  });
+
+  testWidgets('App detail displays preview gallery, highlights, and opens/closes lightbox',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final controller = _createController(
+      platform: DevicePlatform.windows,
+      selfVersion: '1.3.0',
+      selfVersionCode: 130,
+    );
+
+    await tester.pumpWidget(FappsApp(controller: controller, skipSplashDelay: true));
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    // Abre detalhes do FanuerFlix pela barra lateral
+    await tester.tap(find.text('FanuerFlix').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Prévia das Telas'), findsOneWidget);
+    expect(find.text('PRÉVIA ILUSTRATIVA'), findsOneWidget);
+    expect(find.text('Principais recursos'), findsOneWidget);
+    expect(find.text('Início e Destaques'), findsWidgets);
+
+    // Abre o visualizador em tela cheia (Lightbox) clicando no 1º card da plataforma Windows
+    final firstShot = find.text('Detalhes de Séries e Canais ao Vivo').last;
+    await tester.ensureVisible(firstShot);
+    await tester.pumpAndSettle();
+    await tester.tap(firstShot);
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 / 2'), findsOneWidget);
+    expect(find.text('Fechar'), findsOneWidget);
+
+    // Navega para a segunda imagem
+    await tester.tap(find.text('Próxima'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 2'), findsOneWidget);
+
+    // Fecha o lightbox
+    await tester.tap(find.text('Fechar'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 2'), findsNothing);
   });
 }

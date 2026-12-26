@@ -462,7 +462,7 @@ class _HomeDashboardPane extends StatelessWidget {
                         crossAxisCount: constraints.maxWidth >= 600 ? 2 : 1,
                         crossAxisSpacing: FappsSpacing.md,
                         mainAxisSpacing: FappsSpacing.md,
-                        mainAxisExtent: isTv ? 212 : 184,
+                        mainAxisExtent: isTv ? 326 : 296,
                       ),
                       itemCount: apps.length,
                       itemBuilder: (context, index) {
@@ -536,6 +536,7 @@ class _DesktopAppCard extends StatelessWidget {
     final status = controller.statusFor(app);
     final latest = app.latestVersionForPlatform(platform);
     final artifact = latest?.artifactForPlatform(platform);
+    final screenCount = app.screenshots.length;
 
     return FappsFocusable(
       isTv: isTv,
@@ -543,74 +544,133 @@ class _DesktopAppCard extends StatelessWidget {
       borderRadius: FappsRadii.brMd,
       backgroundColor: FappsColors.darkCharcoal,
       borderColor: FappsColors.borderSubtle,
-      padding: const EdgeInsets.all(FappsSpacing.md),
+      padding: EdgeInsets.zero,
       semanticLabel: app.name,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppArtworkIcon(app: app, size: isTv ? 52 : 48),
-              const SizedBox(width: 12),
-              Expanded(
+      child: ClipRRect(
+        borderRadius: FappsRadii.brMd,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppPreviewCover(
+              app: app,
+              height: isTv ? 114 : 104,
+              isTv: isTv,
+              topRight: StatusBadge.forInstallStatus(status),
+              bottomLeft: screenCount > 0
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: FappsColors.deepBlack.withValues(alpha: 0.78),
+                        borderRadius: FappsRadii.brXs,
+                        border: Border.all(
+                          color: FappsColors.pureWhite.withValues(alpha: 0.16),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.photo_library_outlined,
+                            size: 11,
+                            color: FappsColors.pureWhite,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            screenCount == 1 ? '1 TELA' : '$screenCount TELAS',
+                            style: FappsTypography.mono(
+                              size: 9.5,
+                              weight: FontWeight.w600,
+                              color: FappsColors.pureWhite,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : null,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(FappsSpacing.md),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      app.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: FappsColors.pureWhite,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        AppArtworkIcon(app: app, size: isTv ? 46 : 42),
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                app.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                      color: FappsColors.pureWhite,
+                                    ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                app.category,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
                           ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      app.category,
-                      style: Theme.of(context).textTheme.bodySmall,
+                    const SizedBox(height: 10),
+                    Expanded(
+                      child: Text(
+                        app.tagline,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: FappsColors.textSecondary,
+                            ),
+                      ),
+                    ),
+                    const Divider(height: 14),
+                    Row(
+                      children: [
+                        VersionPill(
+                          version: installed.isInstalled
+                              ? installed.displayVersion
+                              : 'v${latest?.version ?? '-'}',
+                          isHighlighted: status == AppInstallStatus.updateAvailable,
+                        ),
+                        const SizedBox(width: 8),
+                        if (artifact != null)
+                          Expanded(
+                            child: Text(
+                              '${artifact.installerType.badgeLabel} • ${formatBytes(artifact.sizeBytes)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: FappsTypography.mono(
+                                size: 10.5,
+                                color: FappsColors.textMuted,
+                              ),
+                            ),
+                          )
+                        else
+                          const Spacer(),
+                        const Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 16,
+                          color: FappsColors.textMuted,
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              StatusBadge.forInstallStatus(status),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Expanded(
-            child: Text(
-              app.tagline,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: FappsColors.textSecondary,
-                  ),
             ),
-          ),
-          const Divider(height: 16),
-          Row(
-            children: [
-              VersionPill(
-                version: installed.isInstalled
-                    ? installed.displayVersion
-                    : 'v${latest?.version ?? '-'}',
-                isHighlighted: status == AppInstallStatus.updateAvailable,
-              ),
-              const SizedBox(width: 8),
-              if (artifact != null)
-                Text(
-                  '${artifact.installerType.badgeLabel} • ${formatBytes(artifact.sizeBytes)}',
-                  style: FappsTypography.mono(size: 10.5, color: FappsColors.textMuted),
-                ),
-              const Spacer(),
-              const Icon(
-                Icons.arrow_forward_rounded,
-                size: 16,
-                color: FappsColors.textMuted,
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

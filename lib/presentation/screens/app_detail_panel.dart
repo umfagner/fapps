@@ -9,6 +9,7 @@ import '../../domain/models/manifest_models.dart';
 import '../state/hub_controller.dart';
 import '../widgets/app_action_button.dart';
 import '../widgets/app_artwork.dart';
+import '../widgets/app_screenshot_gallery.dart';
 import '../widgets/fapps_focusable.dart';
 import '../widgets/status_badge.dart';
 import 'version_history_list.dart';
@@ -212,6 +213,7 @@ class _AppDetailPanelState extends State<AppDetailPanel> {
               latest: latest,
               latestArtifact: latestArtifact,
               installed: installed,
+              isTv: widget.isTv,
             )
           else
             VersionHistoryList(
@@ -350,6 +352,102 @@ class _SegmentTab extends StatelessWidget {
   }
 }
 
+IconData _highlightIcon(String key) {
+  switch (key.toLowerCase()) {
+    case 'shield':
+    case 'security':
+      return Icons.shield_rounded;
+    case 'offline':
+      return Icons.cloud_off_rounded;
+    case 'sync':
+    case 'update':
+      return Icons.sync_rounded;
+    case 'history':
+    case 'rollback':
+      return Icons.history_rounded;
+    case 'tv':
+      return Icons.tv_rounded;
+    case 'speed':
+    case 'bolt':
+      return Icons.bolt_rounded;
+    case 'video':
+    case 'play':
+      return Icons.play_circle_filled_rounded;
+    case 'movie':
+      return Icons.movie_creation_rounded;
+    case 'live':
+      return Icons.live_tv_rounded;
+    case 'doc':
+    case 'edit':
+      return Icons.description_rounded;
+    case 'math':
+    case 'formula':
+      return Icons.functions_rounded;
+    case 'draw':
+    case 'pen':
+      return Icons.draw_rounded;
+    case 'ai':
+    case 'sparkles':
+      return Icons.auto_awesome_rounded;
+    case 'gallery':
+    case 'photo':
+      return Icons.photo_library_rounded;
+    case 'privacy':
+    case 'lock':
+      return Icons.lock_rounded;
+    case 'music':
+    case 'chords':
+      return Icons.music_note_rounded;
+    case 'tune':
+    case 'tuner':
+      return Icons.tune_rounded;
+    case 'scroll':
+      return Icons.swap_vert_rounded;
+    case 'finance':
+    case 'wallet':
+      return Icons.account_balance_wallet_rounded;
+    case 'category':
+    case 'tag':
+      return Icons.label_rounded;
+    case 'bank':
+      return Icons.account_balance_rounded;
+    case 'qr':
+    case 'wifi':
+      return Icons.qr_code_2_rounded;
+    case 'chart':
+    case 'dre':
+      return Icons.bar_chart_rounded;
+    case 'approval':
+    case 'check':
+      return Icons.fact_check_rounded;
+    case 'fitness':
+    case 'dumbbell':
+      return Icons.fitness_center_rounded;
+    case 'body':
+    case 'muscle':
+      return Icons.accessibility_new_rounded;
+    case 'timer':
+      return Icons.timer_rounded;
+    case 'export':
+      return Icons.file_download_rounded;
+    default:
+      return Icons.star_rounded;
+  }
+}
+
+String _friendlyPlatformLabel(String raw) {
+  switch (raw.toLowerCase()) {
+    case 'windows':
+      return 'Windows';
+    case 'android':
+      return 'Android';
+    case 'android_tv':
+      return 'Android TV';
+    default:
+      return raw;
+  }
+}
+
 class _OverviewTab extends StatelessWidget {
   const _OverviewTab({
     required this.app,
@@ -357,6 +455,7 @@ class _OverviewTab extends StatelessWidget {
     required this.latest,
     required this.latestArtifact,
     required this.installed,
+    required this.isTv,
   });
 
   final ManagedApp app;
@@ -364,20 +463,119 @@ class _OverviewTab extends StatelessWidget {
   final AppVersion? latest;
   final PlatformArtifact? latestArtifact;
   final InstalledAppInfo installed;
+  final bool isTv;
 
   @override
   Widget build(BuildContext context) {
+    final accent = parseAppAccent(app.accentColorHex);
+    final versionCount = app.versionsForPlatform(platform).length;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (app.screenshots.isNotEmpty) ...[
+          AppScreenshotGallery(
+            app: app,
+            platform: platform,
+            isTv: isTv,
+          ),
+          const SizedBox(height: FappsSpacing.md),
+        ],
         _SectionCard(
           title: 'Sobre o aplicativo',
-          child: Text(
-            app.description,
-            style: Theme.of(context).textTheme.bodyLarge,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                app.effectiveDescription,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              if (app.tags.isNotEmpty) ...[
+                const SizedBox(height: FappsSpacing.md),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final tag in app.tags)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.12),
+                          borderRadius: FappsRadii.brPill,
+                          border: Border.all(
+                            color: accent.withValues(alpha: 0.42),
+                          ),
+                        ),
+                        child: Text(
+                          tag,
+                          style: FappsTypography.mono(
+                            size: 11,
+                            weight: FontWeight.w600,
+                            color: FappsColors.pureWhite,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ],
           ),
         ),
         const SizedBox(height: FappsSpacing.md),
+        if (app.highlights.isNotEmpty) ...[
+          _SectionCard(
+            title: 'Principais recursos',
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final twoCols = constraints.maxWidth >= 560;
+                if (!twoCols) {
+                  return Column(
+                    children: [
+                      for (var i = 0; i < app.highlights.length; i++) ...[
+                        if (i > 0) const SizedBox(height: 10),
+                        _HighlightCard(
+                          highlight: app.highlights[i],
+                          accent: accent,
+                        ),
+                      ],
+                    ],
+                  );
+                }
+
+                final rows = <Widget>[];
+                for (var i = 0; i < app.highlights.length; i += 2) {
+                  if (i > 0) rows.add(const SizedBox(height: 10));
+                  rows.add(
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: _HighlightCard(
+                              highlight: app.highlights[i],
+                              accent: accent,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: (i + 1 < app.highlights.length)
+                                ? _HighlightCard(
+                                    highlight: app.highlights[i + 1],
+                                    accent: accent,
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                return Column(children: rows);
+              },
+            ),
+          ),
+          const SizedBox(height: FappsSpacing.md),
+        ],
         if (latest != null && latest!.changelog.isNotEmpty) ...[
           _SectionCard(
             title: 'Novidades da versão v${latest!.version}',
@@ -425,22 +623,43 @@ class _OverviewTab extends StatelessWidget {
           const SizedBox(height: FappsSpacing.md),
         ],
         _SectionCard(
-          title: 'Ficha técnica',
+          title: 'Ficha técnica e requisitos',
           child: Column(
             children: [
               _InfoRow(label: 'Desenvolvedor', value: app.developer),
               _InfoRow(label: 'Categoria', value: app.category),
               _InfoRow(
                 label: 'Plataformas suportadas',
-                value: app.platforms.map((p) => p.toUpperCase()).join(' • '),
-                mono: true,
+                value: app.platforms.map(_friendlyPlatformLabel).join(' • '),
               ),
+              _InfoRow(
+                label: 'Histórico disponível',
+                value: '$versionCount ${versionCount == 1 ? 'versão' : 'versões'} (com rollback)',
+              ),
+              if (latest != null && latest!.releaseDate.isNotEmpty)
+                _InfoRow(
+                  label: 'Última atualização',
+                  value: formatDatePtBr(latest!.releaseDate),
+                ),
+              for (final entry in app.specs.entries)
+                _InfoRow(
+                  label: entry.key,
+                  value: entry.value,
+                ),
               if (app.identifiers.androidPackageFor(platform) != null)
                 _InfoRow(
                   label: platform == DevicePlatform.androidTv
                       ? 'Pacote Android TV'
                       : 'Pacote Android',
                   value: app.identifiers.androidPackageFor(platform)!,
+                  mono: true,
+                ),
+              if (platform == DevicePlatform.windows &&
+                  app.identifiers.windowsInstallDir != null &&
+                  app.identifiers.windowsInstallDir!.isNotEmpty)
+                _InfoRow(
+                  label: 'Instalação Windows',
+                  value: app.identifiers.windowsInstallDir!,
                   mono: true,
                 ),
               if (latestArtifact != null && latestArtifact!.sha256.isNotEmpty)
@@ -457,6 +676,71 @@ class _OverviewTab extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _HighlightCard extends StatelessWidget {
+  const _HighlightCard({
+    required this.highlight,
+    required this.accent,
+  });
+
+  final AppHighlight highlight;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: FappsColors.surfaceElevated,
+        borderRadius: FappsRadii.brSm,
+        border: Border.all(color: FappsColors.borderSubtle),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: FappsRadii.brXs,
+              border: Border.all(
+                color: accent.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Icon(
+              _highlightIcon(highlight.icon),
+              size: 19,
+              color: accent,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  highlight.title,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: FappsColors.pureWhite,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  highlight.description,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: FappsColors.textSecondary,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
