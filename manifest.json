@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-26T05:00:11Z",
+  "updatedAt": "2026-12-26T05:10:43Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -27,6 +27,43 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.3.0",
+          "versionCode": 130,
+          "releaseDate": "2026-12-26",
+          "channel": "stable",
+          "changelog": [
+            "Novas capas visuais 16:9 nos cards de aplicativos e banner hero com imagem atmosférica em Windows, Android e Android TV.",
+            "Galeria \"Prévia das Telas\" com 2 prévias visuais para todos os 9 aplicativos e visualizador em tela cheia (lightbox) com zoom, toque, mouse e setas/D-Pad.",
+            "Detalhes ampliados em cada aplicativo: descrição completa, tags de recursos, grade \"Principais recursos\" e ficha técnica expandida com requisitos.",
+            "Prévias iniciais marcadas como \"PRÉVIA ILUSTRATIVA\" e prontas para substituição automática quando capturas reais forem enviadas nas pastas do Drive."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.3.0/FAPPS-v1.3.0-Windows-Setup.exe",
+              "sha256": "7fece667cde86fd40b860873d7116339702acd7fa33b6988152b71ae51c0a568",
+              "sizeBytes": 14215220,
+              "installerType": "exe",
+              "silentArgs": [
+                "/VERYSILENT",
+                "/NORESTART",
+                "/CLOSEAPPLICATIONS"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.3.0/FAPPS-v1.3.0-Android-e-TV.apk",
+              "sha256": "eda6f8e73ae9c08598bfebcfd0b3f68146fd9558a0a64f43d501728439acb235",
+              "sizeBytes": 56200614,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/v1.3.0/FAPPS-v1.3.0-Android-e-TV.apk",
+              "sha256": "eda6f8e73ae9c08598bfebcfd0b3f68146fd9558a0a64f43d501728439acb235",
+              "sizeBytes": 56200614,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "versionCode": 120,
