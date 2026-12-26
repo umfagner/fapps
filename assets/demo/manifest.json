@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "hubName":  "FAPPS",
-    "updatedAt":  "2026-12-26T03:10:57Z",
+    "updatedAt":  "2026-12-26T04:00:03Z",
     "selfAppId":  "fapps-hub",
     "apps":  [
                  {
@@ -162,6 +162,40 @@
                                          "windowsVersionFile":  "version.json"
                                      },
                      "versions":  [
+                                      {
+                                          "version":  "1.6.1",
+                                          "versionCode":  11,
+                                          "releaseDate":  "2026-12-25",
+                                          "channel":  "stable",
+                                          "changelog":  [
+                                                            "Correção crítica de crashes na Android TV: Impeller desativado (EnableImpeller=false, usando Skia estável para TV Boxes).",
+                                                            "Corte agressivo de RAM de imagens na Android TV: imageCache limitado a 40 MB / 40 imagens, capas em 250px e backdrops em no máximo 720px.",
+                                                            "Debounce de 400ms no foco D-Pad com ValueNotifier (sem setState em cascata na fileira, sem AnimatedSize e sem expansão/backdrop ao segurar a seta).",
+                                                            "Correção da tela preta na Splash Screen da Android TV: logo oficial centralizada desde o 1º frame com animação nativa leve (~2s) sem instanciar libmpv no boot da TV (e vídeo no Mobile/Windows com timeout rápido de 1,5s após 1º frame).",
+                                                            "Removidas bibliotecas ociosas x86/x86_64 dos APKs dual-ARM (TV 28,34 MB e Mobile 28,40 MB — redução de 72,6% frente à 1.5.0); extras split-per-ABI de TV (15,23 MB e 15,85 MB) também disponíveis na release.",
+                                                            "Versões anteriores 1.6.0, 1.5.0, 1.4.3, 1.4.2, 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+                                                        ],
+                                          "artifacts":  {
+                                                            "windows":  {
+                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.1-windows.zip",
+                                                                            "sha256":  "9ba7f8ab3d070465fdab24f9a57d34f67a00849c061d8c9d4694c3d5b56a00ac",
+                                                                            "sizeBytes":  33533541,
+                                                                            "installerType":  "zip"
+                                                                        },
+                                                            "android":  {
+                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.1-mobile.apk",
+                                                                            "sha256":  "0b26ed1992638389852d0639559289abb2f58b24ee2515ac620b4e52b55bffd4",
+                                                                            "sizeBytes":  29781406,
+                                                                            "installerType":  "apk"
+                                                                        },
+                                                            "android_tv":  {
+                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.1-tv.apk",
+                                                                               "sha256":  "de9ce376413156d8b9c27bb99468017921ac2bce89c0a58f8843fa94313c96cf",
+                                                                               "sizeBytes":  29720090,
+                                                                               "installerType":  "apk"
+                                                                           }
+                                                        }
+                                      },
                                       {
                                           "version":  "1.6.0",
                                           "versionCode":  10,
