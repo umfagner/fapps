@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "hubName":  "FAPPS",
-    "updatedAt":  "2026-12-26T01:35:30Z",
+    "updatedAt":  "2026-12-26T03:10:57Z",
     "selfAppId":  "fapps-hub",
     "apps":  [
                  {
@@ -162,6 +162,40 @@
                                          "windowsVersionFile":  "version.json"
                                      },
                      "versions":  [
+                                      {
+                                          "version":  "1.6.0",
+                                          "versionCode":  10,
+                                          "releaseDate":  "2026-12-25",
+                                          "channel":  "stable",
+                                          "changelog":  [
+                                                            "Otimização anti-OOM na Android TV: imageCache limitado a 80 MB, memCacheWidth/memCacheHeight proporcionais, ListView.builder com RepaintBoundary, remoção de BackdropFilter/BoxShadow na TV e dispose() rigoroso.",
+                                                            "Nova abertura em vídeo ultraleve (1,75 MB H.264/AAC) com botão \"Pular\" focado por D-Pad, proteção tripla anti-travamento e liberação imediata de memória.",
+                                                            "Nova tela completa de detalhes (Navigator.push) para Filmes e Séries com seletor horizontal de temporadas, lista preguiçosa de episódios, trailer e pré-seleção de áudio e legendas.",
+                                                            "Nova arte oficial da logo aplicada no canto superior direito (sem interferir na navegação do controle remoto).",
+                                                            "Redução drástica do tamanho do APK (R8, shrinkResources, useLegacyPackaging, tree-shake-icons e ofuscação); versões split-per-ABI ultraleves (~15,2 MB e ~15,8 MB) também publicadas na release apps-v1.",
+                                                            "Versões anteriores 1.5.0, 1.4.3, 1.4.2, 1.4.1, 1.4.0 e 1.0.0 mantidas no histórico para rollback."
+                                                        ],
+                                          "artifacts":  {
+                                                            "windows":  {
+                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.0-windows.zip",
+                                                                            "sha256":  "c098d8b68ad51166a4bc22c0083ea65afc1ecaec65fa14e2813c2a13defea2d3",
+                                                                            "sizeBytes":  33528683,
+                                                                            "installerType":  "zip"
+                                                                        },
+                                                            "android":  {
+                                                                            "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.0-mobile.apk",
+                                                                            "sha256":  "4186aa781c887df1ec5d2ff04d4106e2670a9ae3c1f576479b7e34105aef5d21",
+                                                                            "sizeBytes":  36305906,
+                                                                            "installerType":  "apk"
+                                                                        },
+                                                            "android_tv":  {
+                                                                               "url":  "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.0-tv.apk",
+                                                                               "sha256":  "74ed535ac483c79ab41beef3a56da0cff7901cfa0f72f0a288e43c7005cdd7bc",
+                                                                               "sizeBytes":  36259894,
+                                                                               "installerType":  "apk"
+                                                                           }
+                                                        }
+                                      },
                                       {
                                           "version":  "1.5.0",
                                           "versionCode":  9,
