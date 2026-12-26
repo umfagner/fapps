@@ -188,6 +188,7 @@ void main() {
     expect(find.text('ANDROID TV'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsWidgets);
     expect(find.text('Fexto'), findsNothing);
+    expect(find.text('Fideo'), findsNothing);
     expect(find.text('FontasPJ'), findsNothing);
     expect(find.text('FontasPro'), findsNothing);
     expect(find.text('Fontas'), findsNothing);
@@ -207,7 +208,7 @@ void main() {
     expect(find.text('Versões (7)'), findsOneWidget);
   });
 
-  testWidgets('Mobile view lists all 6 catalog apps, supports rollback dialog, and opens Settings',
+  testWidgets('Mobile view lists all 7 catalog apps, supports rollback dialog, and opens Settings',
       (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1.0;
@@ -234,6 +235,8 @@ void main() {
     expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsOneWidget);
     expect(find.text('Fexto'), findsOneWidget);
+    expect(find.text('Fideo'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Fifras'), 200);
     expect(find.text('Fifras'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Fontas'), 200);
     expect(find.text('Fontas'), findsOneWidget);

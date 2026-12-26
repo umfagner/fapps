@@ -24,9 +24,9 @@ void main() {
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
     expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fifras', 'fontaspj', 'fontaspro']);
 
-    // Android Mobile lista os 6 apps reais publicados no catálogo
+    // Android Mobile lista os 7 apps reais publicados no catálogo
     final mobileApps = manifest.appsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fifras', 'fiinances', 'fontaspj', 'freino']);
+    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fideo', 'fifras', 'fiinances', 'fontaspj', 'freino']);
 
     // Android TV lista apenas o FanuerFlix e resolve o pacote dedicado de TV
     final tvApps = manifest.appsForPlatform(DevicePlatform.androidTv);
