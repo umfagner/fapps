@@ -173,8 +173,8 @@ void main() {
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
-          versionName: '1.4.3',
-          versionCode: 8,
+          versionName: '1.6.0',
+          versionCode: 10,
           detectionSource: 'PackageManager',
         ),
       },
@@ -197,14 +197,14 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pumpAndSettle();
 
-    // Abre detalhes e verifica botão Abrir + pacote Android TV + 4 versões
+    // Abre detalhes e verifica botão Abrir + pacote Android TV + 6 versões
     final fanuerItem = find.text('FanuerFlix').first;
     await tester.ensureVisible(fanuerItem);
     await tester.tap(fanuerItem);
     await tester.pumpAndSettle();
     expect(find.text('Abrir'), findsOneWidget);
     expect(find.text('com.streamflix.iptv.tv'), findsOneWidget);
-    expect(find.text('Versões (4)'), findsOneWidget);
+    expect(find.text('Versões (6)'), findsOneWidget);
   });
 
   testWidgets('Mobile view lists all 6 catalog apps, supports rollback dialog, and opens Settings',
@@ -221,8 +221,8 @@ void main() {
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
-          versionName: '1.4.3',
-          versionCode: 8,
+          versionName: '1.6.0',
+          versionCode: 10,
           detectionSource: 'PackageManager',
         ),
       },
@@ -242,13 +242,13 @@ void main() {
     await tester.scrollUntilVisible(find.text('Freino'), 200);
     expect(find.text('Freino'), findsOneWidget);
 
-    // Abre FanuerFlix -> Versões (5) -> Fazer Downgrade para versão anterior
+    // Abre FanuerFlix -> Versões (7) -> Fazer Downgrade para versão anterior
     await tester.scrollUntilVisible(find.text('FanuerFlix'), -200);
     await tester.tap(find.text('FanuerFlix'));
     await tester.pumpAndSettle();
     expect(find.text('com.streamflix.iptv'), findsOneWidget);
 
-    final versionsTab = find.text('Versões (5)');
+    final versionsTab = find.text('Versões (7)');
     await tester.ensureVisible(versionsTab);
     await tester.tap(versionsTab);
     await tester.pumpAndSettle();
