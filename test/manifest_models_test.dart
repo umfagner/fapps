@@ -41,7 +41,7 @@ void main() {
     expect(fanuerFlixLite.identifiers.androidPackageFor(DevicePlatform.androidTv), 'com.streamflix.iptv.tv.lite');
 
     final fideo = mobileApps.firstWhere((a) => a.id == 'fideo');
-    expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.0', '1.0.0']);
+    expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.1', '1.4.0', '1.0.0']);
 
     // Histórico: Mobile (1.6.1..1.0.0), TV (1.6.1..1.4.0), Windows (1.6.1..1.4.1)
     final mobileVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidMobile);

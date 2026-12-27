@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-27T03:50:15Z",
+  "updatedAt": "2026-12-27T12:30:10Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -774,6 +774,25 @@
         "androidPackage": "com.fideo.app"
       },
       "versions": [
+        {
+          "version": "1.4.1",
+          "versionCode": 6,
+          "releaseDate": "2026-12-27",
+          "channel": "stable",
+          "changelog": [
+            "Corrigido crash/fechamento no Android ao analisar rostos (desativados provedores NNAPI/XNNPACK instáveis com SCRFD e KleidiAI; ONNX Runtime configurado em modo CPU ARM64 NEON seguro com liberação imediata de memória).",
+            "Decodificação nativa reduzida (<= 1024px) em leitura única por foto e carregamento sequencial de modelos por lote para eliminar picos de RAM/OOM em fotos de alta resolução.",
+            "Adicionada opção \"Reanalisar todas as fotos\" na aba Pessoas e suporte a largeHeap no Android."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/Fideo-1.4.1-android.apk",
+              "sha256": "7bda6178f6c92c6fde8dede2031d73211a6c9a183c0771a4c56ccdace930cb19",
+              "sizeBytes": 357067663,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.4.0",
           "versionCode": 5,
