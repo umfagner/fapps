@@ -184,9 +184,10 @@ void main() {
     await tester.pump();
     await tester.pumpAndSettle();
 
-    // Filtro Android TV exibe apenas FanuerFlix
+    // Filtro Android TV exibe FanuerFlix e FanuerFlix Lite
     expect(find.text('ANDROID TV'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsWidgets);
+    expect(find.text('FanuerFlix Lite'), findsWidgets);
     expect(find.text('Fexto'), findsNothing);
     expect(find.text('Fideo'), findsNothing);
     expect(find.text('FontasPJ'), findsNothing);
@@ -208,7 +209,7 @@ void main() {
     expect(find.text('Versões (7)'), findsOneWidget);
   });
 
-  testWidgets('Mobile view lists all 7 catalog apps, supports rollback dialog, and opens Settings',
+  testWidgets('Mobile view lists all 8 catalog apps, supports rollback dialog, and opens Settings',
       (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1.0;
@@ -217,8 +218,8 @@ void main() {
 
     final controller = _createController(
       platform: DevicePlatform.androidMobile,
-      selfVersion: '1.2.0',
-      selfVersionCode: 120,
+      selfVersion: '1.3.0',
+      selfVersionCode: 130,
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
@@ -234,6 +235,8 @@ void main() {
 
     expect(find.text('ATUALIZAÇÕES DISPONÍVEIS'), findsOneWidget);
     expect(find.text('FanuerFlix'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('FanuerFlix Lite'), 220);
+    expect(find.text('FanuerFlix Lite'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Fexto'), 220);
     expect(find.text('Fexto'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Fideo'), 220);

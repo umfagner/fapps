@@ -80,7 +80,7 @@ class AppArtworkIcon extends StatelessWidget {
     final accent = parseAppAccent(app.accentColorHex);
     final radius = BorderRadius.circular(size * 0.24);
     final localAsset = switch (app.id) {
-      'fanuerflix' => 'assets/catalog_icons/fanuerflix.png',
+      'fanuerflix' || 'fanuerflix-lite' => 'assets/catalog_icons/fanuerflix.png',
       'fexto' => 'assets/catalog_icons/fexto.png',
       'fideo' => 'assets/catalog_icons/fideo.png',
       'fifras' => 'assets/catalog_icons/fifras.png',

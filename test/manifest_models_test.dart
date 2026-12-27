@@ -24,17 +24,24 @@ void main() {
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
     expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fifras', 'fontaspj', 'fontaspro']);
 
-    // Android Mobile lista os 7 apps reais publicados no catálogo
+    // Android Mobile lista os 8 apps reais publicados no catálogo
     final mobileApps = manifest.appsForPlatform(DevicePlatform.androidMobile);
-    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fideo', 'fifras', 'fiinances', 'fontaspj', 'freino']);
+    expect(mobileApps.map((a) => a.id).toList(), ['fanuerflix', 'fanuerflix-lite', 'fexto', 'fideo', 'fifras', 'fiinances', 'fontaspj', 'freino']);
 
-    // Android TV lista apenas o FanuerFlix e resolve o pacote dedicado de TV
+    // Android TV lista FanuerFlix e FanuerFlix Lite com seus pacotes dedicados de TV
     final tvApps = manifest.appsForPlatform(DevicePlatform.androidTv);
-    expect(tvApps.map((a) => a.id).toList(), ['fanuerflix']);
+    expect(tvApps.map((a) => a.id).toList(), ['fanuerflix', 'fanuerflix-lite']);
 
     final fanuerFlix = tvApps.first;
     expect(fanuerFlix.identifiers.androidPackageFor(DevicePlatform.androidMobile), 'com.streamflix.iptv');
     expect(fanuerFlix.identifiers.androidPackageFor(DevicePlatform.androidTv), 'com.streamflix.iptv.tv');
+
+    final fanuerFlixLite = tvApps.last;
+    expect(fanuerFlixLite.identifiers.androidPackageFor(DevicePlatform.androidMobile), 'com.streamflix.iptv.lite');
+    expect(fanuerFlixLite.identifiers.androidPackageFor(DevicePlatform.androidTv), 'com.streamflix.iptv.tv.lite');
+
+    final fideo = mobileApps.firstWhere((a) => a.id == 'fideo');
+    expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.0', '1.0.0']);
 
     // Histórico: Mobile (1.6.1..1.0.0), TV (1.6.1..1.4.0), Windows (1.6.1..1.4.1)
     final mobileVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidMobile);
@@ -50,7 +57,7 @@ void main() {
     final raw = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
     final manifest = AppManifest.fromJson(raw);
 
-    expect(manifest.apps.length, 9);
+    expect(manifest.apps.length, 10);
     for (final app in manifest.apps) {
       expect(app.effectiveDescription, isNotEmpty, reason: '${app.id} description');
       expect(app.bannerUrl, isNotNull, reason: '${app.id} bannerUrl');
