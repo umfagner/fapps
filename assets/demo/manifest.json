@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-29T17:06:45Z",
+  "updatedAt": "2026-12-29T17:48:28Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,38 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.6.5",
+          "versionCode": 15,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Seleção da abertura Lottie definida por plataforma: Computador (Windows/Desktop) e Android TV usam sempre intro_landscape.json; Celular (Android/iOS) usa sempre intro_portrait.json, com áudio sincronizado (intro_sound.mp3).",
+            "Confirmada remoção completa de qualquer abertura em .mp4 em todas as plataformas e variantes.",
+            "Extras split-per-ABI de TV (18,66 MB e 19,21 MB) também publicados na release apps-v1.",
+            "Versões anteriores 1.6.4 até 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.5-windows.zip",
+              "sha256": "0cb76c83c172530573936b47b2f94666ab17c2e47375f57bacaf5a2dca02a491",
+              "sizeBytes": 38997878,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.5-mobile.apk",
+              "sha256": "1b6f61748a0447f768c936980573f948d0d79a7a91937efcd2d297a8312ca6c4",
+              "sizeBytes": 33662394,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.5-tv.apk",
+              "sha256": "ba52be83f66e5ebddc80c2ee8e4b419c286f927de874018cf96860e3900c6dda",
+              "sizeBytes": 33607518,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.6.4",
           "versionCode": 14,
@@ -664,6 +696,32 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png?v=1.4.3",
       "versions": [
+        {
+          "version": "1.0.4",
+          "versionCode": 5,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Seleção da abertura Lottie definida por plataforma: Android TV Lite usa sempre intro_landscape.json e Celular Lite usa sempre intro_portrait.json, com áudio sincronizado (intro_sound.mp3).",
+            "Confirmada remoção completa de qualquer abertura em .mp4.",
+            "Extras split-per-ABI de TV Lite (18,57 MB e 19,13 MB) também publicados na release apps-v1.",
+            "Versões anteriores 1.0.3 até 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-Lite-1.0.4-mobile.apk",
+              "sha256": "5be8c8d80b3f8d4ad9509fd6145fc5ad5a586eef17b12fcc0f5138477aeaad32",
+              "sizeBytes": 33489766,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-Lite-1.0.4-tv.apk",
+              "sha256": "fbaad393474d28124c253f4b66000fe664156dbdf1815133b4f7f5d9f9d929e7",
+              "sizeBytes": 33437142,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.0.3",
           "versionCode": 4,
