@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-27T14:44:12Z",
+  "updatedAt": "2026-12-29T16:12:18Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,38 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.6.3",
+          "versionCode": 13,
+          "releaseDate": "2026-12-27",
+          "channel": "stable",
+          "changelog": [
+            "Vídeo de abertura (abertura_fanuerflix.mp4) totalmente removido da Android TV (em runtime e fisicamente de dentro do APK), abrindo instantaneamente direto na Home.",
+            "Redução extra de ~1,76 MB nos APKs de TV (28,51 MB dual-ARM; 15,38 MB 32-bit e 16,01 MB 64-bit nos extras split-per-ABI).",
+            "Mobile e Windows permanecem intactos com a abertura e as listas pré-carregadas (IPTV-Brazuka e Filmes e Séries).",
+            "Versões anteriores 1.6.2, 1.6.1, 1.6.0, 1.5.0, 1.4.3, 1.4.2, 1.4.1, 1.4.0 e 1.0.0 mantidas para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.3-windows.zip",
+              "sha256": "5efc140def0234b2a2c2346ee8e6e37d986f66f59fa617bf9255b3d150074150",
+              "sizeBytes": 35534667,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.3-mobile.apk",
+              "sha256": "5df87394df8b05939cb7527cd6c41894af5dca6b8bfc63cd56623a2440563419",
+              "sizeBytes": 31786161,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.3-tv.apk",
+              "sha256": "036be7c41a705dbcad03ceb6c53ca7780ab5558541e285a67bfc4711af57f3a9",
+              "sizeBytes": 29898380,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.6.2",
           "versionCode": 12,
@@ -598,6 +630,31 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png?v=1.4.3",
       "versions": [
+        {
+          "version": "1.0.2",
+          "versionCode": 3,
+          "releaseDate": "2026-12-27",
+          "channel": "stable",
+          "changelog": [
+            "Vídeo de abertura (abertura_fanuerflix.mp4) fisicamente removido do APK de Android TV Lite, reduzindo ~1,75 MB extras (28,34 MB dual-ARM; 15,29 MB 32-bit e 15,92 MB 64-bit nos extras split-per-ABI).",
+            "Mantidas as listas pré-carregadas (IPTV-Brazuka e Filmes e Séries) com carregamento sob demanda de episódios.",
+            "Versões 1.0.1 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-Lite-1.0.2-mobile.apk",
+              "sha256": "965320be669fcafdb44ba66355eef496265556818c662ae8386f8128ea1d1b62",
+              "sizeBytes": 31604873,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-Lite-1.0.2-tv.apk",
+              "sha256": "5d033661f14bab47e09505e7a63cb173be143bbca600f29b4a2626760b54e2f0",
+              "sizeBytes": 29713944,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.0.1",
           "versionCode": 2,
@@ -1280,7 +1337,7 @@
       "id": "fontaspj",
       "name": "FontasPJ",
       "tagline": "Gestão financeira empresarial local para Windows e Android",
-      "description": "Aplicativo oficial FontasPJ para Windows x64 e Android com integração direta PC ↔ Android 100% sem nuvem (Wi-Fi/LAN, QR Code, Tailscale/ZeroTier), Dashboard Caixa/Competência, DRE Gerencial, Boletos, Folha de Funcionários, Previsões, anexos e Central de Aprovações (pacote com.fontaspj.app).",
+      "description": "Aplicativo oficial FontasPJ para Windows x64 e Android com integração direta PC ↔ Android 100% sem nuvem (Wi-Fi/LAN, QR Code, Tailscale/ZeroTier), Dashboard Caixa/Competência, Obras, DRE Gerencial, Boletos, Folha de Funcionários, Previsões, anexos e Central de Aprovações (pacote com.fontaspj.app).",
       "category": "Finanças",
       "developer": "Fagner Pinheiro",
       "isSelf": false,
@@ -1298,6 +1355,35 @@
         "windowsExecutable": "FontasPJ.exe"
       },
       "versions": [
+        {
+          "version": "1.1.0",
+          "versionCode": 3,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Nova seção dedicada \"Obras\" no computador (Windows) e no aplicativo Android com abas independentes para cada obra (além de Comparativo Geral e Sem Obra).",
+            "Gráficos interativos completos: Orçamento × Gasto × Recebido por obra, Participação nos Gastos (Donut), Evolução Mensal (Barras, Curva S acumulada vs. Orçamento e Saldo Mensal), Categorias (Subcategoria ou Categoria Pai), Top Fornecedores, Formas de Pagamento e Contas Bancárias.",
+            "Cross-filtering clicável em todos os gráficos, filtros de período personalizado, regime de Caixa/Competência, status dos lançamentos, extrato pesquisável/ordenável com visualização de comprovantes e exportação CSV + criação/edição rápida de obras e vínculo de lançamentos sem obra no PC.",
+            "Versões anteriores 1.0.1 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.1.0-win-x64-setup.exe",
+              "sha256": "c77b4bddd58fd9cbd1d7ac9859f01022e812ba70214af5902a90907fa8b9e234",
+              "sizeBytes": 96038539,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.1.0-android.apk",
+              "sha256": "78f8fd906503461c1e8d3142801efa6cb312e7c8ba58e226edaf86598c2be51b",
+              "sizeBytes": 79453831,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.0.1",
           "versionCode": 2,
@@ -1357,13 +1443,14 @@
           }
         }
       ],
-      "longDescription": "FontasPJ é uma solução de gestão financeira empresarial local para Windows x64 e Android, totalmente livre de nuvem. Reúne Dashboard (Caixa e Competência), Lançamentos com comprovantes, DRE Gerencial, Boletos, Folha de Funcionários e Previsões. O aplicativo Android sincroniza direto com o computador via Wi-Fi/LAN, QR Code ou Tailscale/ZeroTier e envia lançamentos com anexos para a Central de Aprovações no PC.",
+      "longDescription": "FontasPJ é uma solução de gestão financeira empresarial local para Windows x64 e Android, totalmente livre de nuvem. Reúne Dashboard (Caixa e Competência), seção dedicada de Obras com gráficos interativos e cross-filtering, Lançamentos com comprovantes, DRE Gerencial, Boletos, Folha de Funcionários e Previsões. O aplicativo Android sincroniza direto com o computador via Wi-Fi/LAN, QR Code ou Tailscale/ZeroTier e envia lançamentos com anexos para a Central de Aprovações no PC.",
       "tags": [
         "100% Sem Nuvem",
         "PC ↔ Android LAN",
         "DRE Gerencial",
         "Central de Aprovações",
-        "QR Code"
+        "QR Code",
+        "Gestão de Obras"
       ],
       "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspj/screen_1.jpg?v=1.3.0",
       "screenshots": [
