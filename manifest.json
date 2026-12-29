@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-29T21:14:22Z",
+  "updatedAt": "2026-12-29T21:52:24Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -1568,6 +1568,36 @@
         "windowsExecutable": "FontasPJ.exe"
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "versionCode": 4,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Nova identidade visual editorial e risográfica \"Sistema Prelo\" no Windows (Desktop) e no Android: papel quente (#F4F1EA) com granulação sutil, superfícies #FAF8F4, tinta carbono (#1A1A1A) e pigmentos Ferrugem, Índigo, Ocre e Verde Mato.",
+            "Tipografia offline empacotada: Fraunces (serifada editorial) para títulos e IBM Plex Mono (tabular-nums) para valores, datas, tags e metadados.",
+            "Design flat tátil sem sombras difusas, sem blur e sem gradientes: cards com borda 1.5px, divisórias sólidas 1px, blocos de ícones pigmentados, tags #RETANGULARES, checkboxes estilo carimbo e barras de progresso retangulares.",
+            "Navegação inferior Android editorial com linha sólida de tinta (sem pílula flutuante) e gráficos harmonizados em paleta risográfica em todas as telas e na aba de Obras.",
+            "Versões anteriores 1.1.0, 1.0.1 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.2.0-win-x64-setup.exe",
+              "sha256": "28f8a9bcc501bf98afd11ce450c95930d25df8e5906e7f81c03af008e0b65767",
+              "sizeBytes": 96267141,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.2.0-android.apk",
+              "sha256": "b86606e89947e65acfe3a9e9d6bd66cd0be3c2e03801fccd5e67f5bf42e4710c",
+              "sizeBytes": 79211666,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "versionCode": 3,
