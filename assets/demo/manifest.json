@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-29T17:48:28Z",
+  "updatedAt": "2026-12-29T19:22:50Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,33 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.6.6",
+          "versionCode": 16,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Splash Screen em tela cheia sem faixas pretas (SizedBox.expand + BoxFit.cover, sem SafeArea) no celular e na Android TV.",
+            "Correção definitiva do fechamento inesperado (crash OOM) ao abrir na Android TV: decodificação redimensionada dos frames Lottie em memória (576×324 na TV ≈ 35,8 MB em vez de 3,18 GB; 405×720 no celular ≈ 55,9 MB em vez de 796 MB) com liberação imediata de RAM após a abertura.",
+            "Áudio da abertura isolado em try/catch próprio, pré-carregamento em Isolate.run() blindado com função top-level pura + fallback assíncrono, errorBuilder com navegação imediata e Timer de segurança absoluto de 6 segundos.",
+            "Versão Windows (1.6.5) e variantes Lite (1.0.4) mantidas intactas; extras split-per-ABI de TV (18,66 MB e 19,21 MB) também publicados na release apps-v1.",
+            "Versões anteriores 1.6.5 até 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.6-mobile.apk",
+              "sha256": "15b41d89c17509651a46022fcaf66167fa9e3917986bf311a9ff6720d741c763",
+              "sizeBytes": 33665114,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.6-tv.apk",
+              "sha256": "c32b964c4642f4d20aa7c6b3c89c9c5a3e223be00974e4a8609b472c9f412d68",
+              "sizeBytes": 33611470,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.6.5",
           "versionCode": 15,
