@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-29T21:01:41Z",
+  "updatedAt": "2026-12-29T21:14:22Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,34 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.6.7",
+          "versionCode": 17,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Correção definitiva do ANR (100% de CPU no boot) na Android TV (TCL): main() totalmente desbloqueado (MediaKit lazy e abertura fatiada do Hive após o 1º frame).",
+            "Eliminados jsonEncode/jsonDecode/RegExps da Main Thread: preload, gravações e cache EPG rodam em Isolate.run() com índices O(1) pré-computados (agrupamentos, gêneros e top recentes).",
+            "Downloads iniciais, seed das listas .m3u.gz, EPG e sincronização automática de VOD adiados para depois da Home abrir (sync após 8s, check OTA após 10s).",
+            "Home (VodCinemaShell) otimizada (zero sort no build, busca direta no histórico e pool de recomendação limitado a 300 itens).",
+            "Splash Screen da TV reduzida para 480×270 (32 frames ≈ 16,5 MB RAM) com yield entre lotes, cancelamento imediato e fallback de 3s; removida flag EnableImpeller obsoleta do AndroidManifest.",
+            "Versão Windows (1.6.5) e variantes Lite (1.0.4) mantidas intactas; extras split-per-ABI de TV (18,67 MB e 19,22 MB) também publicados na release apps-v1."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.7-mobile.apk",
+              "sha256": "3cfa7850dfd59975f8350b87f0d7fee41db6a2da927ac0bc8361b67815de9055",
+              "sizeBytes": 33677562,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.7-tv.apk",
+              "sha256": "76ec1460c96d005b76a165451bea8a1b6f787c64a6ba8dff7f60f98c4404baf4",
+              "sizeBytes": 33633086,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.6.6",
           "versionCode": 16,
