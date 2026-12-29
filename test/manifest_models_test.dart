@@ -20,9 +20,9 @@ void main() {
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.windows)?.version, '1.3.0');
     expect(manifest.selfApp!.latestVersionForPlatform(DevicePlatform.androidTv)?.version, '1.3.0');
 
-    // Windows lista FanuerFlix (.zip portátil), Fexto (.exe NSIS), Fifras (.zip portátil), FontasPJ (.exe NSIS) e FontasPro (.exe NSIS)
+    // Windows lista FanuerFlix (.zip portátil), Fexto (.exe NSIS), Fideo (.exe Inno Setup), Fifras (.zip portátil), FontasPJ (.exe NSIS) e FontasPro (.exe NSIS)
     final windowsApps = manifest.appsForPlatform(DevicePlatform.windows);
-    expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fifras', 'fontaspj', 'fontaspro']);
+    expect(windowsApps.map((a) => a.id).toList(), ['fanuerflix', 'fexto', 'fideo', 'fifras', 'fontaspj', 'fontaspro']);
 
     // Android Mobile lista os 8 apps reais publicados no catálogo
     final mobileApps = manifest.appsForPlatform(DevicePlatform.androidMobile);
@@ -47,7 +47,8 @@ void main() {
     expect(fontasPj.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.1.0', '1.0.1', '1.0.0']);
 
     final fideo = mobileApps.firstWhere((a) => a.id == 'fideo');
-    expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.1', '1.4.0', '1.0.0']);
+    expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0', '1.0.0']);
+    expect(fideo.versionsForPlatform(DevicePlatform.windows).map((v) => v.version).toList(), ['1.4.2']);
 
     // Histórico: Mobile (1.6.6..1.0.0), TV (1.6.6..1.4.0), Windows (1.6.5..1.4.1)
     final mobileVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidMobile);

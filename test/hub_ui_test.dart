@@ -149,12 +149,16 @@ void main() {
     expect(find.text('Nova versão da Central FAPPS disponível'), findsOneWidget);
     expect(find.text('Atualizar Tudo'), findsOneWidget);
 
-    // FanuerFlix, Fexto, FontasPJ e FontasPro aparecem no Windows e abrem detalhes com botão Instalar
+    // FanuerFlix, Fexto, Fideo, FontasPJ e FontasPro aparecem no Windows e abrem detalhes com botão Instalar
     expect(find.text('FanuerFlix'), findsWidgets);
     expect(find.text('Fexto'), findsWidgets);
+    expect(find.text('Fideo'), findsWidgets);
     expect(find.text('FontasPJ'), findsWidgets);
     expect(find.text('FontasPro'), findsWidgets);
-    await tester.tap(find.text('FontasPro').first);
+    final fontasPro = find.text('FontasPro').first;
+    await tester.ensureVisible(fontasPro);
+    await tester.pumpAndSettle();
+    await tester.tap(fontasPro);
     await tester.pumpAndSettle();
     expect(find.text('Instalar'), findsOneWidget);
   });
