@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-29T16:12:18Z",
+  "updatedAt": "2026-12-29T17:06:45Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,40 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.6.4",
+          "versionCode": 14,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Nova Splash Screen em Lottie responsivo (intro_landscape.json em 16:9 e intro_portrait.json em 9:16) com áudio sincronizado (intro_sound.mp3 via audioplayers) sobre fundo preto puro.",
+            "Vídeo de abertura antigo (abertura_fanuerflix.mp4) totalmente removido; splash controlada por AnimationController + Completer + Future.wait + timeout de 5s + errorBuilder e pushReplacement.",
+            "Pré-carregamento inicial do catálogo movido para Isolate.run() em paralelo à animação (60fps constantes, sem precacheImage na Splash).",
+            "Persistência do último servidor configurado em cada nova sessão: mantém automaticamente o último servidor ativo/selecionado no topo (com selo \"Servidor atual\" e botão \"Usar este servidor\" nos Ajustes).",
+            "Extras split-per-ABI de TV (18,66 MB e 19,21 MB) também publicados na release apps-v1.",
+            "Versões anteriores 1.6.3 até 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.4-windows.zip",
+              "sha256": "e3dd1407e5f284364d26673d9e4356f22a8b4dad2fda215d6249a2d23fefc590",
+              "sizeBytes": 38128793,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.4-mobile.apk",
+              "sha256": "c6c14371647e34b8ee134f0c5a35d5dbccf62a579ccd668ae519c70c4237402b",
+              "sizeBytes": 33661926,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.4-tv.apk",
+              "sha256": "8f4f87ec6575669216251553d4e06eabf37d19285e296ccb766e0b8d6888ba02",
+              "sizeBytes": 33606766,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.6.3",
           "versionCode": 13,
@@ -630,6 +664,33 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_icons/fanuerflix.png?v=1.4.3",
       "versions": [
+        {
+          "version": "1.0.3",
+          "versionCode": 4,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Nova Splash Screen responsiva em Lottie (16:9 / 9:16) com áudio sincronizado (intro_sound.mp3), timeout de 5s e fallback automático sem travar.",
+            "Pré-carregamento inicial do catálogo em Isolate.run() em paralelo à abertura para manter fluidez em aparelhos mais fracos.",
+            "Persistência do último servidor configurado em cada nova sessão (selo \"Servidor atual\" e seleção rápida nos Ajustes).",
+            "Extras split-per-ABI de TV Lite (18,57 MB e 19,13 MB) também publicados na release apps-v1.",
+            "Versões anteriores 1.0.2, 1.0.1 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-Lite-1.0.3-mobile.apk",
+              "sha256": "2778c0287ea97d20b9cd2eb27c07aa9aa94d151a16a2ecfbd056ca5437f50271",
+              "sizeBytes": 33489422,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-Lite-1.0.3-tv.apk",
+              "sha256": "79fb95cf2a3fa55b83abc7384b23f2c0fb908c9fc71384789cc955a09392ef6b",
+              "sizeBytes": 33437386,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.0.2",
           "versionCode": 3,
