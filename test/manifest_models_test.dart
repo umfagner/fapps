@@ -43,8 +43,8 @@ void main() {
     expect(fanuerFlixLite.versionsForPlatform(DevicePlatform.androidTv).map((v) => v.version).toList(), ['1.0.4', '1.0.3', '1.0.2', '1.0.1', '1.0.0']);
 
     final fontasPj = windowsApps.firstWhere((a) => a.id == 'fontaspj');
-    expect(fontasPj.versionsForPlatform(DevicePlatform.windows).map((v) => v.version).toList(), ['1.2.0', '1.1.0', '1.0.1', '1.0.0']);
-    expect(fontasPj.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.2.0', '1.1.0', '1.0.1', '1.0.0']);
+    expect(fontasPj.versionsForPlatform(DevicePlatform.windows).map((v) => v.version).toList(), ['1.2.1', '1.2.0', '1.1.0', '1.0.1', '1.0.0']);
+    expect(fontasPj.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.2.1', '1.2.0', '1.1.0', '1.0.1', '1.0.0']);
 
     final fideo = mobileApps.firstWhere((a) => a.id == 'fideo');
     expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0', '1.0.0']);

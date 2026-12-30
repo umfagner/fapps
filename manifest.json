@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-29T21:52:24Z",
+  "updatedAt": "2026-12-30T00:27:53Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -1568,6 +1568,37 @@
         "windowsExecutable": "FontasPJ.exe"
       },
       "versions": [
+        {
+          "version": "1.2.1",
+          "versionCode": 5,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Correção global de contraste no Windows (Desktop) e revisão de contraste no Android no Sistema Prelo.",
+            "Removidos fundos escuros residuais (.fc-card, .fc-btn-secondary, .fc-input, .fc-select e classes dark:) em todos os cards de KPI, contas bancárias, painéis laterais, tabelas, modais, inputs e estados de hover.",
+            "Desativada a reativação automática da classe dark no inicializador do app para contas que possuíam o tema escuro salvo anteriormente.",
+            "Regra estrita de contraste aplicada: texto #1A1A1A / #5A5750 em superfícies claras (#F4F1EA / #FAF8F4), e texto/ícones #F4F1EA em botões primários, abas ativas e blocos de ícones pigmentados (incluindo os blocos quadrados dos KPIs).",
+            "Gráficos Recharts atualizados com grade sutil #D8D3C8, linha \"Saldo c/ Previsões\" em #5A5750, fallback de pizza em #5A5750, pontos com fundo #FAF8F4 e tooltip claro com borda #1A1A1A.",
+            "Versões anteriores 1.2.0, 1.1.0, 1.0.1 e 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.2.1-win-x64-setup.exe",
+              "sha256": "c1344e4bc9b2c073bfdbfe7ed670ae4fdb8b429af3d2b4156e47463851f3091c",
+              "sizeBytes": 103871314,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.2.1-android.apk",
+              "sha256": "69232c84fddc882a66611ff510ae5911c187db8b398c3b02db58177b93843b95",
+              "sizeBytes": 79211666,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "versionCode": 4,
