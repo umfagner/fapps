@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-30T00:27:53Z",
+  "updatedAt": "2026-12-30T02:43:22Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,27 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.6.8",
+          "versionCode": 18,
+          "releaseDate": "2026-12-29",
+          "channel": "stable",
+          "changelog": [
+            "Correção do travamento/crash na primeira interação do FanuerFlix TV (Android TV TCL): top bar agora monta/desmonta limpa sem AnimatedContainer nem overflow de foco.",
+            "Guarda de re-entrância (_handlingTvFocusNav) em focusInDirection para impedir qualquer loop infinito de eventos D-Pad.",
+            "Proteção de GPU/RAM igualada à versão Lite na TV: allowRuntimeFetching=false, imageCache em 20 MB / 24 imagens e sincronização automática em segundo plano desativada na TV (disponível sob demanda em Ajustes).",
+            "Home ultra-leve na TV: cards fixos de 148px (180×270) sem expansão/relayout, Clip.hardEdge, Hero 480×270, zero AnimatedScale/AnimatedContainer/BoxShadow/Scrollable.ensureVisible em cascata e menos fileiras iniciais (12 canais rápidos, 2 fileiras de séries e 5 de filmes).",
+            "Android Mobile (1.6.7), Windows (1.6.5) e variantes Lite (1.0.4) mantidos intactos; extras split-per-ABI de TV (18,67 MB e 19,22 MB) também publicados na release apps-v1."
+          ],
+          "artifacts": {
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.8-tv.apk",
+              "sha256": "18821298a5d5dac18809167254fc3c4b226fed08e7715be48ecf080cef349f74",
+              "sizeBytes": 33625854,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.6.7",
           "versionCode": 17,

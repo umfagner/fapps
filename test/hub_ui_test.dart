@@ -177,8 +177,8 @@ void main() {
       installedMap: const {
         'fanuerflix': InstalledAppInfo(
           isInstalled: true,
-          versionName: '1.6.7',
-          versionCode: 17,
+          versionName: '1.6.8',
+          versionCode: 18,
           detectionSource: 'PackageManager',
         ),
       },
@@ -203,14 +203,14 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pumpAndSettle();
 
-    // Abre detalhes e verifica botão Abrir + pacote Android TV + 13 versões
+    // Abre detalhes e verifica botão Abrir + pacote Android TV + 14 versões
     final fanuerItem = find.text('FanuerFlix').first;
     await tester.ensureVisible(fanuerItem);
     await tester.tap(fanuerItem);
     await tester.pumpAndSettle();
     expect(find.text('Abrir'), findsOneWidget);
     expect(find.text('com.streamflix.iptv.tv'), findsOneWidget);
-    expect(find.text('Versões (13)'), findsOneWidget);
+    expect(find.text('Versões (14)'), findsOneWidget);
   });
 
   testWidgets('Mobile view lists all 8 catalog apps, supports rollback dialog, and opens Settings',
