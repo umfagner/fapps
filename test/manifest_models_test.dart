@@ -50,11 +50,11 @@ void main() {
     expect(fideo.versionsForPlatform(DevicePlatform.androidMobile).map((v) => v.version).toList(), ['1.4.2', '1.4.1', '1.4.0', '1.0.0']);
     expect(fideo.versionsForPlatform(DevicePlatform.windows).map((v) => v.version).toList(), ['1.4.2']);
 
-    // Histórico: Mobile (1.6.7..1.0.0), TV (1.6.8..1.4.0), Windows (1.6.5..1.4.1)
+    // Histórico: Mobile (1.6.7..1.0.0), TV (1.6.9..1.4.0), Windows (1.6.5..1.4.1)
     final mobileVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidMobile);
     expect(mobileVersions.map((v) => v.version).toList(), ['1.6.7', '1.6.6', '1.6.5', '1.6.4', '1.6.3', '1.6.2', '1.6.1', '1.6.0', '1.5.0', '1.4.3', '1.4.2', '1.4.1', '1.4.0', '1.0.0']);
     final tvVersions = fanuerFlix.versionsForPlatform(DevicePlatform.androidTv);
-    expect(tvVersions.map((v) => v.version).toList(), ['1.6.8', '1.6.7', '1.6.6', '1.6.5', '1.6.4', '1.6.3', '1.6.2', '1.6.1', '1.6.0', '1.5.0', '1.4.3', '1.4.2', '1.4.1', '1.4.0']);
+    expect(tvVersions.map((v) => v.version).toList(), ['1.6.9', '1.6.8', '1.6.7', '1.6.6', '1.6.5', '1.6.4', '1.6.3', '1.6.2', '1.6.1', '1.6.0', '1.5.0', '1.4.3', '1.4.2', '1.4.1', '1.4.0']);
     final winVersions = fanuerFlix.versionsForPlatform(DevicePlatform.windows);
     expect(winVersions.map((v) => v.version).toList(), ['1.6.5', '1.6.4', '1.6.3', '1.6.2', '1.6.1', '1.6.0', '1.5.0', '1.4.3', '1.4.2', '1.4.1']);
   });
