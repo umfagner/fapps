@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2027-01-02T02:51:33Z",
+  "updatedAt": "2027-01-02T15:03:31Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,46 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.8.0",
+          "versionCode": 21,
+          "releaseDate": "2027-01-02",
+          "channel": "stable",
+          "changelog": [
+            "Seleção e gerenciamento de perfis estilo Netflix após a intro (\"Quem está assistindo?\"), com 28 avatares DiceBear sem copyright em 4 categorias, upload de foto local no Mobile/Windows, limite de 5 perfis, troca rápida na barra superior, login automático opcional e isolamento de favoritos, histórico e idioma por série.",
+            "Addon Stremio Torrentio RealDebrid pré-configurado automaticamente junto ao Cinemeta.",
+            "Correção da busca de IMDb ID para títulos em português (IPTV -> IMDb Suggestion -> TMDB pt-BR -> Cinemeta) e diagnóstico detalhado na aba Stremio.",
+            "Botão \"Pular Abertura\" restrito exclusivamente a episódios com capítulos/timestamps reais de abertura.",
+            "Perfis de performance por plataforma (AppPlatformProfile), otimização de cache de capas por aparelho, ocultar categorias IPTV, busca unificada com debounce de 400ms, downloads offline leves (Mobile/Windows e opcional na TV), envio de URL via QR Code na TV e melhorias de player (próximo episódio em 20s, memória de áudio/legenda por série e zapping rápido).",
+            "Versão Web portátil (1.6.9) e FanuerFlix Lite (1.0.4) preservados; APKs split-per-ABI de TV (armeabi-v7a e arm64-v8a) também publicados na release apps-v1."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.8.0-windows.zip",
+              "sha256": "f6ed01958dae9cf8a0bb5248074895317f91833621bfc9fa20621376371d73bc",
+              "sizeBytes": 39221678,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.8.0-mobile.apk",
+              "sha256": "ecd244071c670d8da45a6005efd7957d63ca02efa43f2eea384e2d69bcf4d0d4",
+              "sizeBytes": 35722726,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.8.0-tv.apk",
+              "sha256": "8e7d95c81bf8419ede2e2a158de3abb9023e469a8afb1542fd72d3556ab8017d",
+              "sizeBytes": 35626658,
+              "installerType": "apk"
+            },
+            "web": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.9-web.html",
+              "sha256": "30a30021b7595ffc9cf279e92395631398aaa2ccdc6b3c3ad51c12b0de603704",
+              "sizeBytes": 665046,
+              "installerType": "html"
+            }
+          }
+        },
         {
           "version": "1.7.0",
           "versionCode": 20,
