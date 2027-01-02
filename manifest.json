@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2026-12-30T03:06:23Z",
+  "updatedAt": "2027-01-02T01:33:35Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -263,7 +263,8 @@
             "Abertura Lottie progressiva na Android TV: os 3 primeiros frames (480×270) liberam a reprodução em ~0,4s enquanto o restante decodifica em segundo plano e o catálogo carrega em paralelo durante os 4s da abertura.",
             "Timers ajustados na Splash para nunca cortar a abertura de 4s (fallback onLoaded em 5s e timer absoluto em 8s reprogramado após o início).",
             "OpaTV (Xtream Codes) sempre pré-configurado e persistido em cache local (Hive): baixa uma única vez e carrega instantaneamente nas aberturas seguintes sem recarregar do servidor; remoção manual continua respeitada.",
-            "Android Mobile (1.6.7), Windows (1.6.5) e variantes Lite (1.0.4) mantidos intactos; extras split-per-ABI de TV (18,66 MB e 19,21 MB) também publicados na release apps-v1."
+            "Android Mobile (1.6.7), Windows (1.6.5) e variantes Lite (1.0.4) mantidos intactos; extras split-per-ABI de TV (18,66 MB e 19,21 MB) também publicados na release apps-v1.",
+            "Versão Web portátil (FanuerFlix-Web.html / FanuerFlix-1.6.9-web.html) atualizada com Modo Cinema, abertura Lottie 16:9 e 9:16 + áudio oficial, cache IndexedDB com OpaTV pré-configurado, listas pré-carregadas (IPTV-Brazuka e Filmes e Séries), Hero personalizado, tela completa de detalhes (temporadas/episódios/trailer), EPG XMLTV em Web Worker, Multi-tela (2–4 canais), Perfis e Gestão de Categorias."
           ],
           "artifacts": {
             "android_tv": {
@@ -271,6 +272,12 @@
               "sha256": "43d014909cc26968bd264f80ff1d23ef5d0f78262dabda404f540f188c3f7f22",
               "sizeBytes": 33620094,
               "installerType": "apk"
+            },
+            "web": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.9-web.html",
+              "sha256": "30a30021b7595ffc9cf279e92395631398aaa2ccdc6b3c3ad51c12b0de603704",
+              "sizeBytes": 665046,
+              "installerType": "html"
             }
           }
         },
@@ -770,7 +777,8 @@
         "Arquitetura Android": "Dual-ARM (arm64-v8a / armeabi-v7a) + split ABI",
         "Cache de imagens TV": "Limitado a 40 MB (anti-OOM / Skia estável)",
         "Formato Windows": "Pacote portátil (.zip) pronto para uso",
-        "Motor de vídeo": "libmpv / media_kit com fallback HW→SW"
+        "Motor de vídeo": "libmpv / media_kit com fallback HW→SW",
+        "Versão Web (HTML)": "Arquivo único portátil v1.6.9 (release apps-v1 / web/FanuerFlix-Web.html)"
       }
     },
     {
