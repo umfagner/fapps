@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2027-01-02T01:33:35Z",
+  "updatedAt": "2027-01-02T01:46:44Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -1618,6 +1618,37 @@
       },
       "versions": [
         {
+          "version": "1.3.0",
+          "versionCode": 6,
+          "releaseDate": "2027-01-02",
+          "channel": "stable",
+          "changelog": [
+            "Suporte dinâmico a múltiplos CNPJs (empresas próprias): nova tabela empresas_proprias com migração segura dos dados existentes, identificação automática de empresa titular/contraparte/direção em extratos, notas, faturas e boletos, e detecção automática para cadastrar novos CNPJs próprios.",
+            "Filtro condicional de empresas: permanece oculto enquanto houver apenas 1 empresa própria e é habilitado automaticamente (Consolidado ou por CNPJ) nas telas de busca, extratos, notas e boletos ao cadastrar/detectar a 2ª empresa.",
+            "Nova aba \"Notas & Faturas\": upload drag-and-drop de XML (NF-e/NFS-e), PDF e imagens com OCR, diferenciação automática entre Fatura de Locação e Nota Fiscal (Emitida/Recebida), modal de revisão com todos os dados extraídos, pesquisa/filtros avançados e visualizador do arquivo original.",
+            "Nova aba \"Boletos Emitidos\": cadastro manual, leitura de PDF ou vínculo direto com Fatura/NF lançada, atualização automática para Vencido, 4 KPIs de resumo no topo e ação de 1 clique \"Marcar como Pago\" refletindo automaticamente no fluxo de caixa da empresa.",
+            "Animação de abertura (Intro Lottie) com FontasPJLogo.json offline em overlay fullscreen #F4F1EA com fade-out suave, carregamento paralelo do app, timeout de segurança e opção de pular com clique ou tecla Esc.",
+            "Versões anteriores 1.2.1 até 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.3.0-win-x64-setup.exe",
+              "sha256": "14dda899faf86d40ab22fc00e369fc9b4409f6938a268737fb93eb20094e6385",
+              "sizeBytes": 105509141,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.3.0-android.apk",
+              "sha256": "91707d495edc88a294106e01487f2a6597be7f1663cd49ea435af191e3be6878",
+              "sizeBytes": 79211666,
+              "installerType": "apk"
+            }
+          }
+        },
+        {
           "version": "1.2.1",
           "versionCode": 5,
           "releaseDate": "2026-12-29",
@@ -1773,7 +1804,8 @@
         "DRE Gerencial",
         "Central de Aprovações",
         "QR Code",
-        "Gestão de Obras"
+        "Gestão de Obras",
+        "Múltiplos CNPJs"
       ],
       "bannerUrl": "https://raw.githubusercontent.com/umfagner/fapps/main/assets/catalog_previews/fontaspj/screen_1.jpg?v=1.3.0",
       "screenshots": [
