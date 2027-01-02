@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "hubName": "FAPPS",
-  "updatedAt": "2027-01-02T01:46:44Z",
+  "updatedAt": "2027-01-02T02:51:33Z",
   "selfAppId": "fapps-hub",
   "apps": [
     {
@@ -254,6 +254,46 @@
         "windowsVersionFile": "version.json"
       },
       "versions": [
+        {
+          "version": "1.7.0",
+          "versionCode": 20,
+          "releaseDate": "2027-01-02",
+          "channel": "stable",
+          "changelog": [
+            "Integração completa ao Stremio Addon Protocol (JSON) com Cinemeta pré-configurado automaticamente, suporte a manifestos, catálogos, metadados e busca paralela de streams com cache em memória (TTL 15 min).",
+            "Camada de Unificação de Obra e Fontes: mesma Tela de Detalhes reúne IPTV, Stremio e fontes futuras sem duplicidade, com filtros por origem, indicação de áudio/qualidade e seletor rápido de fonte dentro do player (HUD D-Pad friendly).",
+            "Envio de addons do Stremio via QR Code na rede Wi-Fi local (servidor HTTP temporário com token de sessão para colar URLs pelo celular na Android TV).",
+            "Deduplicação inteligente na Home entre catálogos IPTV e Stremio (título normalizado + ano), mesclando metadados sem criar cards repetidos.",
+            "Fallback automático no player VOD: troca automaticamente para a próxima fonte reproduzível em caso de erro, reconexões repetidas ou buffering prolongado (12s), mantendo a posição e oferecendo botão \"Trocar Fonte\" na tela de erro.",
+            "Versão Web portátil (1.6.9) e FanuerFlix Lite (1.0.4) preservados; APKs split-per-ABI de TV (armeabi-v7a e arm64-v8a) também publicados na release apps-v1."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.7.0-windows.zip",
+              "sha256": "8982a2910fd6115f7ebc6ac15269951a1fcbf39eff2e42d7809171165a405d7a",
+              "sizeBytes": 39147002,
+              "installerType": "zip"
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.7.0-mobile.apk",
+              "sha256": "8660c99039693fa267ee687247b9f8c15205d673ceb922d22d3060edef671cd3",
+              "sizeBytes": 35503042,
+              "installerType": "apk"
+            },
+            "android_tv": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.7.0-tv.apk",
+              "sha256": "f2757bc872f030f495bc4deba12953afc3a2c0d9af4863a69460f8cf113bd770",
+              "sizeBytes": 35518438,
+              "installerType": "apk"
+            },
+            "web": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FanuerFlix-1.6.9-web.html",
+              "sha256": "30a30021b7595ffc9cf279e92395631398aaa2ccdc6b3c3ad51c12b0de603704",
+              "sizeBytes": 665046,
+              "installerType": "html"
+            }
+          }
+        },
         {
           "version": "1.6.9",
           "versionCode": 19,
@@ -1617,6 +1657,37 @@
         "windowsExecutable": "FontasPJ.exe"
       },
       "versions": [
+        {
+          "version": "1.3.1",
+          "versionCode": 7,
+          "releaseDate": "2027-01-02",
+          "channel": "stable",
+          "changelog": [
+            "Calibração multi-modelo do leitor automático de PDFs com detecção de layout: NFS-e / DANFSe v2.0 (Prestador/Tomador, número, data sem hora, descrição, regra anti-erro ignorando \"VALOR LÍQUIDO DA NFS-e + IBS/CBS\" e destaque de vencimento ausente).",
+            "Leitor de Nota de Locação de Máquinas e Equipamentos (emitente, cliente, tabela completa com ambas as colunas de quantidade, informações complementares, valor total e forma de pagamento).",
+            "Leitor de Boleto Bancário (Sicredi / FEBRABAN): desduplicação das 2 vias priorizando Ficha de Compensação, separação Nome/CNPJ, validação cruzada pela linha digitável (47 dígitos), bloqueio de duplicidade por Nosso Número, redirecionamento automático em Notas & Faturas e vínculo automático via Nº do Documento (ex.: NL/1004).",
+            "Animação de abertura Lottie (FontasPJLogo.json) ajustada para tela cheia sem bordas nem faixas (100vw × 100vh, preserveAspectRatio: xMidYMid slice).",
+            "Novo sistema \"Aparência e Temas\" nas Configurações com Design Tokens CSS: Modo Claro/Escuro, 5 presets sóbrios (Editorial/Neutro, Marinho & Âmbar, Papel & Grafite, Verde Floresta e Ardósia), seletor de cor de destaque customizável com \"Restaurar Padrão\", persistência sem flash e atalho rápido sol/lua sincronizado (120/120 combinações aprovadas WCAG 2.1).",
+            "Versões anteriores 1.3.0 até 1.0.0 mantidas no histórico para rollback."
+          ],
+          "artifacts": {
+            "windows": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.3.1-win-x64-setup.exe",
+              "sha256": "b511af0f19a3b0c461f22ac1c465c5941692ec8eb4a715ce5ebb93b8a14760ed",
+              "sizeBytes": 105548750,
+              "installerType": "exe",
+              "silentArgs": [
+                "/S"
+              ]
+            },
+            "android": {
+              "url": "https://github.com/umfagner/fapps/releases/download/apps-v1/FontasPJ-1.3.1-android.apk",
+              "sha256": "fb3e1192c5dbcc84d3ed449dbf13fe24f37d342cbbc38e206960c30614062fa7",
+              "sizeBytes": 79211666,
+              "installerType": "apk"
+            }
+          }
+        },
         {
           "version": "1.3.0",
           "versionCode": 6,
